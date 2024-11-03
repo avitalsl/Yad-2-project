@@ -1,0 +1,20 @@
+import { Component, Input, OnInit } from '@angular/core';
+import { AdsService } from '../../services/ads.service';
+import { DataService } from '../../services/data.service';
+import { Ad } from '../../models/ad.model';
+
+@Component({
+  selector: 'app-ad',
+  templateUrl: './ad.component.html',
+  styleUrls: ['./ad.component.scss']
+})
+export class AdComponent implements OnInit {
+  @Input() rentAd!: Ad
+
+  constructor(){}
+
+  ngOnInit(): void {
+    
+  }
+
+}

@@ -1,0 +1,80 @@
+<app-header></app-header>
+<app-search-bar></app-search-bar>
+<div class="main-content">
+    <div class="right-container">
+        <div class="right-container-title">נדלן להשכרה</div>
+        <div class="new-projects">
+            <div class="new-projects-title">
+                <div class="yad1-logo">
+                    <img alt="Yad1 logo" data-nagish="yad1-top-gallery-image" loading="lazy" width="42" height="21" decoding="async" data-nimg="1" style="color:transparent" src="https://assets.yad2.co.il/common/logo-yad1.svg">
+                </div>
+                <div>פרוייקטים חדשים</div>
+                <div class="empty-cell"></div>
+                <div>לכל הפרוייקטים</div>
+                <div class="small-arrow">
+                    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.014 17.884a.75.75 0 01-.98 1.13l-.084-.073-6.137-6.18a.75.75 0 01-.069-.977l.073-.083 6.145-6.103a.75.75 0 011.13.98l-.073.085-5.613 5.573 5.608 5.648z" fill="currentColor"></path></svg>
+                </div>
+            </div>
+            <div class="new-project-ads">
+                <div class="project-ad">
+                    <div class="image-container">
+                        <img src="assets/building.jpeg" alt="">
+                        <svg class="heart-icon" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path _ngcontent-ng-c901743128="" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="black" stroke-width="1.5"></path></svg>
+                    </div>
+                    <div class="ad-details">
+                        <div class="ad-line-1">שבירו בקריניצי</div>
+                        <div class="ad-line-2">רמת גן</div>
+                        <div class="ad-line-3">במחירי מבצע נוחים!</div>
+                    </div>
+                </div>
+                <div class="project-ad">
+                    <div class="image-container">
+                        <img src="assets/building.jpeg" alt="">
+                        <svg class="heart-icon" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path _ngcontent-ng-c901743128="" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="black" stroke-width="1.5"></path></svg>
+                    </div>
+                    <div class="ad-details">
+                        <div class="ad-line-1">שבירו בקריניצי</div>
+                        <div class="ad-line-2">רמת גן</div>
+                        <div class="ad-line-3">במחירי מבצע נוחים!</div>
+                    </div>
+                </div>
+                <div class="project-ad">
+                    <div class="image-container">
+                        <img src="assets/building.jpeg" alt="">
+                        <svg class="heart-icon" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path _ngcontent-ng-c901743128="" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="black" stroke-width="1.5"></path></svg>
+                    </div>
+                    <div class="ad-details">
+                        <div class="ad-line-1">שבירו בקריניצי</div>
+                        <div class="ad-line-2">רמת גן</div>
+                        <div class="ad-line-3">במחירי מבצע נוחים!</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="sort-options">
+            <div>{{filteredAdsCount}} תוצאות</div>
+            <div class="empty-cell"></div>
+            <div class="sort-by">מיון לפי</div>
+            <div class="dropdown-sort" (click)="toggleDropdown()">
+                {{ selectedOption }}
+            </div>
+            <div *ngIf="isDropdownVisible" class="dropdown-options">
+                <div *ngFor="let option of options" (click)="selectOption(option)" class="option-item">
+                    {{ option }}
+                    <span *ngIf="option === selectedOption" class="checked">✔</span>
+                </div>
+            </div>
+            <div>
+                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="pseudo-sort-button_arrowIcon__ZlYnC pseudo-sort-button_collapsed__NTfMI"><path d="M17.695 15.397a.75.75 0 001.13-.98l-.073-.084-6.18-6.136a.75.75 0 00-.976-.07l-.084.073-6.102 6.145a.75.75 0 00.98 1.13l.084-.073 5.574-5.612 5.647 5.607z" fill="currentColor"></path></svg>
+            </div>
+        </div>
+        <div class="results">
+            <app-results-display></app-results-display>
+        </div>
+    </div>
+    <div class="left-container">
+        <div class="map">
+            
+        </div>
+    </div>
+</div>

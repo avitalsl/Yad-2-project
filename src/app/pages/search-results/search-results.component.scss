@@ -1,0 +1,169 @@
+.main-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.right-container {
+   
+}
+
+.right-container-title {
+    margin-top: 0;
+    padding: 1rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    padding-top: 2.5rem;
+}
+
+.new-projects {
+    display: grid;
+    grid-template-rows: 1fr 7fr;
+}
+
+.new-project-ads {
+    display: flex;
+    justify-content: space-evenly;
+}
+
+.new-projects-title {
+    display: grid;
+    grid-template-columns: 0.4fr 1fr 3fr 0.8fr 0.1fr;
+    padding-right: 1rem;
+    padding-left: 1rem;
+    font-size: 1rem;
+}
+
+.small-arrow {
+    padding-top: 0.1rem;
+}
+
+.empty-cell {
+    background-color: transparent;
+    border: none;
+}
+
+.project-ads {
+    display: flex;
+}
+
+.project-ad {
+    display: grid;
+    grid-template-rows: 2fr 1fr;
+}
+
+.project-ad img {
+    height: 10rem;
+    width: 13rem;
+    border-top-left-radius: 10px;
+    border-top-right-radius: 10px;
+}
+
+.image-container {
+    position: relative;
+    display: inline-block;
+    img {
+        display: block;
+    }
+}
+
+.heart-icon {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    cursor: pointer;
+    transition: stroke 0.3s, fill 0.3s;
+}
+
+.heart-icon path {
+    stroke: white;
+    stroke-width: 2.5;
+    fill: rgba(0, 6, 9, 0.2);}
+
+.heart-icon:hover path {
+    stroke: rgb(219, 73, 73);
+    stroke-width: 1.5;
+}
+
+.heart-icon.active path {
+    fill: rgb(219, 73, 73);;
+}
+
+.sort-options {
+    display: grid;
+    grid-template-columns: 1fr 4fr 0.5fr auto 0.1fr;
+    padding-right: 1rem;
+    padding-left: 1rem;
+    font-size: 1rem;
+    margin-top: 1.5rem;
+    margin-bottom: 1rem;
+    color: rgb(163, 162, 162);
+    position: relative;
+}
+
+.sort-by {
+    padding-top: 0.09rem;
+}
+
+.dropdown-sort {
+    cursor: pointer;
+    padding: 0.09rem;
+    background-color: white;
+    text-align: center;
+    border: none;
+    color: black;
+}
+
+
+.dropdown-options {
+    background-color: white;
+    position: absolute;
+    left: 0;
+    top: 1.5rem;
+    z-index: 1000;
+    width: 13rem;
+    color: black;
+    box-shadow: 0 2px 8px rgba(54, 54, 54, 0.2);
+    border-radius: 10%;
+    display: flex;
+    flex-direction: column;
+}
+
+.option-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px;
+    cursor: pointer;
+    height: 3rem;
+}
+
+.option-item:hover {
+    background-color: #f0f0f0;
+}
+
+.checked {
+    color: green;
+}
+
+.left-container {
+    display: grid;
+}
+
+.ad-container {
+    display: flex;
+}
+
+.ad-details {
+    box-shadow: 0 2px 8px rgba(54, 54, 54, 0.2);
+    border-bottom-left-radius: 10px;
+    border-bottom-right-radius: 10px;
+    width: 13rem;
+    display: flex;
+    flex-direction: column;
+}
+
+.map {
+    width: 100%;
+    height: 100%;
+    background-color: antiquewhite;
+}
