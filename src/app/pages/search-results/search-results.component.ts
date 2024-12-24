@@ -1,5 +1,5 @@
-import { Component, OnInit, ViewEncapsulation } from '@angular/core';
-import { SearchService } from '../search.service';
+import { Component, OnInit } from '@angular/core';
+import { SearchService } from '../../services/search.service';
 import { Ad } from '../../models/ad.model';
 
 @Component({

@@ -11,30 +11,29 @@
                     [formGroup]="loginForm"
                     (ngSubmit)="onSubmitLoginForm()"
                     >
-                    <div class="input-container">
+                    <div class="input-container" [ngClass]="{'has-error': invalidMessageDisplayed && mail.invalid}">
                         <label for="mail">מייל</label>
                         <input
                             type="text"
                             id="mail"
                             placeholder="yourmail@email.co.il"
                             formControlName = "mail"
-                            [ngClass]="invalidMessageDisplayed ? 'invalid-message' : ''"
                         >
-                        <div class="invalid-message" *ngIf="mail.touched && mail.invalid">לא לשכוח את המייל</div>
+                        <div class="invalid-message" *ngIf="invalidMessageDisplayed && mail.invalid">לא לשכוח את המייל</div>
                     </div>
-                    <div class="input-container">
+                    <div class="input-container" [ngClass]="{'has-error': invalidMessageDisplayed && password.invalid}">
                         <label for="password">סיסמה</label>
                         <input
                             type="text"
                             id="password"
                             placeholder="הקלד סיסמה"
                             formControlName = "password"
-                            [ngClass]="invalidMessageDisplayed ? 'invalid-message' : ''"
                         >
-                        <div class="invalid-message" *ngIf="password.touched && password.invalid">לא לשכוח להזין סיסמה</div>
+                        <div class="invalid-message" *ngIf="invalidMessageDisplayed && password.invalid">לא לשכוח להזין סיסמה</div>
                     </div>
                         <a href="" class="forgot-password">שכחתי סיסמה</a>
-                        <button class="login-button">התחברות</button>
+                        <button type="button"  class="login-button" (click)="onSubmitLoginForm()">התחברות</button>
+                        <div class="invalid-message" *ngIf="invalidMessageDisplayed">שם המשתמש או הסיסמה שהזנת אינם נכונים</div>
                 </form>
                 <div class="seperator">
                     <div class="line"></div>

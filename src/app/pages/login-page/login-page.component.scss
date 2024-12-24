@@ -76,6 +76,7 @@ form {
         min-height: 50px;
         border: 1px solid rgb(204, 204, 204);
         padding-top: 5px;
+        transition: border-color 0.3s;
         &::placeholder {
             font-size: 1rem;
             color: rgb(204, 204, 204);
@@ -84,12 +85,26 @@ form {
         &:hover {
             border: 1px solid #363636;
         }
+        &:focus {
+            border: 1px solid #363636;
+            outline: none;
+        }
     }
+
+    .has-error input {
+        border-color: red;
+    }
+    
+    .invalid-message {
+        color: red;
+    }
+
     .forgot-password {
         text-decoration: none;
         color: rgb(255, 113, 0);
         padding-right: 260px;
     }
+
     .login-button {
         border: 1px solid rgb(255, 113, 0);
         border-radius: 50px;

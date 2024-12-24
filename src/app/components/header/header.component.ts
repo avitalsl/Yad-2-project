@@ -1,4 +1,5 @@
 import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 
 @Component({
   selector: 'app-header',
@@ -8,6 +9,7 @@ import { Component, OnInit } from '@angular/core';
 export class HeaderComponent implements OnInit{
   currentHoverIndex: number = -1
 
+  constructor(private router: Router) {}
   ngOnInit(): void {
     
   }
@@ -18,6 +20,10 @@ export class HeaderComponent implements OnInit{
 
   hideHiddenList(index: number): void {
     this.currentHoverIndex = -1;
+  }
+
+  navigateToLogin(): void {
+    this.router.navigate(['/login-page']);
   }
 
 }

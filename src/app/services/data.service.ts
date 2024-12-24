@@ -1,5 +1,7 @@
 import { Injectable } from '@angular/core';
 import { Ad } from '../models/ad.model';
+import { User } from '../models/user.model';
+import { BehaviorSubject, Observable } from 'rxjs';
 
 @Injectable({
   providedIn: 'root'
@@ -138,6 +140,19 @@ export class DataService {
 
   getAds(): Ad[] {
     return this.adsList
+  }
+
+  subscribedUsersSubject: BehaviorSubject<User[]> = new BehaviorSubject<User[]>([
+    { mail: 'a', password: 'a' }
+  ])
+  subscribedUsers$: Observable<User[]> = this.subscribedUsersSubject.asObservable()
+
+  getSubscribedUsers(): Observable<User[]> {
+    return this.subscribedUsers$
+  }
+
+  updateSubscribedUsers(users: User[]): void {
+    this.subscribedUsersSubject.next(users)
   }
 
 }

@@ -1,5 +1,8 @@
 import { Component, OnInit } from '@angular/core';
 import { AbstractControl, FormControl, FormGroup, Validators } from '@angular/forms';
+import { UserService } from '../../services/user.service';
+import { Router } from '@angular/router';
+
 
 @Component({
   selector: 'app-login-page',
@@ -10,7 +13,10 @@ export class LoginPageComponent implements OnInit {
   loginForm: FormGroup | any
   mail: AbstractControl | any
   password: AbstractControl | any
-  invalidMessageDisplayed: boolean = true
+  invalidMessageDisplayed: boolean = false
+  /* isUserSubscribed: boolean = false */
+
+  constructor(private userService: UserService, private router: Router) { }
 
   ngOnInit(): void {
     this.loginForm = new FormGroup({
@@ -25,7 +31,13 @@ export class LoginPageComponent implements OnInit {
 
   }
 
-  onSubmitLoginForm(){
-    
+  onSubmitLoginForm(user = {mail: this.mail.value, password: this.password.value}) {
+    if (!this.loginForm.valid) this.invalidMessageDisplayed = true;
+    if (this.userService.isUserSubscribed(user)) {
+      this.userService.logInUser(user);
+      this.invalidMessageDisplayed = false;
+    } else {
+      this.invalidMessageDisplayed = true;
+    }
   }
 }

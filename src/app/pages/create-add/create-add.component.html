@@ -1,0 +1,95 @@
+<app-personal-header></app-personal-header>
+<div class="page-container">
+    <div class="steps-container">
+        <div class="step-container index1">
+            <div *ngIf="currentStep !== 1" class="close-step">
+                <div class="circle">1</div>
+                <span>אני רוצה להשכיר נכס</span>
+            </div>
+            <div *ngIf="currentStep === 1" class="open-step" >
+                <div class="step-title">
+                    <div class="circle green">1</div>
+                    <div>אני רוצה להשכיר נכס</div>
+                </div>
+                <div class="ad-types">
+                    <div class="type">
+                        <img src="https://www.yad2.co.il/publish-ad/_next/image?url=https%3A%2F%2Fassets.yad2.co.il%2Fmango%2Fillustrations%2Fspot%2FPurchase.svg&w=256&q=75" alt="">
+                        <div>מכירה</div>
+                    </div>
+                    <div class="type chosen-type">
+                        <img src="https://www.yad2.co.il/publish-ad/_next/image?url=https%3A%2F%2Fassets.yad2.co.il%2Fmango%2Fillustrations%2Fspot%2FRent.svg&w=256&q=75" alt="">
+                        <div>השכרה</div>
+                    </div>
+                    <div class="type">
+                        <img class="img-smaller" src="https://www.yad2.co.il/publish-ad/_next/image?url=https%3A%2F%2Fassets.yad2.co.il%2Fmango%2Fillustrations%2Fspot%2FCommercial.svg&w=256&q=75" alt="">
+                        <div>מסחרי</div>
+                        <div class="type-details">מחסנים, קליניקות, משרדים</div>
+                    </div>
+                    <div class="type">
+                        <img class="img-smaller" src="https://www.yad2.co.il/publish-ad/_next/image?url=https%3A%2F%2Fassets.yad2.co.il%2Fmango%2Fillustrations%2Fspot%2Fbusiness-off.svg&w=256&q=75" alt="">
+                        <div>עסקים למכירה</div>
+                        <div class="type-details">הייטק, בתי קפה וכו׳</div>
+                    </div>
+                </div>
+                <div class="who-rents-container">
+                    <div class="who-rents">
+                        <div class="icon">
+                            <img src="https://www.yad2.co.il/publish-ad/_next/image?url=https%3A%2F%2Fassets.yad2.co.il%2Fmango%2Fillustrations%2Fminispot%2Fuser.svg&w=64&q=75" alt="man icon">
+                        </div>
+                        <div class="text">
+                            <div>רגע לפני שממשיכים, <span>מי מפרסם את הנכס?</span></div>
+                            <div>המידע יעזור לנו לדייק את הצורך ולהציג מידע רלוונטי בלבד</div>
+                        </div>
+                        <div class="boxes">
+                            <div class="box" (click)="openStep(2)">בעל הנכס</div>
+                            <div class="box">שוכר</div>
+                            <div class="box">אחר</div>
+                        </div>
+                </div>
+                </div>
+            </div>
+        </div>
+        <div class="step-container">
+            <div *ngIf="currentStep !== 2" class="close-step">
+                <div class="circle">2</div>
+                <span>כתובת הנכס</span>
+            </div>
+            <div *ngIf="currentStep === 2" class="open-step"></div>
+        </div>
+        <div class="step-container">
+            <div *ngIf="currentStep !== 3" class="close-step">
+                <div class="circle">3</div>
+                <span>על הנכס</span>
+            </div>
+            <div *ngIf="currentStep === 3" class="open-step"></div>
+        </div>
+        <div class="step-container">
+            <div *ngIf="currentStep !== 4" class="close-step">
+                <div class="circle">4</div>
+                <span>תשלומים, תאריכים ועוד</span>
+            </div>
+            <div *ngIf="currentStep === 4" class="open-step"></div>
+        </div>
+        <div class="step-container">
+            <div *ngIf="currentStep !== 5" class="close-step">
+                <div class="circle">5</div>
+                <span>תמונות וסרטונים</span>
+            </div>
+            <div *ngIf="currentStep === 5" class="open-step"></div>
+        </div>
+        <div class="step-container">
+            <div *ngIf="currentStep !== 6" class="close-step">
+                <div class="circle">6</div>
+                <span>פרטי התקשרות</span>
+            </div>
+            <div *ngIf="currentStep === 6" class="open-step"></div>
+        </div>
+        <div class="step-container">
+            <div *ngIf="currentStep !== 7" class="close-step">
+                <div class="circle">7</div>
+                <span>בחירת מסלול</span>
+            </div>
+            <div *ngIf="currentStep === 7" class="open-step"></div>
+        </div>
+    </div>
+</div>

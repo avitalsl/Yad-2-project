@@ -1,6 +1,6 @@
 import { Component, HostListener } from '@angular/core';
 import { Router } from '@angular/router';
-import { SearchService } from '../../pages/search.service';
+import { SearchService } from '../../services/search.service';
 
 @Component({
   selector: 'app-search-bar',

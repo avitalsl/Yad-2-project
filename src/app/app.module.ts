@@ -3,7 +3,7 @@ import { BrowserModule, provideClientHydration } from '@angular/platform-browser
 import { AppRoutingModule } from './app-routing.module';
 import { ReactiveFormsModule } from '@angular/forms';
 
-import { SearchService } from './pages/search.service';
+import { SearchService } from './services/search.service';
 import { AdsService } from './services/ads.service';
 import { DataService } from './services/data.service';
 
@@ -14,6 +14,10 @@ import { SearchResultsComponent } from './pages/search-results/search-results.co
 import { AdComponent } from './components/ad/ad.component';
 import { ResultsDisplayComponent } from './components/results-display/results-display.component';
 import { LoginPageComponent } from './pages/login-page/login-page.component';
+import { PersonalPageComponent } from './pages/personal-page/personal-page.component';
+import { CreateAddComponent } from './pages/create-add/create-add.component';
+import { PersonalHeaderComponent } from './components/personal-header/personal-header.component';
+import { ChooseAdTypeComponent } from './pages/choose-ad-type/choose-ad-type.component';
 
 
 
@@ -25,7 +29,11 @@ import { LoginPageComponent } from './pages/login-page/login-page.component';
     SearchResultsComponent,
     AdComponent,
     ResultsDisplayComponent,
-    LoginPageComponent
+    LoginPageComponent,
+    PersonalPageComponent,
+    CreateAddComponent,
+    PersonalHeaderComponent,
+    ChooseAdTypeComponent
   ],
   imports: [
     BrowserModule,

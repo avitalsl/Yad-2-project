@@ -1,6 +1,6 @@
 import { Component, Input } from '@angular/core';
 import { Ad } from '../../models/ad.model';
-import { SearchService } from '../../pages/search.service';
+import { SearchService } from '../../services/search.service';
 import { Subscription } from 'rxjs';
 
 @Component({

@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { DataService } from '../services/data.service';
+import { DataService } from './data.service';
 import { Ad } from '../models/ad.model';
 import { BehaviorSubject } from 'rxjs';
 

@@ -4,12 +4,22 @@ import { HeaderComponent } from './components/header/header.component';
 import { SearchBarComponent } from './components/search-bar/search-bar.component';
 import { SearchResultsComponent } from './pages/search-results/search-results.component';
 import { LoginPageComponent } from './pages/login-page/login-page.component';
+import { PersonalPageComponent } from './pages/personal-page/personal-page.component';
+import { authGuard } from './guards/auth.guard';
+import { PersonalHeaderComponent } from './components/personal-header/personal-header.component';
+import { ChooseAdTypeComponent } from './pages/choose-ad-type/choose-ad-type.component';
+import { CreateAddComponent } from './pages/create-add/create-add.component';
 
 const routes: Routes = [
 { path: 'header', component: HeaderComponent},
 { path: 'search-bar', component: SearchBarComponent},
 { path: 'search-results', component: SearchResultsComponent},
 { path: 'login-page', component: LoginPageComponent},
+{ path: 'personal-page', component: PersonalPageComponent, canActivate: [authGuard]},
+{ path: 'personal-header', component: PersonalHeaderComponent},
+{ path: 'choose-ad', component: ChooseAdTypeComponent},
+{ path: 'create-ad', component: CreateAddComponent},
+{ path: '**', redirectTo: '/search-results', pathMatch: 'full'}
 ];
 
 @NgModule({
