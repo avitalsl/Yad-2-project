@@ -8,7 +8,7 @@ import { Router } from '@angular/router';
   providedIn: 'root'
 })
 export class UserService {
-  isLoggedInSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(false); 
+  isLoggedInSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(true); 
   isLoggedIn = this.isLoggedInSubject.asObservable();
   loggedInUser: User | any = {}
 
