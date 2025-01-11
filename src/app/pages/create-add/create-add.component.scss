@@ -360,19 +360,25 @@
     .dropdown-options {
       position: absolute;
       top: 100%;
-      left: 0;
-      width: 100%;
+      left: 5;
+      width: 17rem;
       background-color: white;
       border: 1px solid #ccc;
       border-radius: 4px;
       box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+      max-height: calc(10 * 2.5rem);
+      overflow-y: auto;
       list-style: none;
+      color: rgb(54, 54, 54);
+      font-size: 1rem;
+      line-height: 2.5rem;
+      font-weight: 100;
       margin: 0;
       padding: 0;
       z-index: 1000;
     }
-    dropdown-options li {
-      padding: 0.5rem;
+    .dropdown-options li {
+      padding-right: 1rem;
       cursor: pointer;
     }
     

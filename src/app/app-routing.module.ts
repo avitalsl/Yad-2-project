@@ -9,13 +9,18 @@ import { authGuard } from './guards/auth.guard';
 import { PersonalHeaderComponent } from './components/personal-header/personal-header.component';
 import { ChooseAdTypeComponent } from './pages/choose-ad-type/choose-ad-type.component';
 import { CreateAddComponent } from './pages/create-add/create-add.component';
+import { NoMessagesComponent } from './components/no-messages/no-messages.component';
 
 const routes: Routes = [
 { path: 'header', component: HeaderComponent},
 { path: 'search-bar', component: SearchBarComponent},
 { path: 'search-results', component: SearchResultsComponent},
 { path: 'login-page', component: LoginPageComponent},
-{ path: 'personal-page', component: PersonalPageComponent, canActivate: [authGuard]},
+{ path: 'personal-page', component: PersonalPageComponent, canActivate: [authGuard],
+  children: [
+    {path: '', component: NoMessagesComponent}
+  ],
+},
 { path: 'personal-header', component: PersonalHeaderComponent},
 { path: 'choose-ad', component: ChooseAdTypeComponent},
 { path: 'create-ad', component: CreateAddComponent},

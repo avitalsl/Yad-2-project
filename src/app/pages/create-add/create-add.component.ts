@@ -14,23 +14,50 @@ export class CreateAddComponent implements OnInit {
   activeDirection: number = 1
   views: number[] = [4, 3, 2, 1]
   activeView: number = 1
-  isDropdownOpen: boolean = false;
-  selectedOption: { value: string; label: string } | null = null;
-
-  options = [
+  isTypeDropdownOpen: boolean = false
+  selectedType: { value: string; label: string } | null = null
+  propertyTypeOptions = [
     { value: 'apartment', label: 'דירה' },
-    { value: 'penthouse', label: 'פנטהאוז' },
-    { value: 'house', label: 'בית פרטי' },
-    { value: 'commercial', label: 'מסחרי' },
-  ];
+    { value: 'garden-apartment', label: 'דירת גן' },
+    { value: 'private-house', label: 'בית פרטי/קוטג׳' },
+    { value: 'penthouse', label: 'גג/פנטהאוז' },
+    { value: 'land-lots', label: 'מגרשים' },
+    { value: 'duplexes', label: 'דופלקס' },
+    { value: 'tourism', label: 'תיירות ונופש' },
+    { value: 'semi-detached', label: 'דו משפחתי' },
+    { value: 'basement', label: 'מרתף/פרטר' },
+    { value: 'triplex', label: 'טריפלקס' },
+    { value: 'housing-units', label: 'יחידת דיור' },
+    { value: 'farm', label: 'משק חקלאי' },
+    { value: 'auxiliary-farm', label: 'משק עזר' },
+    { value: 'assisted-living', label: 'דיור מוגן' },
+    { value: 'home-exchange', label: 'החלפת דירות' },
+    { value: 'sublet', label: 'סאבלט' },
+    { value: 'apartment-building', label: 'בניין מגורים (את הבניין כולו)' },
+    { value: 'studio', label: 'סטודיו/לופט' },
+    { value: 'storage-unit', label: 'מחסן' },
+    { value: 'buying-group', label: 'קב׳ רכישה/זכות לנכס' },
+    { value: 'parking', label: 'חניה' },
+    { value: 'general', label: 'כללי' },
+ ]
+ isConditionDropdownOpen: boolean = false
+ selectedCondition: { value: string; label: string } | null = null
+ conditionOptions = [
+  { value: 'new', label: 'חדש מקבלן (לא גרו בו בכלל)' },
+  { value: 'like-new', label: 'חדש (נכס בן עד 10 שנים)' },
+  { value: 'renovated', label: 'משופץ (שופץ ב5 השנים האחרונות)' },
+  { value: 'preserved', label: 'במצב שמור (במצב טוב, לא שופץ)' },
+  { value: 'needs-renovation', label: 'דרוש שיפוץ (דרוש לעבודות שיפוץ)' },
+]
+
 
   constructor() { }
 
   ngOnInit(): void {
     this.form = new FormGroup({
       location: new FormControl('', Validators.required),
-      street: new FormControl(''),
-      houseNumber: new FormControl(''),
+      street: new FormControl('', Validators.required),
+      houseNumber: new FormControl('', Validators.required),
       floor: new FormControl('', Validators.required),
       totalFloors: new FormControl('', Validators.required),
       onPillars: new FormControl(false),
@@ -75,17 +102,26 @@ export class CreateAddComponent implements OnInit {
       return;
     }
     this.openStep(3)
-  
   }
 
-  toggleDropdown(): void {
-    this.isDropdownOpen = !this.isDropdownOpen;
+  toggleDropdown(field: 'type' | 'condition'): void {
+    if (field === 'type') {
+      this.isTypeDropdownOpen = !this.isTypeDropdownOpen;
+      this.isConditionDropdownOpen = false;
+    } else if (field === 'condition') {
+      this.isConditionDropdownOpen = !this.isConditionDropdownOpen;
+      this.isTypeDropdownOpen = false;
+    }
   }
 
-  selectOption(option: { value: string; label: string }): void {
-    this.selectedOption = option;
-    this.isDropdownOpen = false;
-    this.form.get('type')?.setValue(option.value); // Update hidden select value
-  }
-  
-}
+  selectDropdownOption(field: 'type' | 'condition', option: { value: string, label: string}): void {
+    if (field === 'type') {
+      this.selectedType = option;
+      this.form.get('type')?.setValue(option.value)
+      this.isTypeDropdownOpen = false;
+    } else if (field === 'condition') {
+      this.selectedCondition = option;
+      this.form.get('condition')?.setValue(option.value)
+      this.isConditionDropdownOpen = false;
+     }
+}}
