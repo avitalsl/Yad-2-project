@@ -1,9 +1,10 @@
 :host {
-    min-height: 900px;
+    // min-height: 900px;
 }
 
 .main-container {
-    min-height: 900px;
+    height: 100vh;
+    width: 100%;
     background-color: rgb(255, 248, 239);
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -49,7 +50,7 @@
     gap: 15px;
     font-size: 1.5rem;
     padding-top: 40px;
-    min-height: 600px;
+    max-height: 800px;
     min-width: 400px;
 }
 

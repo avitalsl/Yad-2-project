@@ -1,5 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import {  FormGroup } from '@angular/forms';
+import { DropdownService } from '../../services/dropdown.service';
+import { FormsService } from '../../services/forms.service';
 
 @Component({
   selector: 'app-create-add',
@@ -7,7 +9,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
   styleUrl: './create-add.component.scss'
 })
 export class CreateAddComponent implements OnInit {
-  currentStep: number = 2
+  currentStep: number = 1
   form!: FormGroup
   isModalOpen: boolean = false;
   directions: number[] = [4, 3, 2, 1]
@@ -16,60 +18,26 @@ export class CreateAddComponent implements OnInit {
   activeView: number = 1
   isTypeDropdownOpen: boolean = false
   selectedType: { value: string; label: string } | null = null
-  propertyTypeOptions = [
-    { value: 'apartment', label: 'דירה' },
-    { value: 'garden-apartment', label: 'דירת גן' },
-    { value: 'private-house', label: 'בית פרטי/קוטג׳' },
-    { value: 'penthouse', label: 'גג/פנטהאוז' },
-    { value: 'land-lots', label: 'מגרשים' },
-    { value: 'duplexes', label: 'דופלקס' },
-    { value: 'tourism', label: 'תיירות ונופש' },
-    { value: 'semi-detached', label: 'דו משפחתי' },
-    { value: 'basement', label: 'מרתף/פרטר' },
-    { value: 'triplex', label: 'טריפלקס' },
-    { value: 'housing-units', label: 'יחידת דיור' },
-    { value: 'farm', label: 'משק חקלאי' },
-    { value: 'auxiliary-farm', label: 'משק עזר' },
-    { value: 'assisted-living', label: 'דיור מוגן' },
-    { value: 'home-exchange', label: 'החלפת דירות' },
-    { value: 'sublet', label: 'סאבלט' },
-    { value: 'apartment-building', label: 'בניין מגורים (את הבניין כולו)' },
-    { value: 'studio', label: 'סטודיו/לופט' },
-    { value: 'storage-unit', label: 'מחסן' },
-    { value: 'buying-group', label: 'קב׳ רכישה/זכות לנכס' },
-    { value: 'parking', label: 'חניה' },
-    { value: 'general', label: 'כללי' },
- ]
- isConditionDropdownOpen: boolean = false
- selectedCondition: { value: string; label: string } | null = null
- conditionOptions = [
-  { value: 'new', label: 'חדש מקבלן (לא גרו בו בכלל)' },
-  { value: 'like-new', label: 'חדש (נכס בן עד 10 שנים)' },
-  { value: 'renovated', label: 'משופץ (שופץ ב5 השנים האחרונות)' },
-  { value: 'preserved', label: 'במצב שמור (במצב טוב, לא שופץ)' },
-  { value: 'needs-renovation', label: 'דרוש שיפוץ (דרוש לעבודות שיפוץ)' },
-]
+  propertyTypeOptions: { value: string; label: string }[] = []
+  isConditionDropdownOpen: boolean = false
+  selectedCondition: { value: string; label: string } | null = null
+  conditionOptions: { value: string; label: string }[] = []
 
-
-  constructor() { }
+  constructor(private dropdownService: DropdownService, private formService: FormsService) { }
 
   ngOnInit(): void {
-    this.form = new FormGroup({
-      location: new FormControl('', Validators.required),
-      street: new FormControl('', Validators.required),
-      houseNumber: new FormControl('', Validators.required),
-      floor: new FormControl('', Validators.required),
-      totalFloors: new FormControl('', Validators.required),
-      onPillars: new FormControl(false),
-      neighborhood: new FormControl({ value: '', disabled: true }),
-      area: new FormControl({ value: '', disabled: true }),
-      type: new FormControl('', Validators.required),
-      condition: new FormControl('', Validators.required),
-      /* directions: new FormControl([]),
-      view: new FormControl([]), */
-      rearProperty: new FormControl(false),
-      updates: new FormControl(false)
-    })
+    this.form = this.formService.getPropertyFormFields()
+    this.propertyTypeOptions = this.dropdownService.getPropertyTypeOptions()
+    this.conditionOptions = this.dropdownService.getConditionOptions()
+    console.log('Form controls:', this.form.controls); // Log all form controls
+
+  //   const typeControl = this.form.get('type');
+  //   console.log('Type control:', typeControl); // Check if `type` exists and is correctly set up
+
+  //   typeControl?.valueChanges.subscribe(() => {
+  //   console.log('Touched:', typeControl?.touched);
+  //   console.log('Valid:', typeControl?.valid);
+  // });
   }
 
   openModal(): void {
@@ -98,10 +66,11 @@ export class CreateAddComponent implements OnInit {
 
   handleSubmit() {
     if (this.form.invalid) {
+      console.log('Marking all fields as touched');
       this.form.markAllAsTouched()
       return;
     }
-    this.openStep(3)
+    this.openStep(this.currentStep + 1)
   }
 
   toggleDropdown(field: 'type' | 'condition'): void {
@@ -124,4 +93,18 @@ export class CreateAddComponent implements OnInit {
       this.form.get('condition')?.setValue(option.value)
       this.isConditionDropdownOpen = false;
      }
-}}
+  }
+  onPropertyTypeSelected(option: { value: string, label: string}): void {
+    console.log('Property Type Selected:', option)
+  }
+
+  onConditionSelected(option: { value: string; label: string }): void {
+    console.log('Selected Condition:', option);
+  }
+
+  onTypeSelected(option: {value: string, label: string}): void {
+    console.log('Property Type Selected:', option);
+    this.form.get('type')?.setValue(option.value)
+  }
+  
+}

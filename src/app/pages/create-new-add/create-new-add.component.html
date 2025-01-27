@@ -1,0 +1,15 @@
+<div class="page-containet">
+    <div class="steps-container">
+        <div class="step" *ngFor="let step of steps; let i = index" (click)="toggleStep(i)">
+            <div class="step-header">
+                <div class="circle">{{i+1}}</div>
+                <div class="step-title">
+                    {{step.header}}
+                </div>
+            </div>
+            <div class="step-content" *ngIf="openedStep === i">
+                <ng-container *ngComponentOutlet="step.component"></ng-container>
+            </div>
+        </div>
+    </div>
+</div>

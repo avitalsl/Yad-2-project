@@ -19,8 +19,6 @@
                     <div class="type chosen-type">
                         <img src="https://www.yad2.co.il/publish-ad/_next/image?url=https%3A%2F%2Fassets.yad2.co.il%2Fmango%2Fillustrations%2Fspot%2FRent.svg&w=256&q=75" alt="">
                         <div>השכרה</div>
-                    </div>
-                    <div class="type">
                         <img class="img-smaller" src="https://www.yad2.co.il/publish-ad/_next/image?url=https%3A%2F%2Fassets.yad2.co.il%2Fmango%2Fillustrations%2Fspot%2FCommercial.svg&w=256&q=75" alt="">
                         <div>מסחרי</div>
                         <div class="type-details">מחסנים, קליניקות, משרדים</div>
@@ -128,56 +126,30 @@
                             <input id="area" type="text" formControlName="area">
                             <p>המידע הזה מגיע מגוף ממשלתי ולא ניתן לשינוי</p>
                         </div>
-                        <div class="form-field-type form-field">
+                        <div class="form-field-type">
                             <label for="type">סוג הנכס*</label>
-                            <div class="custom-dropdown-container">
-                                <select id="type" formControlName="type" class="hidden-select"
-                                [class.error]="!form.get('type')?.valid && form.get('type')?.touched">
-                                    <option *ngFor="let option of propertyTypeOptions" [value]="option.value">
-                                        {{ option.label }}
-                                    </option>
-                                </select>
-                                <div class="dropdown-selected form-field" (click)="toggleDropdown('type')">
-                                    {{ selectedType?.label || 'בחר סוג נכס' }}
-                                </div>
-                                <ul class="dropdown-options" *ngIf="isTypeDropdownOpen">
-                                    <li
-                                      *ngFor="let option of propertyTypeOptions"
-                                      (click)="selectDropdownOption('type', option)"
-                                      [class.active]="option.value === selectedType?.value">
-                                      {{ option.label }}
-                                    </li>
-                                </ul>
+                            <app-dropdown [id]="'dropdown-type'" [options]="propertyTypeOptions" placeholder="בחר סוג הנכס"
+                            [(selectedOption)]="selectedType" (optionSelected)="onPropertyTypeSelected($event)"
+                            [hasError]="!form.get('type')?.valid && form.get('type')?.touched"
+                            formControlName="type">
+                            </app-dropdown>
+                            <div *ngIf="!form.get('type')?.valid && form.get('type')?.touched" class="error-message">
+                                שדה חובה
                             </div>
-                           <div *ngIf="!form.get('type')?.valid && form.get('type')?.touched" class="error-message">שדה חובה</div>
                         </div>
                         <div class="form-field-condition form-field">
                             <label for="condition">מצב הנכס*</label>
-                            <div class="custom-dropdown-container">
-                                <select id="condition" formControlName="condition" class="hidden-select"
-                                [class.error]="!form.get('condition')?.valid && form.get('condition')?.touched">
-                                    <option *ngFor="let option of conditionOptions" [value]="option.value">
-                                        {{ option.label }}
-                                    </option>
-                                </select>
-                                <div class="dropdown-selected form-field" (click)="toggleDropdown('condition')">
-                                    {{ selectedCondition?.label || 'משופץ? חדש מקבלן?' }}
-                                </div>
-                                <ul class="dropdown-options" *ngIf="isConditionDropdownOpen">
-                                    <li
-                                      *ngFor="let option of conditionOptions"
-                                      (click)="selectDropdownOption('condition', option)"
-                                      [class.active]="option.value === selectedCondition?.value">
-                                      {{ option.label }}
-                                    </li>
-                                </ul>
-                            </div>
+                            <app-dropdown [id]="'dropdown-condition'" [options]="conditionOptions" placeholder="משופץ? חדש מקבלן?"
+                            [(selectedOption)]="selectedCondition" (optionSelected)="onConditionSelected($event)"
+                            [hasError]="!form.get('condition')?.valid && form.get('condition')?.touched"
+                            formControlName="condition">    
+                            </app-dropdown>
                             <div *ngIf="!form.get('condition')?.valid && form.get('condition')?.touched" class="error-message">שדה חובה</div> 
                         </div>
                         <div class="form-field-directions">
                             <label for="directions">כיווני אוויר</label>
                             <div class="directions-grid">
-                                <button id="directions"
+                                <button type="button" id="directions"
                                 *ngFor="let direction of directions"
                                 [class.active]="direction === activeDirection"
                                 (click)="setActiveDirection(direction)"
@@ -189,7 +161,7 @@
                         <div class="form-field-view">
                             <label for="nof">נוף פתוח</label>
                             <div class="view-grid">
-                                <button id="nof"
+                                <button type="button" id="nof"
                                 *ngFor="let view of views"
                                 [class.active]="view === activeView"
                                 (click)="setActiveView(view)"
@@ -215,12 +187,14 @@
                 </form>
             </div>
         </div>
-        <div class="step-container">
+        <div class="step-container index3">
             <div *ngIf="currentStep !== 3" class="close-step">
                 <div class="circle">3</div>
                 <span>על הנכס</span>
             </div>
-            <div *ngIf="currentStep === 3" class="open-step"></div>
+            <div *ngIf="currentStep === 3" class="open-step">
+                <app-create-add-step3></app-create-add-step3>
+            </div>
         </div>
         <div class="step-container">
             <div *ngIf="currentStep !== 4" class="close-step">

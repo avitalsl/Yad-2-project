@@ -10,6 +10,7 @@ import { PersonalHeaderComponent } from './components/personal-header/personal-h
 import { ChooseAdTypeComponent } from './pages/choose-ad-type/choose-ad-type.component';
 import { CreateAddComponent } from './pages/create-add/create-add.component';
 import { NoMessagesComponent } from './components/no-messages/no-messages.component';
+import { CreateNewAddComponent } from './pages/create-new-add/create-new-add.component';
 
 const routes: Routes = [
 { path: 'header', component: HeaderComponent},
@@ -24,6 +25,7 @@ const routes: Routes = [
 { path: 'personal-header', component: PersonalHeaderComponent},
 { path: 'choose-ad', component: ChooseAdTypeComponent},
 { path: 'create-ad', component: CreateAddComponent},
+{ path : 'create-new-add', component: CreateNewAddComponent},
 { path: '**', redirectTo: '/search-results', pathMatch: 'full'}
 ];
 
