@@ -1,0 +1,43 @@
+<div class="form-container">
+    <form [formGroup]="form">
+        <div class="about-the-property">
+            <div class="num-of-rooms">
+                <label for="num-of-rooms">מספר חדרים*</label>
+                <app-dropdown></app-dropdown>
+            </div>
+            <div class="bathromms">
+                <label for="bathrooms">חדרי מקלחת</label>
+                <div class="bathroom-options">
+                    <button type="button" *ngFor="let bathroom of bathrooms">
+                        {{bathroom}}
+                    </button>
+                </div>
+            </div>
+            <div class="parking">
+                <label for="parkings">חניה</label>
+                <div class="parking-options">
+                    <button type="button" *ngFor="let parking of parkings">
+                        {{parking}}
+                    </button>
+                </div>
+            </div>
+            <div class="balcony">
+                <label for="balcony">מרפסת</label>
+                <div class="balcony-options">
+                    <button type="button" *ngFor="let balcony of balconyOptions">
+                        {{balcony}}
+                    </button>
+                </div>
+            </div>
+        </div>
+        <app-devider [width]="'90%'"></app-devider>
+        <div class="property-features">
+            <button type="button" *ngFor="let detail of properytDetails">
+                <span [innerHTML]="detail.icon" class="button-icon"></span>
+                {{detail.name}}
+            </button>
+        </div>
+        <div class="property-details"></div>
+        <div class="about-property-buttons"></div>
+    </form>
+</div>

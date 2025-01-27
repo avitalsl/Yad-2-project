@@ -1,0 +1,19 @@
+.button-icon {
+    
+}
+
+button {
+    padding: 0.5rem;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: white;
+    height: 2.5rem;
+    // display: flex;
+    // align-items: center;
+    // justify-content: space-between;
+    cursor: pointer;
+}
+
+.property-features button {
+    width: 14rem;
+}
