@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { CreateAddStepsService } from '../../services/create-add-steps.service';
 
 @Component({
   selector: 'app-create-add-step7',
@@ -7,4 +8,14 @@ import { Component } from '@angular/core';
 })
 export class CreateAddStep7Component {
 
+  constructor(private stepsService: CreateAddStepsService) {}
+
+
+  openPreviousStep() {
+    this.stepsService.getNextStep();
+  }
+
+  createFinalAd() {
+    
+  }
 }

@@ -1,4 +1,5 @@
 import { Component } from '@angular/core';
+import { CreateAddStepsService } from '../../services/create-add-steps.service';
 
 @Component({
   selector: 'app-create-add-step6',
@@ -6,5 +7,18 @@ import { Component } from '@angular/core';
   styleUrl: './create-add-step6.component.scss'
 })
 export class CreateAddStep6Component {
+  constructor(private stepsService: CreateAddStepsService) {}
+  moreThen1Contact = false;
 
+  addOrRemoveContact() {
+    this.moreThen1Contact = !this.moreThen1Contact;
+  }
+
+  openPreviousStep() {
+    this.stepsService.getNextStep();
+  }
+
+  openNextStep() {
+    this.stepsService.getPreviousStep();
+  }
 }

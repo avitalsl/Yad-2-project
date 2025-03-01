@@ -1,1 +1,67 @@
-<p>create-add-step5 works!</p>
+<div class="step-container">
+    <div class="step-title">
+        <div class="circle green">5</div>
+        <div>תמונות וסרטונים</div>
+    </div>
+    <div class="text">
+        <p>ניתן להעלות עד 10 תמונות ע״י גרירה או לחיצה על כפתור הפלוס. אחרי הבחירה, בחרו את מרכז התמונה כדי שתופיע באתר בצורה המוקטנת הטובה ביותר.<br>
+        אין לכם מה לדאוג, בגלריה התמונה תופיע בגודלה המקורי</p>
+    </div>
+    <app-devider></app-devider>
+    <div class="pics-and-vids">
+        <div class="vid-container">
+            <div>סרטון הנכס</div>
+            <div class="drop-vid-container">
+                <div class="drop-zone" (dragover)="onDragOver($event)" (drop)="onDrop($event)"
+                (dragleave)="onDragLeave($event)">  
+                    <div class="icon-and-text-container" *ngIf="videosList.length === 0">
+                        <div class="drop-zone-icon" (click)="videoInput.click()">
+                            <img width="48" height="48" src="assets/icons/icons8-add-video-24.png" alt="external-Add-Video-video-actions-and-files-those-icons-flat-those-icons"/>
+                        </div>
+                        <div class="drop-zone-text">גרור ושחרר או העלה את הקובץ שלך</div>
+                    </div>
+                    <input #videoInput type="file" multiple accept="video/*" (change)="onFileChange($event, 'video')" hidden>
+                </div>
+                <ng-container *ngIf="videosList.length > 0">
+                    <div class="video-container">
+                        <ul class="video-list">
+                            <li *ngFor="let video of videosList; let i = index">
+                              {{video.name}}
+                              <button class="remove-btn" (click)="removeFile(i, 'video')">✖</button>
+                            </li>
+                        </ul>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+        <div class="pic-container">
+            <div>תמונות הנכס</div>
+            <div class="drop-vid-container">
+                <div class="drop-zone" (dragover)="onDragOver($event)" (drop)="onDrop($event)"
+                (dragleave)="onDragLeave($event)">  
+                    <div class="icon-and-text-container" *ngIf="picsList.length === 0">
+                        <div class="drop-zone-icon" (click)="picInput.click()">
+                            <img width="54" height="54" src="assets/icons/icons8-add-picture-64.png" alt="external-Add-Video-video-actions-and-files-those-icons-flat-those-icons"/>
+                        </div>
+                        <div class="drop-zone-text">גרור ושחרר או העלה את הקובץ שלך</div>
+                    </div>
+                    <input #picInput type="file" multiple accept="pic/*" (change)="onFileChange($event, 'pic')" hidden>
+                </div>
+                <ng-container *ngIf="picsList.length > 0">
+                    <div class="video-container">
+                        <ul class="video-list">
+                            <li *ngFor="let pic of picsList; let i = index">
+                              {{pic.name}}
+                              <button class="remove-btn" (click)="removeFile(i, 'pic')">✖</button>
+                            </li>
+                        </ul>
+                    </div>
+                </ng-container>
+            </div>
+        </div>
+    </div>
+    <div class="form-buttons">
+        <button type="button" class="back-button" (click)="openPreviousStep()">חזרה</button>
+        <button class="continue-button" (click)="openNextStep()">המשך לשלב הבא</button>
+    </div>
+</div>

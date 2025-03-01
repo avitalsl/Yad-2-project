@@ -1,4 +1,4 @@
-import { Component, Input, HostListener, Output, EventEmitter, forwardRef, OnInit, OnDestroy } from '@angular/core';
+import { Component, Input, HostListener, Output, EventEmitter, forwardRef, OnInit, OnDestroy, SimpleChanges } from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { DropdownService } from '../../services/dropdown.service';
 import { Subscription } from 'rxjs';
@@ -33,7 +33,7 @@ export class DropdownComponent implements ControlValueAccessor, OnInit, OnDestro
       if (id !== this.id) {
         this.isOpen = false;
       }
-    });
+    })
   }
 
   ngOnDestroy(): void {

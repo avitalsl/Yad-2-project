@@ -7,6 +7,7 @@ import { Subject } from 'rxjs';
 export class DropdownService {
   private currentOpenedDroptown: string = ''
   dropdownStateChange = new Subject<string>()
+  numOfPayments: any[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
 
   constructor() { }
 
@@ -76,6 +77,24 @@ export class DropdownService {
       { value: '12.5', label: '12.5' }
     ]
   }
+
+  getNumOfPaymentsOptions() {
+    return [
+      { value: '1', label: 'חודשי' },
+      { value: '2', label: 'חודשיים' },
+      { value: '3', label: 'רבעון' },
+      { value: '4', label: 'רבעוניים' },
+      { value: '5', label: '5 חודשים' },
+      { value: '6', label: 'חצי שנתי' },
+      { value: '7', label: '7 חודשים' },
+      { value: '8', label: '8 חודשים' },
+      { value: '9', label: '9 חודשים' },
+      { value: '10', label: '10 חודשים' },
+      { value: '11', label: '11 חודשים' },
+      { value: '12', label: 'שנתי' },
+      { value: 'גמיש', label: 'גמיש' }
+    ]
+   }
 
   setOpenedDropdown(id: string): void {
     if (this.currentOpenedDroptown !== id) {

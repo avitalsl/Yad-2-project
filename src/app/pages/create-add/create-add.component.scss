@@ -77,8 +77,6 @@
         }
   
         .circle {
-          width: 1.7rem;
-          height: 1.7rem;
           border: 0.15rem solid #d0cfcf;
           border-radius: 50%;
           font-size: 1.1rem;
@@ -202,7 +200,7 @@
   .index2 {
     overflow: auto;
     .open-step {
-      
+      overflow: auto;
       height: fit-content;
       font-size: 0.9rem;
       .error-message {
@@ -354,50 +352,7 @@
     .hidden-select {
       display: none;
     }
-    // .custom-dropdown-container {
-    //   position: relative;
-    //   width: 300px;
-    //   font-size: 1rem;
-    // }
-    // .dropdown-selected {
-    //   padding: 0.5rem;
-    //   border: 1px solid #ccc;
-    //   border-radius: 5px;
-    //   color: #ccc;
-    //   background-color: white;
-    //   width: 17rem;
-    //   height: 3rem;
-    //   justify-content: center;
-    //   cursor: pointer;
-    // }
-    // .dropdown-options {
-    //   position: absolute;
-    //   top: 100%;
-    //   left: 5;
-    //   width: 17rem;
-    //   background-color: white;
-    //   border: 1px solid #ccc;
-    //   border-radius: 4px;
-    //   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
-    //   max-height: calc(10 * 2.5rem);
-    //   overflow-y: auto;
-    //   list-style: none;
-    //   color: rgb(54, 54, 54);
-    //   font-size: 1rem;
-    //   line-height: 2.5rem;
-    //   font-weight: 100;
-    //   margin: 0;
-    //   padding: 0;
-    //   z-index: 1000;
-    // }
-    // .dropdown-options li {
-    //   padding-right: 1rem;
-    //   cursor: pointer;
-    // }
-    
-    // .dropdown-options li:hover {
-    //   background-color: #f0f0f0;
-    // }
+   
     
     // .dropdown-options li.active {
     //   background-color: #007bff;

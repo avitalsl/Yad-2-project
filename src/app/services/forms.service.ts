@@ -5,7 +5,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
   providedIn: 'root'
 })
 export class FormsService {
-  createPropertyForm(fields: {name: string, value: any, validators?: any[]}[],): FormGroup {
+  createForm(fields: {name: string, value: any, validators?: any[]}[],): FormGroup {
     const formGroup: {[key: string]: FormControl} = {}
     fields.forEach((field) => {
       formGroup[field.name] = new FormControl(field.value, field.validators);
@@ -20,7 +20,7 @@ export class FormsService {
   constructor() { }
 
   getPropertyFormFields(): FormGroup {
-    return this.createPropertyForm([
+    return this.createForm([
       { name: 'location', value: '', validators: [Validators.required] },
       { name: 'street', value: '', validators: [Validators.required] },
       { name: 'houseNumber', value: '', validators: [Validators.required] },
@@ -39,13 +39,30 @@ export class FormsService {
   }
 
   getCreateAddStep3FormFields(): FormGroup {
-    return this.createPropertyForm([
+    return this.createForm([
       { name: 'numOfRooms', value: '', validators: [Validators.required] },
       { name: 'bathrooms', value: '', validators: [Validators.required] },
       { name: 'parking', value: '', validators: [Validators.required] },
       { name: 'balcony', value: '', validators: [Validators.required] },
       { name: 'propertyCharacteristics', value: '', validators: [Validators.required] },
       { name: 'propertydescription', value: false },
+    ])
+  }
+
+  getcreateAddStep4FormFields(): FormGroup {
+    return this.createForm([
+      { name: 'numOfPayments', value: '', validators: [Validators.required] },
+      { name: 'houseComitteFee', value: '', validators: [Validators.required] },
+      { name: 'properyTax', value: '', validators: [Validators.required] },
+      { name: 'builtSquareMeters', value: '', validators: [Validators.required] },
+      { name: 'gardenSquareMeters', value: '', validators: [Validators.required] },
+      { name: 'totalSquareMeters', value: '', validators: [Validators.required] },
+      { name: 'price', value: '', validators: [Validators.required] },
+      { name: 'pricePerSquareMeter', value: '', validators: [Validators.required] },
+      { name: 'entryDate', value: '', validators: [Validators.required] },
+      { name: 'immediateEntry', value: '', validators: [Validators.required] },
+      { name: 'isFlexible', value: '', validators: [Validators.required] },
+      { name: 'isLongTerm', value: '', validators: [Validators.required] },
     ])
   }
 }

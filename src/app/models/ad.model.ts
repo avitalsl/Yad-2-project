@@ -1,4 +1,4 @@
-export interface Ad {
+export type Ad = {
     residence: string,
     city: string,
     address: string,
