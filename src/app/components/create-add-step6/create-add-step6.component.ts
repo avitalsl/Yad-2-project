@@ -18,6 +18,8 @@ export class CreateAddStep6Component {
     this.stepsService.getNextStep();
   }
 
+  handleSubmit() {}
+
   openNextStep() {
     this.stepsService.getPreviousStep();
   }

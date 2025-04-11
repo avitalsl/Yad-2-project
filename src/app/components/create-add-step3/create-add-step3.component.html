@@ -3,7 +3,7 @@
         <div class="circle green">3</div>
         <div>על הנכס</div>
     </div>
-    <form [formGroup]="form">
+    <form [formGroup]="form" (ngSubmit)="handleSubmit($event)">
         <div class="about-the-property">
             <div class="num-of-rooms">
                 <label for="num-of-rooms">מספר חדרים*</label>
@@ -65,7 +65,7 @@
         </div>
         <div class="form-buttons">
             <button type="button" class="back-button" (click)="openPreviousStep()">חזרה</button>
-            <button class="continue-button" (click)="openNextStep()">המשך לשלב הבא</button>
+            <button class="continue-button">המשך לשלב הבא</button>
         </div>
     </form>
 </div>

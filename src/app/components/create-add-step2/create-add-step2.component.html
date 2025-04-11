@@ -63,12 +63,12 @@
         </div>
         <div class="form-field-neighborhood form-field greyed-out">
             <label for="neighborhood">שכונה</label>
-            <input id="neighborhood" type="text" formControlName="neighborhood">
+            <input id="neighborhood" type="text" formControlName="neighborhood" [attr.disabled]="true">
             <p>המידע הזה מגיע מגוף ממשלתי ולא ניתן לשינוי</p>
         </div>
         <div class="form-field-area form-field greyed-out">
             <label for="area">אזור</label>
-            <input id="area" type="text" formControlName="area">
+            <input id="area" type="text" formControlName="area" [attr.disabled]="true">
             <p>המידע הזה מגיע מגוף ממשלתי ולא ניתן לשינוי</p>
         </div>
         <div class="form-field-type">
@@ -126,7 +126,7 @@
         </div>
         <div class="form-buttons">
             <button type="button" class="back-button">חזרה</button>
-            <button class="continue-button">המשך לשלב הבא</button>
+            <button class="continue-button" (click)="handleSubmit($event)">המשך לשלב הבא</button>
         </div>
     </div>
 </form>

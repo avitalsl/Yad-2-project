@@ -28,6 +28,9 @@ import { CreateAddStep4Component } from './components/create-add-step4/create-ad
 import { CreateAddStep5Component } from './components/create-add-step5/create-add-step5.component';
 import { CreateAddStep6Component } from './components/create-add-step6/create-add-step6.component';
 import { CreateAddStep7Component } from './components/create-add-step7/create-add-step7.component';
+import { AdPageComponent } from './pages/ad-page/ad-page.component';
+import { ButtonComponent } from './components/button/button.component';
+import { SmallAdComponent } from './components/small-ad/small-ad.component';
 
 
 
@@ -53,7 +56,10 @@ import { CreateAddStep7Component } from './components/create-add-step7/create-ad
     CreateAddStep4Component,
     CreateAddStep5Component,
     CreateAddStep6Component,
-    CreateAddStep7Component
+    CreateAddStep7Component,
+    AdPageComponent,
+    ButtonComponent,
+    SmallAdComponent
   ],
   imports: [
     BrowserModule,

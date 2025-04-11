@@ -13,12 +13,12 @@
         </div>
         <div class="house-comitte form-field">
             <label for="house-comitte">ועד בית</label>
-            <input type="text" id="house-comitte" formControlName="houseComitteFee" 
+            <input type="text" id="house-comitte" formControlName="houseCommitteeFee" 
             placeholder="תשלום לועד בית">
         </div>
         <div class="property-tax">
             <label for="property-tax">ארנונה לחודשיים</label>
-            <input type="text" id="property-tax" formControlName="properyTax"
+            <input type="text" id="property-tax" formControlName="propertyTax"
             placeholder="סכום הארנונה לתשלום">
         </div>
         <app-devider></app-devider>
@@ -66,7 +66,7 @@
         </div>
         <div class="form-buttons">
             <button type="button" class="back-button" (click)="openPreviousStep()">חזרה</button>
-            <button class="continue-button" (click)="openNextStep()">המשך לשלב הבא</button>
+            <button class="continue-button" (click)="handleSubmit($event)">המשך לשלב הבא</button>
         </div>
     </form>
 </div>

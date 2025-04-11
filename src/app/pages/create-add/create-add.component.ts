@@ -26,18 +26,9 @@ export class CreateAddComponent implements OnInit {
   constructor(private dropdownService: DropdownService, private formService: FormsService) { }
 
   ngOnInit(): void {
-    this.form = this.formService.getPropertyFormFields()
+    // this.form = this.formService.getPropertyFormFields()
     this.propertyTypeOptions = this.dropdownService.getPropertyTypeOptions()
     this.conditionOptions = this.dropdownService.getConditionOptions()
-    console.log('Form controls:', this.form.controls); // Log all form controls
-
-  //   const typeControl = this.form.get('type');
-  //   console.log('Type control:', typeControl); // Check if `type` exists and is correctly set up
-
-  //   typeControl?.valueChanges.subscribe(() => {
-  //   console.log('Touched:', typeControl?.touched);
-  //   console.log('Valid:', typeControl?.valid);
-  // });
   }
 
   openModal(): void {

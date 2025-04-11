@@ -1,0 +1,643 @@
+
+  
+$primary-color: rgb(255, 113, 0);
+$secondary-color: rgb(16, 173, 111);
+$dark-gray: rgb(54, 54, 54);
+$light-gray: rgb(130, 130, 130);
+$border-gray: rgb(238, 238, 238);
+$max-width: 1200px;
+$spacing-unit: 20px;
+$border-radius: 10px;
+
+// בסיס לדף
+.page-container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+.main-content {
+  max-width: 1200px;
+  margin: $spacing-unit;
+  padding-top: $spacing-unit;
+  margin: 0 auto;
+  svg {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+// כפתורים כלליים
+button {
+  height: 30px;
+  width: 90px;
+  border: 1px solid #ccc;
+  border-radius: 50px;
+  background-color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+
+  &:hover {
+    border-color: $primary-color;
+  }
+
+  &.active {
+    border-color: $primary-color;
+    background-color: #fff7f0;
+    color: $primary-color;
+    font-weight: bold;
+  }
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  background-color: #fff;
+  border: none;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  z-index: 1;
+
+  &.left-arrow {
+    left: 0;
+  }
+
+  &.right-arrow {
+    right: 0;
+  }
+}
+
+// גלריית תמונות
+.img-gallery-container {
+  position: relative;
+}
+
+.img-gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 10px;
+  height: 511px;
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+
+    &:first-child {
+      grid-column: 1 / 2;
+      grid-row: 1 / 3;
+      border-top-right-radius: $border-radius;
+      border-bottom-right-radius: $border-radius;
+    }
+
+    &:nth-child(2) {
+      grid-column: 2 / 3;
+      grid-row: 1 / 2;
+      border-top-left-radius: $border-radius;
+    }
+
+    &:nth-child(3) {
+      grid-column: 2 / 3;
+      grid-row: 2 / 3;
+      border-bottom-left-radius: $border-radius;
+    }
+  }
+}
+
+.img-gallery-btns {
+  display: flex;
+  gap: 10px;
+  margin-top: 10px;
+
+  .save-btn,
+  .share-btn {
+    position: absolute;
+    top: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    padding: 8px 16px;
+    background-color: #fff;
+    color: $dark-gray;
+    font-size: 0.8rem;
+    transition: background-color 0.3s;
+
+    &.save-btn {
+      right: 10px;
+    }
+
+    &.share-btn {
+      right: 110px;
+    }
+  }
+}
+
+// פרטי הנכס
+.details-container {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 40px;
+}
+
+.main-column {
+  grid-column: 1 / 3;
+  grid-row: 1 / 11;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-unit;
+  max-width: 750px;
+  overflow-y: auto;
+
+  .basic-details {
+    display: flex;
+    flex-direction: column;
+    h2 {
+      font-size: 1.9rem;
+      font-weight: bold;
+      color: $dark-gray;
+      margin-bottom: 0;
+    }
+
+    h3 {
+      font-size: 1rem;
+      color: $dark-gray;
+      margin-top: 5px;
+    }
+
+    .property-summary-container {
+      margin: $spacing-unit 0;
+      font-size: 1rem;
+      color: $dark-gray;
+
+      .property-summary {
+        display: flex;
+        justify-content: space-around;
+        width: 60%;
+        min-width: 320px;
+        border: 1px solid rgb(238, 238, 238);
+        border-radius: $border-radius;
+        padding: 10px;
+
+        .property-summary-item {
+          display: flex;
+          align-items: center;
+          gap: 5px;
+
+          svg {
+            transform: scale(0.9);
+          }
+        }
+      }
+    }
+
+    p {
+      font-size: 0.9rem;
+      margin-top: 30px;
+    }
+
+    .link-to-map {
+      display: flex;
+      align-items: center;
+      font-size: 0.9rem;
+      color: $primary-color;
+      margin-top: $spacing-unit;
+
+      svg {
+        transform: scale(0.8);
+      }
+    }
+  }
+}
+
+// פרטים נוספים
+.more-details {
+  .additional-details-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: 100px;
+    row-gap: 10px;
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+
+    li {
+      display: flex;
+      justify-content: space-between;
+      padding: 5px 0;
+      font-size: 1rem;
+      color: #666;
+
+      span {
+        font-weight: bold;
+        color: $dark-gray;
+      }
+    }
+  }
+
+  .includes-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    list-style: none;
+    padding: 0;
+    margin: 10px 0;
+
+    li {
+      display: flex;
+      align-items: center;
+      font-size: 0.9rem;
+      gap: 5px;
+    }
+  }
+}
+
+// ספקי חשמל
+.electric-providers {
+  svg {
+    width: 10px;
+    height: 10px;
+  }
+
+  button {
+    width: 150px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    border-radius: $border-radius;
+    box-shadow: 0 2px 8px rgba($dark-gray, 0.2);
+    padding: 5px 10px;
+    margin: 10px;
+    background-color: #fff;
+    color: $dark-gray;
+    font-size: 0.8rem;
+  }
+}
+
+// מידע על השכונה
+.neighborhood-info {
+  padding: 10px;
+
+  h3 {
+    color: $light-gray;
+    padding: 10px 0;
+  }
+
+  .charactarictics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: $spacing-unit;
+    column-gap: 60px;
+    list-style: none;
+    padding: 0;
+
+    li {
+      div {
+        display: flex;
+        justify-content: space-between;
+      }
+
+      meter {
+        width: 100%;
+
+        &::-webkit-meter-bar {
+          background: #e0e0e0;
+          border: 1px solid #ccc;
+          border-radius: 5px;
+        }
+
+        &::-webkit-meter-optimum-value,
+        &::-webkit-meter-suboptimum-value,
+        &::-webkit-meter-even-less-good-value {
+          background: blue;
+          border-radius: 5px;
+        }
+      }
+    }
+  }
+}
+
+// הוספת חוות דעת
+.add-opinion {
+  border: 1px solid $border-gray;
+  border-radius: $border-radius;
+  padding: 15px $spacing-unit;
+  margin: 15px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  .right-container {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    grid-template-rows: 1fr 1fr;
+    column-gap: 10px;
+
+    .building-icon {
+      grid-row: 1 / 3;
+      transform: scale(1.2);
+      justify-self: center;
+      align-self: center;
+    }
+
+    h3 {
+      margin: 10px 0 0;
+      font-weight: bold;
+    }
+
+    p {
+      margin: 0 0 10px;
+      font-weight: lighter;
+    }
+  }
+
+  button {
+    width: 150px;
+    height: 40px;
+    color: $primary-color;
+    border-color: $primary-color;
+    font-weight: bold;
+    border-width: 1.5px;
+  }
+}
+
+// היסטוריית שווי
+.value-history {
+  .graph {
+    border: 1px solid $border-gray;
+    border-radius: $border-radius;
+    padding: 30px 0;
+  }
+}
+
+// חינוך
+.education {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-unit;
+
+  .education-types {
+    display: flex;
+    gap: 10px;
+
+    button {
+      width: 120px;
+      height: 40px;
+      border-color: #ccc;
+      color: $dark-gray;
+      font-weight: bold;
+      border-width: 1.5px;
+    }
+  }
+
+  .gallery-container {
+    position: relative;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+    overflow: hidden;
+
+    .gallery {
+      display: flex;
+      overflow-x: auto;
+      scroll-behavior: smooth;
+      padding: 10px 0;
+      gap: $spacing-unit;
+
+      &::-webkit-scrollbar {
+        display: none;
+      }
+
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+
+      .gallery-item {
+        flex: 0 0 250px;
+        min-width: 250px;
+        height: 150px;
+        background-color: #fff;
+        border-radius: $border-radius;
+        box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        padding: 15px;
+
+        h3 {
+          margin: 0;
+          font-size: 1.2rem;
+        }
+
+        p {
+          margin: 5px 0 0;
+          font-size: 0.9rem;
+          color: #666;
+        }
+      }
+    }
+  }
+}
+
+// עמודה צדדית
+.side-column {
+  grid-column: 3 / 4;
+  grid-row: 1 / 2;
+  position: sticky;
+  top: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-unit;
+
+  .price-and-contact {
+    height: 300px;
+    width: 375px;
+    border: 1px solid $border-gray;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+    border-radius: $border-radius;
+    padding: 30px;
+    margin-top: 50px;
+    display: flex;
+    flex-direction: column;
+    gap: $spacing-unit;
+
+    .top-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-unit;
+
+      div {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: $dark-gray;
+      }
+
+      a {
+        text-decoration: none;
+        color: $primary-color;
+        font-size: 1rem;
+      }
+    }
+
+    .bottom-container {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: $spacing-unit;
+
+      button {
+        width: 300px;
+        height: 50px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-weight: bold;
+
+        svg {
+          transform: scale(0.7);
+        }
+
+        &:first-child {
+          background-color: $secondary-color;
+          color: #fff;
+        }
+
+        &:nth-child(2) {
+          color: $secondary-color;
+          border-color: $secondary-color;
+        }
+      }
+    }
+  }
+}
+
+// נכסים דומים
+.similar-ads {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-unit;
+
+  h3 {
+    flex: 1;
+  }
+
+  .gallery-container {
+    flex: 3;
+    display: flex;
+    align-items: center;
+    position: relative;
+
+    .gallery {
+      display: flex;
+      overflow-x: auto;
+      width: 100%;
+      gap: $spacing-unit;
+      scroll-behavior: smooth;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+
+      &.left-arrow {
+        left: 0;
+      }
+
+      &.right-arrow {
+        right: 0;
+      }
+    }
+  }
+}
+
+// תחתית
+.footer {
+  text-align: center;
+  padding: 10px;
+}
+
+// מדיה קוורי
+@media (max-width: 600px) {
+  .more-details {
+    .additional-details-list {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(8, auto);
+      column-gap: 0;
+    }
+    .includes-list {
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+    }
+  }
+  .neighborhood-info {
+    .charactarictics {
+      grid-template-columns: repeat(2, auto);
+      column-gap: 30px;
+    }
+  }
+}
+
+@media (max-width: 880px) {
+  .details-container {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    gap: 20px;
+  }
+
+  .main-column {
+    grid-column: 1 / 2;
+    grid-row: 1 / 2;
+    max-width: 100%;
+  }
+
+  .side-column {
+    grid-column: 1 / 2;
+    grid-row: 2 / 3;
+    position: static;
+    margin-top: 0;
+  }
+
+  .price-and-contact {
+    width: 100%;
+    margin-top: 0;
+    padding: 20px;
+  }
+}
+
+// התאמות למסכים קטנים מ-880px - קרוסלה אופקית
+@media (max-width: 880px) {
+  .img-gallery {
+    display: flex;
+    flex-direction: row;
+    overflow-x: hidden;
+    scroll-behavior: smooth;
+    height: 300px;
+
+    img {
+      flex: 0 0 100%;
+      min-width: 100%;
+      height: 100%;
+      &:first-child,
+      &:nth-child(2),
+      &:nth-child(3) {
+        border-radius: 0;
+      }
+    }
+
+    &:hover {
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+    }
+
+    img {
+      scroll-snap-align: center;
+    }
+  }
+}

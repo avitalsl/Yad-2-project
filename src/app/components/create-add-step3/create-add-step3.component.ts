@@ -1,4 +1,6 @@
 import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Ad } from '../../models/ad.model';
+import { AdsService } from '../../services/ads.service';
 import { FormControl, FormGroup } from '@angular/forms';
 import { FormsService } from '../../services/forms.service';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
@@ -25,11 +27,11 @@ export class CreateAddStep3Component implements OnInit {
   selectedPropertyDetails: string[] | null = null
 
   constructor(private formService: FormsService, private stepsService: CreateAddStepsService,
-    private dropdownService: DropdownService
+    private dropdownService: DropdownService, private adsService: AdsService
   ) { }
 
   ngOnInit(): void {
-    this.form = this.formService.getCreateAddStep3FormFields()
+    this.form = this.formService.getFormFields(3)
     this.properytDetails = this.stepsService.getPropertyDetailsStep3()
     this.numOfRooms = this.dropdownService.getNumberOfRoomsOptions()
     this.selectedPropertyDetails = this.stepsService.getChosenDetailsStep3()
@@ -63,9 +65,27 @@ export class CreateAddStep3Component implements OnInit {
     return this.selectedPropertyDetails?.includes(option)
   }
 
-  openNextStep() {  
-    this.stepsService.setChosenDetailsStep3(this.selectedPropertyDetails || [])
-    this.stepsService.getNextStep()
+  handleSubmit(event: Event): void {
+    event.preventDefault();
+    if (!this.form.invalid) {    // changed from !this.form.invalid to this.form.invalid
+      this.form.markAllAsTouched();
+      return;
+    }
+    const formValues = this.form.value as Ad;
+    console.log(this.selectedPropertyDetails)
+    const adData: Partial<Ad> = {
+      numOfRooms: formValues.numOfRooms,
+      bathrooms: this.selectedBathroomOption,
+      parking: this.selectedParkingOption,
+      balcony: this.selectedBalconyOption,
+      propertyCharacteristics: this.selectedPropertyDetails ?? [],
+      propertyDescription: this.textDetailsCounter.value || ''
+    };
+    this.adsService.updateNewAd(adData);
+  
+    console.log('New ad updated (Step 3):', this.adsService.getNewAd());
+  
+    this.stepsService.getNextStep();
   }
 
   openPreviousStep() { 

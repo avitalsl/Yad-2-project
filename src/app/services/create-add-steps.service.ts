@@ -7,24 +7,11 @@ import { Ad } from '../models/ad.model';
   providedIn: 'root'
 })
 export class CreateAddStepsService {
-  private currentOpenedStepSubject = new BehaviorSubject<number | null>(6)
+  private currentOpenedStepSubject = new BehaviorSubject<number | null>(0)
   currentOpenedStep$ =  this.currentOpenedStepSubject.asObservable()
   private choosenDetailStep3Subject = new BehaviorSubject<string[] | null>([])
   choosenDetailStep3$ = this.choosenDetailStep3Subject.asObservable()
-  newAd: Ad = {
-    residence: '',
-    city: '',
-    address: '',
-    rooms: '',
-    floor: '',
-    areaInSqMeters: '',
-    airDirections: '',
-    openView: false,
-    isRenovated: false,
-    priceInILS: '',
-    pictureURL: ''
-  }
-  
+
   constructor(private sanitizer: DomSanitizer) { }
 
   getPropertyDetailsStep3() {

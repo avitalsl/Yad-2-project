@@ -1,6 +1,8 @@
 import { Component, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { CreateAddStepsService } from '../../services/create-add-steps.service';
+import { Ad } from '../../models/ad.model';
+import { AdsService } from '../../services/ads.service';
 
 @Component({
   selector: 'app-create-add-step5',
@@ -14,6 +16,7 @@ export class CreateAddStep5Component {
 
   constructor(
     private stepsService: CreateAddStepsService,
+    private adsService: AdsService,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
@@ -26,6 +29,13 @@ export class CreateAddStep5Component {
         dropZone.addEventListener("drop", this.onDrop.bind(this));
         dropZone.addEventListener("dragleave", this.onDragLeave.bind(this));
       }
+    }
+    if (this.adsService.getAdImages().length > 0){
+      console.log(this.adsService.getAdImages());
+      this.picsList = this.adsService.getAdImages().map(image => ({ name: image }));
+    }
+    if (this.adsService.getAdVideos().length > 0){
+      this.videosList = this.adsService.getAdVideos().map(video => ({ name: video }));
     }
   }
 
@@ -54,15 +64,6 @@ export class CreateAddStep5Component {
 
     if (event.dataTransfer?.files.length) {
       const newFiles = Array.from(event.dataTransfer.files);
-
-      // const filteredFiles = newFiles.filter(file => 
-      //   !list.some(existingFile => existingFile.name === file.name)
-      // );
-
-      // if (filteredFiles.length > 0) {
-      //   type === 'video' ? this.videosList : this.picsList = [...list, ...filteredFiles];
-      //   this.addFiles(filteredFiles, type);
-      // }
       newFiles.forEach(file => {
         let fileType: 'video' | 'pic';
 
@@ -72,9 +73,8 @@ export class CreateAddStep5Component {
           fileType = 'pic';
         } else {
           console.warn(`⚠️ Unsupported file type: ${file.name}`);
-          return; // Skip unsupported file types
+          return;
         }
-
         this.addFiles([file], fileType);
       });
     }
@@ -97,7 +97,13 @@ export class CreateAddStep5Component {
     (type === 'video' ? this.videosList : this.picsList).splice(index, 1);
   }
 
-  openNextStep() {
+  handleSubmit(event: Event) {
+    event.preventDefault();
+    const adData: Partial<Ad> = {
+      images: this.picsList.map(pic => pic.name),
+      videos: this.videosList.map(video => video.name)
+    }
+    console.log(adData);
     this.stepsService.getNextStep();
   }
 
