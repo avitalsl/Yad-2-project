@@ -1,4 +1,5 @@
 import { Component, OnInit, ViewChild, ElementRef } from '@angular/core';
+import { Router } from '@angular/router';
 import { Ad } from '../../models/ad.model';
 import { AdsService } from '../../services/ads.service';
 
@@ -8,7 +9,7 @@ import { AdsService } from '../../services/ads.service';
   styleUrl: './ad-page.component.scss'
 })
 export class AdPageComponent implements OnInit {
-  ad: Ad | undefined;
+  ad: Ad | null = null;
   galleryItems = [
     { title: 'עמל א', description: 'חוות דעת • חופשה • נ-א • חופשה...' },
     { title: 'ע״ש בוריס', description: 'חוות דעת • חופשה • נ-א • חופשה...' },
@@ -23,11 +24,13 @@ export class AdPageComponent implements OnInit {
   @ViewChild('gallery_1') gallery_1!: ElementRef;
   @ViewChild('gallery_2') gallery_2!: ElementRef;
 
-  constructor(private adsService: AdsService) {}
+  constructor(private adsService: AdsService, private router: Router) {}
 
   ngOnInit(): void {
-    this.ad = this.adsService.getAdById('5');
-    if (this.ad) {
+    this.ad = this.adsService.getSelectedAd();
+    if (!this.ad) {
+      this.router.navigate(['/search-results']);
+    } else {
       this.loadSimilarAds();
     }
     console.log(this.similarAds);

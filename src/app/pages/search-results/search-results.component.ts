@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, ViewChildren, QueryList, ElementRef } from '@angular/core';
 import { SearchService } from '../../services/search.service';
 import { Ad } from '../../models/ad.model';
 
@@ -19,13 +19,10 @@ export class SearchResultsComponent implements OnInit {
     this.filteredAds = this.searchService.getFilteredAds()
   }
 
-  ngAfterViewInit(): void {
-    const heartIcons = document.querySelectorAll('.heart-icon');
-    heartIcons.forEach(heartIcon => {
-      heartIcon.addEventListener('click', () => {
-        heartIcon.classList.toggle('active')
-      })
-    })
+  @ViewChildren('heartIcon') heartIcons!: QueryList<ElementRef>;
+
+  toggleHeart(heartIcon: HTMLElement): void {
+    heartIcon.classList.toggle('active');
   }
 
   get filteredAdsCount(): number {

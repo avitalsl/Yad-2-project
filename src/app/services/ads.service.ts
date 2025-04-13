@@ -4,6 +4,7 @@ import { DataService } from './data.service';
 
 @Injectable()
 export class AdsService implements OnInit {
+  private selectedAd: Ad | null = null;
   adsList: Ad[] = [];
   private newAd: Ad = {
     id: '',
@@ -43,10 +44,20 @@ export class AdsService implements OnInit {
     videos: []
   };
   
-  constructor(private dataService: DataService){}
+  constructor(private dataService: DataService){
+    this.adsList = this.dataService.getAds();
+  }
 
   ngOnInit(): void {
   
+  }
+
+  setSelectedAd(ad: Ad) {
+    this.selectedAd = ad;
+  }
+
+  getSelectedAd(): Ad | null {
+    return this.selectedAd;
   }
 
   setNewAd<K extends keyof Ad>(name: K, value: Ad[K]): void {

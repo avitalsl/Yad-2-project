@@ -1,0 +1,173 @@
+.footer-container {
+    width: 100vw;
+    height: 500px;
+    background-color: rgb(54, 54, 54);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+
+    .top-section {
+        width: 100%;
+        height: 80px;
+        margin-bottom: 20px;
+
+        .content-box {
+            width: 100%;
+            height: 100%;
+
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+
+            .description-text {
+                color: rgb(153, 153, 153);
+                font-size: 14px;
+                text-align: center;
+                margin: 0;
+                direction: rtl;
+            }
+        }
+    }
+
+    .middle-section {
+        width: 100%;
+        height: 250px;
+        margin-bottom: 20px;
+
+        .boxes-container {
+            display: flex;
+            justify-content: space-between;
+            height: 100%;
+
+            .info-box {
+                // width: calc(18% - 10px);
+                // height: 100%;
+    
+                border-radius: 4px;
+                padding: 15px;
+                direction: rtl;
+
+                &:nth-child(2) {
+                    width: calc(25% - 10px);
+
+                    ul {
+                        column-count: 2;
+                        column-gap: 20px;
+                    }
+                }
+
+                h3 {
+                    color: white;
+                    font-weight: 700;
+                    margin: 0 0 10px 0;
+                    font-size: 16px;
+                }
+
+                ul {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+
+                    li {
+                        color: white;
+                        font-weight: 400;
+                        margin-bottom: 8px;
+                        font-size: 14px;
+                        line-height: 14px;
+                        break-inside: avoid;
+
+                        a {
+                            color: inherit;
+                            text-decoration: none;
+
+                            &:hover {
+                                color: #ff7100;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    .dots-section {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 20px;
+
+        .dot {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background-color: black;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            .social-icon {
+                width: 20px;
+                height: 20px;
+                color: white;
+
+                path[fill="currentColor"] {
+                    fill: white;
+                }
+            }
+        }
+    }
+
+    .bottom-section {
+        width: 100%;
+        height: 60px;
+        margin-bottom: 20px;
+
+        .content-box {
+            width: 100%;
+            height: 100%;
+
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 20px;
+
+            .description-text {
+                color: rgb(153, 153, 153);
+                font-size: 14px;
+                text-align: center;
+                margin: 0;
+                direction: rtl;
+            }
+        }
+    }
+
+    .links-section {
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        gap: 20px;
+
+        .link-item {
+            // min-width: 80px;
+            height: 30px;
+
+            border-radius: 4px;
+            color: rgb(153, 153, 153);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0 15px;
+            font-size: 12px;
+            direction: rtl;
+            cursor: pointer;
+            transition: background-color 0.2s;
+
+            &:hover {
+                text-decoration: underline;
+            }
+        }
+    }
+}

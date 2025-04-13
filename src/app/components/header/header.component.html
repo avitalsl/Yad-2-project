@@ -13,6 +13,7 @@
                                 <li class="hidden-list-item">דירות להשכרה</li>
                                 <li class="hidden-list-item">נדל״ןמסחרי</li>
                                 <li class="hidden-list-item">עסקים למכירה</li>
+                                
                                 <li class="hidden-list-item"></li>
                                 <li class="hidden-list-item">
                                     <svg width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.2 4.31v16.11h2v-3.5a1 1 0 011-1h4a1 1 0 011 1v3.5h2V3.54l-10 .77zm6.5 13.11h-3v3h3v-3zm-6.5 4.5h17V10.787a1 1 0 00-.858-.99L15.7 9.135V3a1 1 0 00-1.076-.997l-11 .846a1 1 0 00-.924.997V21.92h1.5zm11.5-1.5v-9.77l4 .571v9.2h-4zM6.2 11.5a.5.5 0 01.5-.5h.5a.5.5 0 01.5.5v2a.5.5 0 01-.5.5h-.5a.5.5 0 01-.5-.5v-2zm.5-5.58a.5.5 0 00-.5.5v2a.5.5 0 00.5.5h.5a.5.5 0 00.5-.5v-2a.5.5 0 00-.5-.5h-.5zm4 5.58a.5.5 0 01.5-.5h.5a.5.5 0 01.5.5v2a.5.5 0 01-.5.5h-.5a.5.5 0 01-.5-.5v-2zm.5-5.58a.5.5 0 00-.5.5v2a.5.5 0 00.5.5h.5a.5.5 0 00.5-.5v-2a.5.5 0 00-.5-.5h-.5z" fill="currentColor"></path></svg>
@@ -102,25 +103,50 @@
                         (mouseover)="showHiddenList(4)"
                         (mouseout)="hideHiddenList(4)">
                         <div class="title">עסקים למכירה</div>
-                        <ul class="hidden-list" [ngClass]="currentHoverIndex === 4 ? 'show-hidden-list':''"></ul>
+                        <ul class="hidden-list" [ngClass]="currentHoverIndex === 4 ? 'show-hidden-list':''">
+                                <li class="hidden-list-item">בתי קפה ומסעדות</li>
+                                <li class="hidden-list-item">זכיינות</li>
+                                <li class="hidden-list-item">קווי חלוקה</li>
+                                <li class="hidden-list-item">הזדמנויות עסקיות</li>
+                                <li class="hidden-list-item">מינימרקטים וסופרמרקטים</li>
+                                <li class="hidden-list-item">קיוסקים ופיצוציות</li>
+                                <li class="hidden-list-item">לכל העסקים</li>
+                        </ul>
                     </li>
                     <li class="link-item" 
                         (mouseover)="showHiddenList(5)"
                         (mouseout)="hideHiddenList(5)">
                         <div class="title">חיות מחמד</div>
-                        <ul class="hidden-list" [ngClass]="currentHoverIndex === 5 ? 'show-hidden-list':''"></ul>
+                        <ul class="hidden-list" [ngClass]="currentHoverIndex === 5 ? 'show-hidden-list':''">
+                                <li class="hidden-list-item">כלבים</li>
+                                <li class="hidden-list-item">חתולים</li>
+                                <li class="hidden-list-item">תוכים ובעלי כנף</li>
+                                <li class="hidden-list-item">דגים</li>
+                                <li class="hidden-list-item">זוחלים</li>
+                                <li class="hidden-list-item">מכרסמים</li>
+                                <li class="hidden-list-item">סוסים</li>
+                                <li class="hidden-list-item">תרנגולים</li>
+                                <li class="hidden-list-item">חיות משק</li>
+                                <li class="hidden-list-item">חמוסים</li>
+                        </ul>
                     </li>
                     <li class="link-item" 
                         (mouseover)="showHiddenList(6)"
                         (mouseout)="hideHiddenList(6)">
                         <div class="title">בעלי מקצוע</div>
-                        <ul class="hidden-list" [ngClass]="currentHoverIndex === 6 ? 'show-hidden-list':''"></ul>
-                    </li>
-                    <li class="link-item" 
-                        (mouseover)="showHiddenList(7)"
-                        (mouseout)="hideHiddenList(7)">
-                        <div class="title">מגזין יד2</div>
-                        <ul class="hidden-list" [ngClass]="currentHoverIndex === 7 ? 'show-hidden-list':''"></ul>
+                        <ul class="hidden-list" [ngClass]="currentHoverIndex === 6 ? 'show-hidden-list':''">
+                                <li class="hidden-list-item">מכוני בדיקה ורישוי לרכב</li>
+                                <li class="hidden-list-item">רחיצת רכב</li>
+                                <li class="hidden-list-item">חומרי בניין</li>
+                                <li class="hidden-list-item">אינסטלטורים</li>
+                                <li class="hidden-list-item">חשמלאים</li>
+                                <li class="hidden-list-item">שמאי מקרקעין</li>
+                                <li class="hidden-list-item">שיפוצים</li>
+                                <li class="hidden-list-item">הובלות</li>
+                                <li class="hidden-list-item">רהיטים</li>
+                                <li class="hidden-list-item">חברות ניקיון ואחזקה</li>
+                                <li class="hidden-list-item">לכל בעלי המקצוע</li>
+                        </ul>
                     </li>
                 </ul>
             </div>

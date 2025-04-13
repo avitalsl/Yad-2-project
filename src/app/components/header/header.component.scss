@@ -113,6 +113,14 @@
      grid-template-rows: repeat(10, 1fr);
      grid-template-columns: 1fr 1fr;
  }
+
+ .link-item:nth-child(5) .show-hidden-list,
+ .link-item:nth-child(6) .show-hidden-list,
+ .link-item:nth-child(7) .show-hidden-list {
+     grid-auto-flow: row;
+     grid-template-columns: 1fr;
+     min-width: 200px;
+ }
  
  
  

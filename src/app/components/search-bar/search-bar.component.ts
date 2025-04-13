@@ -10,8 +10,40 @@ import { SearchService } from '../../services/search.service';
 export class SearchBarComponent {
   hiddenDisplayedClass: string = ''
   selectedOptionToFilter: HTMLElement[] = []
+  minPrice: string = ''
+  maxPrice: string = ''
+  sliderValue: number = 0
+  roomOptions: string[] = ['1', '1.5', '2', '2.5', '3', '3.5', '4', '4.5', '5', '5.5', '6+']
+  selectedRooms: string[] = []
 
   constructor(private searchService: SearchService, private router: Router){}
+
+  toggleRoomSelection(room: string) {
+    const index = this.selectedRooms.indexOf(room);
+    if (index === -1) {
+      this.selectedRooms.push(room);
+    } else {
+      this.selectedRooms.splice(index, 1);
+    }
+    this.updateFilters();
+  }
+
+  isRoomSelected(room: string): boolean {
+    return this.selectedRooms.includes(room);
+  }
+
+  resetRooms() {
+    this.selectedRooms = [];
+    this.updateFilters();
+  }
+
+  private updateFilters() {
+    const priceRange = {
+      min: this.minPrice ? parseInt(this.minPrice) : undefined,
+      max: this.maxPrice ? parseInt(this.maxPrice) : undefined
+    };
+    this.searchService.filterApartmentsByCriteria(this.selectedOptionToFilter, priceRange, this.selectedRooms);
+  }
 
   openHiddenElement(event: Event){
     this.hiddenDisplayedClass = (event.target as HTMLElement).classList[1]
@@ -39,6 +71,36 @@ export class SearchBarComponent {
     if (index === -1)
       this.addToSelectedList(element)
     else this.removeFromSelectedList(element, index)
+  }
+
+  onPriceInput(type: 'min' | 'max') {
+    if (type === 'min') {
+      this.minPrice = this.minPrice.replace(/[^0-9]/g, '')
+      this.sliderValue = parseInt(this.minPrice) || 0
+    } else {
+      this.maxPrice = this.maxPrice.replace(/[^0-9]/g, '')
+      this.sliderValue = parseInt(this.maxPrice) || 20000
+    }
+    this.updatePriceFilter();
+  }
+
+  onSliderChange() {
+    if (this.sliderValue <= 10000) {
+      this.minPrice = this.sliderValue.toString()
+      this.maxPrice = ''
+    } else {
+      this.maxPrice = this.sliderValue.toString()
+      this.minPrice = ''
+    }
+    this.updatePriceFilter();
+  }
+
+  private updatePriceFilter() {
+    const priceRange = {
+      min: this.minPrice ? parseInt(this.minPrice) : undefined,
+      max: this.maxPrice ? parseInt(this.maxPrice) : undefined
+    };
+    this.searchService.filterApartmentsByCriteria(this.selectedOptionToFilter, priceRange);
   }
 
   addToSelectedList(element: HTMLElement){

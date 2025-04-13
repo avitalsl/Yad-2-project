@@ -1,4 +1,5 @@
 import { Component, Input, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
 import { AdsService } from '../../services/ads.service';
 import { DataService } from '../../services/data.service';
 import { Ad } from '../../models/ad.model';
@@ -11,10 +12,14 @@ import { Ad } from '../../models/ad.model';
 export class AdComponent implements OnInit {
   @Input() rentAd!: Ad
 
-  constructor(){}
+  constructor(private router: Router, private adsService: AdsService) {}
 
   ngOnInit(): void {
-    
+  }
+
+  navigateToAdPage() {
+    this.adsService.setSelectedAd(this.rentAd);
+    this.router.navigate(['/ad-page']);
   }
 
 }

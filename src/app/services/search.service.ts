@@ -26,14 +26,28 @@ export class SearchService {
     return element.map(element => (element.textContent?.trim() || ''));
   }
 
-  filterApartmentsByCriteria(elements: HTMLElement[]): void {
+  filterApartmentsByCriteria(elements: HTMLElement[], priceRange?: { min?: number; max?: number }, rooms?: string[]): void {
     const criteria = this.convertHtmlElementToCriteria(elements);
-    this.filteredAdsSubject.next(this.allAds.filter(ad =>
-      criteria.some(criterion =>
+    
+    this.filteredAdsSubject.next(this.allAds.filter(ad => {
+      const matchesCriteria = criteria.length === 0 || criteria.some(criterion =>
         Object.values(ad).some(value =>
           value.toString().includes(criterion))
-      )
-    ));
+      );
+
+      const matchesPrice = !priceRange || this.isInPriceRange(ad.price, priceRange.min, priceRange.max);
+      const matchesRooms = !rooms?.length || rooms.includes(ad.numOfRooms?.toString() || '');
+
+      return matchesCriteria && matchesPrice && matchesRooms;
+    }));
+  }
+
+  private isInPriceRange(price: string | number, min?: number, max?: number): boolean {
+    const numericPrice = typeof price === 'string' ? parseInt(price) : price;
+    if (!min && !max) return true;
+    if (min && !max) return numericPrice >= min;
+    if (!min && max) return numericPrice <= max;
+    return numericPrice >= (min || 0) && numericPrice <= (max || Infinity);
   }
 
   getFilteredAds(): Ad[] {

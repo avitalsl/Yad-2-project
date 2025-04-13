@@ -1,7 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule, provideClientHydration } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
-import { ReactiveFormsModule } from '@angular/forms';
+import { ReactiveFormsModule, FormsModule } from '@angular/forms';
 
 import { SearchService } from './services/search.service';
 import { AdsService } from './services/ads.service';
@@ -15,7 +15,6 @@ import { AdComponent } from './components/ad/ad.component';
 import { ResultsDisplayComponent } from './components/results-display/results-display.component';
 import { LoginPageComponent } from './pages/login-page/login-page.component';
 import { PersonalPageComponent } from './pages/personal-page/personal-page.component';
-import { CreateAddComponent } from './pages/create-add/create-add.component';
 import { PersonalHeaderComponent } from './components/personal-header/personal-header.component';
 import { ChooseAdTypeComponent } from './pages/choose-ad-type/choose-ad-type.component';
 import { DropdownComponent } from './components/dropdown/dropdown.component';
@@ -31,6 +30,8 @@ import { CreateAddStep7Component } from './components/create-add-step7/create-ad
 import { AdPageComponent } from './pages/ad-page/ad-page.component';
 import { ButtonComponent } from './components/button/button.component';
 import { SmallAdComponent } from './components/small-ad/small-ad.component';
+import { FooterComponent } from './components/footer/footer.component';
+import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
 
 
 
@@ -44,7 +45,6 @@ import { SmallAdComponent } from './components/small-ad/small-ad.component';
     ResultsDisplayComponent,
     LoginPageComponent,
     PersonalPageComponent,
-    CreateAddComponent,
     PersonalHeaderComponent,
     ChooseAdTypeComponent,
     DropdownComponent,
@@ -59,12 +59,15 @@ import { SmallAdComponent } from './components/small-ad/small-ad.component';
     CreateAddStep7Component,
     AdPageComponent,
     ButtonComponent,
-    SmallAdComponent
+    SmallAdComponent,
+    FooterComponent,
+    PageNotFoundComponent
   ],
   imports: [
     BrowserModule,
     AppRoutingModule,
-    ReactiveFormsModule
+    ReactiveFormsModule,
+    FormsModule
   ],
   providers: [
     SearchService,
