@@ -41,25 +41,33 @@
 
     &.rooms {
         .rooms-dropdown {
-            width: 300px;
+            width: 520px;
             padding: 16px;
             background-color: white;
             box-shadow: 0 2px 8px rgba(54, 54, 54, 0.2);
             border-radius: 10px;
 
             .rooms-grid {
-                display: grid;
-                grid-template-columns: repeat(4, 1fr);
+                display: flex;
+                flex-direction: row;
+                flex-wrap: nowrap;
                 gap: 8px;
-                margin-bottom: 16px;
+                justify-content: space-between;
+                margin-bottom: 0;
 
                 .room-option {
-                    padding: 8px;
+                    flex: 0 0 32px;
+                    height: 32px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
                     text-align: center;
                     border: 1px solid #ccc;
-                    border-radius: 4px;
+                    border-radius: 50%;
                     cursor: pointer;
                     transition: all 0.2s ease;
+                    padding: 0;
+                    font-size: 14px;
 
                     &:hover {
                         background-color: #f8f8f8;
@@ -229,6 +237,11 @@
     }
 }
 
+.additional-filters-content {
+    padding: 16px;
+    min-height: 300px;
+}
+
 .hidden-element {
     display: block;
     position: absolute;
@@ -323,7 +336,12 @@
 }
 
 .seperator {
-    border-color:  #e3e2e2;
+    border-radius: 0;
+    width: 1px;
+    background-color: #e3e2e2;
+    height: 60%;
+    border: none;
+    padding: 0;
 }
 
 hr {
@@ -378,3 +396,65 @@ input::placeholder {
     color: rgb(255, 113, 0);
 }
 
+.section-title {
+    font-size: 1rem;
+    margin: 0;
+    margin-bottom: 16px;
+    color: #363636;
+    font-weight: 900;
+    
+  }
+  .checkbox-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    font-size: 0.8rem;
+
+    .checkbox-wrapper {
+      display: flex;
+      align-items: center;
+      
+      input[type='checkbox'] {
+        width: 12px;
+        height: 12px;
+        cursor: pointer;
+      }
+
+      label {
+        color: rgb(54, 54, 54);
+        cursor: pointer;
+      }
+    }
+  }
+
+  .property-features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    
+    .grid-item {
+      padding: 8px 12px;
+      display: flex;
+      border: 1px solid rgb(204, 204, 204);
+      border-radius: 4px;
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.2s ease;
+
+      svg {
+        width: 24px;
+        height: 24px;
+        color: rgb(54, 54, 54);
+      }
+
+      .item-text {
+        margin-right: 8px;
+        margin-top: 3px;
+        font-size: 14px;
+      }
+
+      &:hover {
+        background-color: rgba(54, 54, 54, 0.05);
+      }
+    }
+  }

@@ -15,6 +15,7 @@ export class SearchBarComponent {
   sliderValue: number = 0
   roomOptions: string[] = ['1', '1.5', '2', '2.5', '3', '3.5', '4', '4.5', '5', '5.5', '6+']
   selectedRooms: string[] = []
+  showAdditionalFiltersModal = false;
 
   constructor(private searchService: SearchService, private router: Router){}
 

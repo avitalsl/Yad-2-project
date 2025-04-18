@@ -32,6 +32,7 @@ import { ButtonComponent } from './components/button/button.component';
 import { SmallAdComponent } from './components/small-ad/small-ad.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
+import { ModalComponent } from './components/modal/modal.component';
 
 
 
@@ -61,7 +62,8 @@ import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.com
     ButtonComponent,
     SmallAdComponent,
     FooterComponent,
-    PageNotFoundComponent
+    PageNotFoundComponent,
+    ModalComponent
   ],
   imports: [
     BrowserModule,
