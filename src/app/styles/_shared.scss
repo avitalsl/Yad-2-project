@@ -1,0 +1,164 @@
+// Colors
+$primary-color: #ff7100;
+$border-color: #e0e0e0;
+$shadow-color: rgba(54, 54, 54, 0.2);
+$text-color: #363636;
+$hover-bg: #f5f5f5;
+$selected-bg: rgba(255, 113, 0, 0.1);
+$input-border: #ccc;
+
+// Shadows
+$dropdown-shadow: 0 2px 8px $shadow-color;
+$modal-shadow: 0 4px 16px $shadow-color;
+
+// Transitions
+$transition-quick: all 0.2s ease;
+$transition-medium: all 0.3s ease;
+
+// Spacing
+$spacing-xs: 4px;
+$spacing-sm: 8px;
+$spacing-md: 16px;
+$spacing-lg: 24px;
+$spacing-xl: 32px;
+
+// Mixins
+@mixin checkbox-base {
+  width: 16px;
+  height: 16px;
+  accent-color: $primary-color;
+  position: relative;
+  cursor: pointer;
+  appearance: none;
+  -webkit-appearance: none;
+  border: 1px solid $input-border;
+  border-radius: 2px;
+  transition: $transition-quick;
+
+  &:checked {
+    background-color: $primary-color;
+    border-color: $primary-color;
+
+    &::after {
+      content: '';
+      position: absolute;
+      left: 6px;
+      top: 2px;
+      width: 5px;
+      height: 10px;
+      border: solid white;
+      border-width: 0 2px 2px 0;
+      transform: rotate(45deg);
+    }
+  }
+}
+
+@mixin button-base {
+  background-color: white;
+  color: $primary-color;
+  border: 1px solid $primary-color;
+  border-radius: 50px;
+  padding: $spacing-sm $spacing-lg;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: $transition-quick;
+
+  &:hover {
+    background-color: #fff8f3;
+  }
+}
+
+@mixin dropdown-base {
+  background-color: white;
+  box-shadow: $dropdown-shadow;
+  border-radius: 10px;
+  padding: $spacing-md;
+}
+
+@mixin input-base {
+  width: 100%;
+  padding: $spacing-sm;
+  border: 1px solid $input-border;
+  border-radius: 4px;
+  font-size: 14px;
+  transition: $transition-quick;
+
+  &:focus {
+    outline: none;
+    border-color: $primary-color;
+  }
+}
+
+@mixin circle-button {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid $input-border;
+  cursor: pointer;
+  transition: $transition-quick;
+  background: none;
+  padding: 0;
+  font-size: 14px;
+
+  &:hover {
+    background-color: $hover-bg;
+  }
+
+  &.selected {
+    background-color: $selected-bg;
+    border-color: $primary-color;
+    color: $primary-color;
+  }
+}
+
+@mixin section-title {
+  font-size: 1rem;
+  margin: 0;
+  font-weight: normal;
+  color: $text-color;
+}
+
+// Common classes
+.flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.grid-container {
+  display: grid;
+  gap: 16px;
+}
+
+.divider {
+  width: 100%;
+  margin: 0 auto;
+  border: none;
+  border-top: 1px solid $border-color;
+}
+
+// Animations
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateY(-20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}

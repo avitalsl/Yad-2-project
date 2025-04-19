@@ -32,15 +32,15 @@ export class ModalComponent {
     }
   }
 
-  stopPropagation(event: MouseEvent) {
-    event.stopPropagation();
+  onReset() {
+    this.reset.emit();
   }
 
   onApprove() {
     this.approve.emit();
   }
 
-  onReset() {
-    this.reset.emit();
+  stopPropagation(event: MouseEvent) {
+    event.stopPropagation();
   }
 }

@@ -1,11 +1,13 @@
+@import '../../styles/shared';
+
 .main-container {
     height: 5rem;
-    border-top: 1px solid #e0e0e0;
-    border-bottom: 1px solid #e0e0e0;
+    border-top: 1px solid $border-color;
+    border-bottom: 1px solid $border-color;
     display: flex;
     justify-content: right;
     align-items: center;
-    color: rgb(54, 54, 54);
+    color: $text-color;
 }
 
 .search-container {
@@ -24,16 +26,18 @@
     }
 }
 
+input[type="checkbox"] {
+    @include checkbox-base;
+}
+
 .search-bar-element {
     border-radius: 50px;
-    border: 1px solid rgb(204, 204, 204);
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    border: 1px solid #ccc;
+    @extend .flex-center;
     height: 91%;
     position: relative;
     padding: 0.5rem;
-    border-left: 1px solid rgb(232, 232, 232);
+    border-left: 1px solid #e8e8e8;
     cursor: pointer;
     &:last-child {
         border: none;
@@ -42,10 +46,7 @@
     &.rooms {
         .rooms-dropdown {
             width: 520px;
-            padding: 16px;
-            background-color: white;
-            box-shadow: 0 2px 8px rgba(54, 54, 54, 0.2);
-            border-radius: 10px;
+            @include dropdown-base;
 
             .rooms-grid {
                 display: flex;
@@ -56,28 +57,8 @@
                 margin-bottom: 0;
 
                 .room-option {
-                    flex: 0 0 32px;
-                    height: 32px;
-                    display: flex;
-                    align-items: center;
-                    justify-content: center;
+                    @include circle-button;
                     text-align: center;
-                    border: 1px solid #ccc;
-                    border-radius: 50%;
-                    cursor: pointer;
-                    transition: all 0.2s ease;
-                    padding: 0;
-                    font-size: 14px;
-
-                    &:hover {
-                        background-color: #f8f8f8;
-                    }
-
-                    &.selected {
-                        background-color: #ff71001a;
-                        border-color: #ff7100;
-                        color: #ff7100;
-                    }
                 }
             }
 
@@ -123,10 +104,7 @@
     &.price {
         .price-dropdown {
             width: 300px;
-            padding: 16px;
-            background-color: white;
-            box-shadow: 0 2px 8px rgba(54, 54, 54, 0.2);
-            border-radius: 10px;
+            @include dropdown-base;
 
             .price-inputs {
                 display: flex;
@@ -147,18 +125,10 @@
                     }
 
                     input {
-                        width: 100%;
+                        @include input-base;
                         padding: 12px 24px 8px 8px;
-                        border: 1px solid #ccc;
-                        border-radius: 4px;
                         text-align: right;
                         direction: ltr;
-                        font-size: 14px;
-
-                        &:focus {
-                            outline: none;
-                            border-color: #ff7100;
-                        }
                     }
                 }
 
@@ -188,7 +158,7 @@
                         border-radius: 50%;
                         cursor: pointer;
                         border: 3px solid white;
-                        box-shadow: 0 0 4px rgba(0,0,0,0.2);
+                        box-shadow: 0 0 4px $shadow-color;
                         margin-top: -8px;
                         transition: transform 0.1s;
 
@@ -208,7 +178,7 @@
                         border-radius: 50%;
                         cursor: pointer;
                         border: 3px solid white;
-                        box-shadow: 0 0 4px rgba(0,0,0,0.2);
+                        box-shadow: 0 0 4px $shadow-color;
                         margin-top: -8px;
                         transition: transform 0.1s;
 
@@ -345,31 +315,31 @@
 }
 
 hr {
-    border: 1px solid #f3f2f2;
-    width: 100%;
-    margin: auto;    
+    @extend .divider;
 }
 
 .ok-reset-buttons  {
-    display: flex;
-    justify-content: space-between;
+    @extend .flex-between;
     padding: 0.5rem 1rem;
     padding-top: 0;
     button {
         background: none;
         border: none;
         cursor: pointer;     
-        color: rgb(153, 153, 153);  
+        color: #999;  
         font-size: 1rem; 
-    }
-    button:hover {
-        color: rgb(98, 98, 98);
-    }
-    button:nth-of-type(2) {
-        color: rgb(255, 113, 0);
-    }
-    button:nth-of-type(2):hover {
-        color: rgb(148, 67, 1);
+        
+        &:hover {
+            color: #626262;
+        }
+        
+        &:nth-of-type(2) {
+            color: $primary-color;
+            
+            &:hover {
+                color: darken($primary-color, 20%);
+            }
+        }
     }
 }
 
@@ -385,7 +355,7 @@ input::placeholder {
 }
 
 .search-button {
-    background-color: rgb(255, 113, 0);
+    background-color: $primary-color;
     color: white;
     font-size: 1rem;
     font-weight: 900;
@@ -393,12 +363,11 @@ input::placeholder {
 
 .create-alert {
     border: none;
-    color: rgb(255, 113, 0);
+    color: $primary-color;
 }
 
 .section-title {
-    font-size: 1rem;
-    margin: 0;
+    @include section-title;
     margin-bottom: 16px;
     color: #363636;
     font-weight: 900;
@@ -407,27 +376,147 @@ input::placeholder {
   .checkbox-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 16px;
-    font-size: 0.8rem;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.checkbox-column {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    margin-top: 10px;
 
     .checkbox-wrapper {
-      display: flex;
-      align-items: center;
-      
-      input[type='checkbox'] {
-        width: 12px;
-        height: 12px;
-        cursor: pointer;
-      }
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 12px;
 
-      label {
-        color: rgb(54, 54, 54);
-        cursor: pointer;
-      }
+        label {
+            cursor: pointer;
+            font-size: 14px;
+        }
     }
-  }
+}
 
-  .property-features-grid {
+.range-inputs {
+    margin-top: 15px;
+
+    .input-group {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 15px;
+
+        .form-select, .form-control {
+            flex: 1;
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 14px;
+
+            &:focus {
+                outline: none;
+                border-color: #ff7100;
+            }
+        }
+
+        .separator {
+            font-size: 16px;
+            color: #666;
+        }
+    }
+
+    .range-slider {
+        padding: 0 10px;
+
+        .form-range {
+            width: 100%;
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            height: 4px;
+            background: #e0e0e0;
+            border-radius: 2px;
+            outline: none;
+            padding: 0;
+            margin: 10px 0;
+            direction: rtl;
+
+            &::-webkit-slider-thumb {
+                -webkit-appearance: none;
+                -moz-appearance: none;
+                appearance: none;
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                background: #ff7100;
+                cursor: pointer;
+                border: none;
+            }
+
+            &::-moz-range-thumb {
+                width: 16px;
+                height: 16px;
+                border-radius: 50%;
+                background: #ff7100;
+                cursor: pointer;
+                border: none;
+            }
+        }
+    }
+}
+
+.entry-date {
+    display: flex;
+    flex-direction: row;
+    gap: 12px;
+    padding: 0 10px;
+
+    .date-input {
+        .form-control {
+            width: 100%;
+            height: 40px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            padding: 8px;
+            font-size: 14px;
+            direction: rtl;
+        }
+    }
+
+    .immediate-checkbox {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+
+        label {
+            cursor: pointer;
+            font-size: 14px;
+        }
+    }
+}
+
+.free-search {
+    padding: 0 10px;
+
+    .form-control {
+        width: 100%;
+        height: 40px;
+        border: 1px solid #ccc;
+        border-radius: 4px;
+        padding: 8px;
+        font-size: 14px;
+        direction: rtl;
+
+        &::placeholder {
+            color: #999;
+        }
+    }
+}
+
+.property-features-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 10px;
@@ -455,6 +544,15 @@ input::placeholder {
 
       &:hover {
         background-color: rgba(54, 54, 54, 0.05);
+      }
+
+      &.selected {
+        background-color: rgba(255, 140, 0, 0.1);
+        border-color: rgb(255, 140, 0);
+        
+        svg {
+          color: rgb(255, 140, 0);
+        }
       }
     }
   }

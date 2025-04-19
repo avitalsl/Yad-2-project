@@ -1,13 +1,29 @@
-import { Component, HostListener } from '@angular/core';
+import { Component, HostListener, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { SearchService } from '../../services/search.service';
 
 @Component({
   selector: 'app-search-bar',
   templateUrl: './search-bar.component.html',
-  styleUrl: './search-bar.component.scss'
+  styleUrls: ['./search-bar.component.scss']
 })
-export class SearchBarComponent {
+export class SearchBarComponent implements OnInit {
+  selectedFeatures: string[] = [];
+  selectedConditions: string[] = [];
+
+  // Floor range
+  floorRange = this.searchService.getFloorRange();
+  sizeRange = this.searchService.getSizeRange();
+  builtRange = this.searchService.getBuiltRange();
+
+  // Entry date and immediate entry
+  entryDate = this.searchService.getEntryDate();
+  immediateEntry = this.searchService.getImmediateEntry();
+
+  // Free search text
+  freeSearchText = this.searchService.getFreeSearchText();
+
+  constructor(private searchService: SearchService, private router: Router) {}
   hiddenDisplayedClass: string = ''
   selectedOptionToFilter: HTMLElement[] = []
   minPrice: string = ''
@@ -17,7 +33,106 @@ export class SearchBarComponent {
   selectedRooms: string[] = []
   showAdditionalFiltersModal = false;
 
-  constructor(private searchService: SearchService, private router: Router){}
+  ngOnInit() {
+    // Initialize sliders to max values for RTL
+    this.floorRange = this.searchService.getFloorRange();
+    this.sizeRange = this.searchService.getSizeRange();
+
+    this.searchService.selectedPropertyFeatures$.subscribe(
+      features => this.selectedFeatures = features
+    );
+    this.searchService.selectedPropertyConditions$.subscribe(
+      conditions => this.selectedConditions = conditions
+    );
+  }
+
+  toggleFeature(feature: string) {
+    this.searchService.togglePropertyFeature(feature);
+  }
+
+  resetFilters() {
+    // Reset service state
+    this.searchService.resetAllFilters();
+    
+    // Reset component local state
+    this.selectedFeatures = [];
+    this.selectedConditions = [];
+    this.floorRange = this.searchService.getFloorRange();
+    this.sizeRange = this.searchService.getSizeRange();
+    this.builtRange = this.searchService.getBuiltRange();
+    this.entryDate = this.searchService.getEntryDate();
+    this.immediateEntry = this.searchService.getImmediateEntry();
+    this.freeSearchText = this.searchService.getFreeSearchText();
+    this.minPrice = '';
+    this.maxPrice = '';
+    this.selectedRooms = [];
+    this.sliderValue = 0;
+  }
+
+  applyFilters() {
+    // Close the modal
+    this.showAdditionalFiltersModal = false;
+  }
+
+  isFeatureSelected(feature: string): boolean {
+    return this.selectedFeatures.includes(feature);
+  }
+
+  toggleCondition(condition: string) {
+    this.searchService.togglePropertyCondition(condition);
+  }
+
+  isConditionSelected(condition: string): boolean {
+    return this.selectedConditions.includes(condition);
+  }
+
+  onFloorFromChange(value: number) {
+    this.floorRange.from = value;
+    this.searchService.updateFloorRange(this.floorRange);
+  }
+
+  onFloorToChange(value: number) {
+    this.floorRange.to = value;
+    this.searchService.updateFloorRange(this.floorRange);
+  }
+
+  onSizeFromChange(value: number) {
+    this.sizeRange.from = value;
+    this.searchService.updateSizeRange(this.sizeRange);
+  }
+
+  onSizeToChange(value: number) {
+    this.sizeRange.to = value;
+    this.searchService.updateSizeRange(this.sizeRange);
+  }
+
+  onBuiltFromChange(value: number) {
+    this.builtRange.from = value;
+    this.searchService.updateBuiltRange(this.builtRange);
+  }
+
+  onBuiltToChange(value: number) {
+    this.builtRange.to = value;
+    this.searchService.updateBuiltRange(this.builtRange);
+  }
+
+  onEntryDateChange(event: Event) {
+    const value = (event.target as HTMLInputElement).value;
+    this.entryDate = value;
+    this.searchService.updateEntryDate(value);
+  }
+
+  onImmediateEntryChange(event: Event) {
+    const value = (event.target as HTMLInputElement).checked;
+    this.immediateEntry = value;
+    this.searchService.updateImmediateEntry(value);
+  }
+
+  onFreeSearchChange(event: Event) {
+    const value = (event.target as HTMLInputElement).value;
+    this.freeSearchText = value;
+    this.searchService.updateFreeSearchText(value);
+  }
 
   toggleRoomSelection(room: string) {
     const index = this.selectedRooms.indexOf(room);
