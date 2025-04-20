@@ -1,5 +1,5 @@
 import { Component, OnInit, ViewChildren, QueryList, ElementRef } from '@angular/core';
-import { SearchService } from '../../services/search.service';
+import { SearchService } from '../../core/services/search.service';
 import { Ad } from '../../models/ad.model';
 
 @Component({
