@@ -1,0 +1,12 @@
+<div class="dropdown-container">
+    <div class="dropdown-selected" (click)="toggleDropdown()" [class.error]="hasError"
+    [ngClass]="{ 'placeholder': !selectedOption, 'selected': selectedOption }">
+        {{ selectedOption?.label || placeholder }}
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="flip-icon_icon__lf1Qt"><path d="M17.695 8.675a.75.75 0 011.13.98l-.073.085-6.18 6.136a.75.75 0 01-.976.07l-.084-.074L5.41 9.727a.75.75 0 01.98-1.13l.084.074 5.574 5.612 5.647-5.608z" fill="currentColor"></path></svg>
+    </div>
+    <ul class="dropdown-options" *ngIf="isOpen">
+      <li *ngFor="let option of options" (click)="selectOption(option)" [class.active]="option.value === selectedOption?.value">
+        {{ option.label }}
+      </li>
+    </ul>
+  </div>
