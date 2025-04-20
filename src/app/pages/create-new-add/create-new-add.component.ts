@@ -6,7 +6,7 @@ import { CreateAddStep4Component } from '../../components/create-add-step4/creat
 import { CreateAddStep5Component } from '../../components/create-add-step5/create-add-step5.component'
 import { CreateAddStep6Component } from '../../components/create-add-step6/create-add-step6.component'
 import { CreateAddStep7Component } from '../../components/create-add-step7/create-add-step7.component'
-import { CreateAddStepsService } from '../../services/create-add-steps.service'
+import { CreateAddStepsService } from '../../core/services/create-add-steps.service'
 import { Subscription } from 'rxjs'
 
 @Component({

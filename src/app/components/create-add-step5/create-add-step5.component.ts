@@ -1,6 +1,6 @@
 import { Component, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
-import { CreateAddStepsService } from '../../services/create-add-steps.service';
+import { CreateAddStepsService } from '../../core/services/create-add-steps.service';
 import { Ad } from '../../models/ad.model';
 import { AdsService } from '../../services/ads.service';
 

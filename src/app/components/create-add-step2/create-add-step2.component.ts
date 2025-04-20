@@ -1,10 +1,10 @@
 import { Component } from '@angular/core';
 import { FormGroup } from '@angular/forms';
-import { DropdownService } from '../../services/dropdown.service';
-import { FormsService } from '../../services/forms.service';
-import { CreateAddStepsService } from '../../services/create-add-steps.service';
+import { DropdownService } from '../../shared/services/dropdown.service';
+import { FormsService } from '../../shared/services/forms.service';
+import { CreateAddStepsService } from '../../core/services/create-add-steps.service';
 import { Ad } from '../../models/ad.model';
-import { AdsService } from '../../services/ads.service';
+import { AdsService } from '../../core/services/ads.service';
 
 @Component({
   selector: 'app-create-add-step2',

@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { CreateAddStepsService } from '../../services/create-add-steps.service';
+import { CreateAddStepsService } from '../../core/services/create-add-steps.service';
 
 @Component({
   selector: 'app-create-add-step7',
