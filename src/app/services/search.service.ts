@@ -18,6 +18,9 @@ export class SearchService {
   private selectedPropertyConditions = new BehaviorSubject<string[]>([]);
   selectedPropertyConditions$ = this.selectedPropertyConditions.asObservable();
 
+  private selectedPropertyTypes = new BehaviorSubject<string[]>([]);
+  selectedPropertyTypes$ = this.selectedPropertyTypes.asObservable();
+
   private floorRange = new BehaviorSubject<RangeValue>({ from: 20, to: -1 });
   floorRange$ = this.floorRange.asObservable();
 
@@ -134,24 +137,8 @@ export class SearchService {
     this.filteredAdsSubject.next(this.allAds)
    }
 
-  convertHtmlElementToCriteria(element: HTMLElement[]): string[] {
-    return element.map(element => (element.textContent?.trim() || ''));
-  }
-
-  resetAllFilters() {
-    // Reset all BehaviorSubjects to their initial values
-    this.selectedPropertyFeatures.next([]);
-    this.selectedPropertyConditions.next([]);
-    this.floorRange.next({ from: 20, to: -1 });
-    this.sizeRange.next({ from: 500, to: 0 });
-    this.builtRange.next({ from: 500, to: 0 });
-    this.entryDate.next('');
-    this.immediateEntry.next(false);
-    this.freeSearchText.next('');
-  }
-
-  filterApartmentsByCriteria(elements: HTMLElement[], priceRange?: { min?: number; max?: number }, rooms?: string[]): void {
-    const criteria = this.convertHtmlElementToCriteria(elements);
+  filterApartmentsByCriteria(types: string[], priceRange?: { min?: number; max?: number }, rooms?: string[]): void {
+    const criteria = types;
     
     this.filteredAdsSubject.next(this.allAds.filter(ad => {
       const matchesCriteria = criteria.length === 0 || criteria.some(criterion =>
@@ -178,4 +165,42 @@ export class SearchService {
     return this.filteredAdsSubject.getValue();
   }
   
+  // Methods for managing selected property types
+  updateSelectedPropertyTypes(ids: string[]) {
+    this.selectedPropertyTypes.next([...ids]);
+  }
+  
+  getSelectedPropertyTypes(): string[] {
+    return this.selectedPropertyTypes.value;
+  }
+  
+  addPropertyType(id: string) {
+    const currentTypes = this.selectedPropertyTypes.value;
+    if (!currentTypes.includes(id)) {
+      this.selectedPropertyTypes.next([...currentTypes, id]);
+    }
+  }
+  
+  removePropertyType(id: string) {
+    const currentTypes = this.selectedPropertyTypes.value;
+    const index = currentTypes.indexOf(id);
+    if (index !== -1) {
+      const updatedTypes = [...currentTypes];
+      updatedTypes.splice(index, 1);
+      this.selectedPropertyTypes.next(updatedTypes);
+    }
+  }
+
+  resetAllFilters() {
+    // Reset all BehaviorSubjects to their initial values
+    this.selectedPropertyFeatures.next([]);
+    this.selectedPropertyConditions.next([]);
+    this.selectedPropertyTypes.next([]);
+    this.floorRange.next({ from: 20, to: -1 });
+    this.sizeRange.next({ from: 500, to: 0 });
+    this.builtRange.next({ from: 500, to: 0 });
+    this.entryDate.next('');
+    this.immediateEntry.next(false);
+    this.freeSearchText.next('');
+  }
 }
