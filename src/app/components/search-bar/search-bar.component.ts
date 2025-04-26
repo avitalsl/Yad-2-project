@@ -25,7 +25,7 @@ export class SearchBarComponent implements OnInit {
 
   constructor(private searchService: SearchService, private router: Router) {}
   hiddenDisplayedClass: string = ''
-  selectedOptionToFilter: HTMLElement[] = []
+  selectedOptionToFilter: string[] = []
   minPrice: string = ''
   maxPrice: string = ''
   sliderValue: number = 0
@@ -44,6 +44,9 @@ export class SearchBarComponent implements OnInit {
     this.searchService.selectedPropertyConditions$.subscribe(
       conditions => this.selectedConditions = conditions
     );
+    
+    // Initialize selectedOptionToFilter from the service
+    this.selectedOptionToFilter = this.searchService.getSelectedPropertyTypes();
   }
 
   toggleFeature(feature: string) {
@@ -181,12 +184,15 @@ export class SearchBarComponent implements OnInit {
   }
 
   onOptionClick(event: Event) {
-    const element = event.target as HTMLElement
-    if (!element) return
-    const index = this.selectedOptionToFilter.indexOf(element)
-    if (index === -1)
-      this.addToSelectedList(element)
-    else this.removeFromSelectedList(element, index)
+    const id = (event.currentTarget as HTMLElement).id;
+    const index = this.selectedOptionToFilter.indexOf(id);
+    if (index === -1) {
+      this.selectedOptionToFilter.push(id);
+      this.searchService.addPropertyType(id);
+    } else {
+      this.selectedOptionToFilter.splice(index, 1);
+      this.searchService.removePropertyType(id);
+    }
   }
 
   onPriceInput(type: 'min' | 'max') {
@@ -219,26 +225,19 @@ export class SearchBarComponent implements OnInit {
     this.searchService.filterApartmentsByCriteria(this.selectedOptionToFilter, priceRange);
   }
 
-  addToSelectedList(element: HTMLElement){
-    this.selectedOptionToFilter.push(element)
-  }
-
-  removeFromSelectedList(element: HTMLElement, index: number){
-    this.selectedOptionToFilter.splice(index, 1)
-  }
-
-  isOptionSelected(element: HTMLElement) {
-    return this.selectedOptionToFilter.includes(element);
+  isOptionSelected(id: string) {
+    return this.selectedOptionToFilter.includes(id);
   }
 
   resetSelected() {
     this.selectedOptionToFilter = [];
+    this.searchService.updateSelectedPropertyTypes([]);
   }
 
   approveSelection() {
     this.hiddenDisplayedClass = '';
     this.searchService.filterApartmentsByCriteria(this.selectedOptionToFilter);
-    this.selectedOptionToFilter = [];
+    // Don't clear selectedOptionToFilter anymore
     this.router.navigate(['/search-results']);
   }
 }

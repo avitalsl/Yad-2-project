@@ -207,12 +207,10 @@ input[type="checkbox"] {
     }
 }
 
-.additional-filters-content {
-    padding: 16px;
-    min-height: 300px;
-}
-
-.hidden-element {
+.rent-dropdown,
+.type-dropdown,
+.price-dropdown,
+.rooms-dropdown {
     display: block;
     position: absolute;
     top: 3rem;
@@ -220,26 +218,33 @@ input[type="checkbox"] {
     z-index: 1000;
 }
 
-.rent .hidden-element > div {
+.rent-dropdown.hidden,
+.type-dropdown.hidden,
+.price-dropdown.hidden,
+.rooms-dropdown.hidden {
+    display: none !important;
+}
+
+.rent .rent-dropdown > div {
     position: relative;
 }
 
-.rent .hidden-element div {
+.rent .rent-dropdown div {
     color: rgb(127 122 122);
 }
 
-.rent .hidden-element div:has(svg) {
+.rent .rent-dropdown div:has(svg) {
     color: rgb(8 8 8);
     font-weight: bold;
 }
 
-.rent .hidden-element svg {
+.rent .rent-dropdown svg {
     position: absolute;
     left: 1rem;
     color: rgb(255, 113, 0);
- }
+}
 
-.search-bar-element.rent .hidden-element {
+.search-bar-element.rent .rent-dropdown {
     height: 6rem;
     width: 10rem;
     background-color: white;
@@ -252,7 +257,7 @@ input[type="checkbox"] {
     padding: 0.5rem;
 }
 
-.search-bar-element.type .hidden-element {
+.search-bar-element.type .type-dropdown {
     display: grid;
     grid-template-rows: 1fr 5fr 3fr 3.5fr 0.5fr;
     background-color: white;
