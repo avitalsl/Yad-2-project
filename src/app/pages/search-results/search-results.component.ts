@@ -1,5 +1,6 @@
-import { Component, OnInit, ViewChildren, QueryList, ElementRef } from '@angular/core';
-import { SearchService } from '../../core/services/search.service';
+import { Component, OnInit, OnDestroy, ViewChildren, QueryList, ElementRef } from '@angular/core';
+import { Subscription } from 'rxjs';
+import { SearchService } from '../../services/search.service';
 import { Ad } from '../../models/ad.model';
 
 @Component({
@@ -7,16 +8,23 @@ import { Ad } from '../../models/ad.model';
   templateUrl: './search-results.component.html',
   styleUrls: ['./search-results.component.scss']
 })
-export class SearchResultsComponent implements OnInit {
-  filteredAds: Ad[] = []
+export class SearchResultsComponent implements OnInit, OnDestroy {
+  filteredAds: Ad[] = [];
   isDropdownVisible = false;
   selectedOption = 'תאריך';
   options = ['תאריך', 'מחיר- מהזול ליקר', 'מחיר - מהיקר לזול', 'קרוב אליי'];
+  private subscription!: Subscription;
 
   constructor(private searchService: SearchService) {}
 
   ngOnInit(): void {
-    this.filteredAds = this.searchService.getFilteredAds()
+    this.subscription = this.searchService.filteredAds$.subscribe(
+      ads => this.filteredAds = ads
+    );
+  }
+
+  ngOnDestroy(): void {
+    this.subscription.unsubscribe();
   }
 
   @ViewChildren('heartIcon') heartIcons!: QueryList<ElementRef>;
@@ -38,4 +46,3 @@ export class SearchResultsComponent implements OnInit {
     this.isDropdownVisible = false;
   }
 }
-
