@@ -32,6 +32,45 @@ export class SearchBarComponent implements OnInit {
   roomOptions: string[] = ['1', '1.5', '2', '2.5', '3', '3.5', '4', '4.5', '5', '5.5', '6+']
   selectedRooms: string[] = []
   showAdditionalFiltersModal = false;
+  // Dynamic header labels
+  selectedRentLabel: string = 'השכרה';
+  selectedPriceLabel: string = '';
+  selectedRoomsLabel: string = 'חדרים';
+
+  // Lookup for property type IDs to display labels
+  typeMap: Record<string, string> = {
+    typeOption1: 'הכל',
+    typeOption2: 'דירה',
+    typeOption3: 'דירת גן',
+    typeOption4: 'גג/פנטהאוז',
+    typeOption5: 'דופלקס',
+    typeOption6: 'תיירות ונופש',
+    typeOption7: 'מרתף/פרטר',
+    typeOption8: 'טריפלקס',
+    typeOption9: 'יחידת דיור',
+    typeOption10: 'החלפת דירות',
+    typeOption11: 'סאבלט',
+    typeOption12: 'סטודיו/לופט',
+    typeOption13: 'הכל',
+    typeOption14: 'בית פרטי/קוטג׳',
+    typeOption15: 'דו משפחתי',
+    typeOption16: 'משק חקלאי/נחלה',
+    typeOption17: 'משק עזר',
+    typeOption18: 'מגרשים',
+    typeOption19: 'דיור מוגן',
+    typeOption20: 'בניין מגורים',
+    typeOption21: 'מחסן',
+    typeOption22: 'חניה',
+    typeOption23: 'קב׳ רכישה/זכות לנכס',
+    typeOption24: 'כללי'
+  };
+
+  // Computed header for property type dropdown
+  get typeLabel(): string {
+    return this.selectedOptionToFilter.length
+      ? (this.typeMap[this.selectedOptionToFilter[0]] || this.selectedOptionToFilter[0])
+      : 'סוג הנכס';
+  }
 
   ngOnInit() {
     // Initialize sliders to max values for RTL
@@ -70,6 +109,11 @@ export class SearchBarComponent implements OnInit {
     this.maxPrice = '';
     this.selectedRooms = [];
     this.sliderValue = 0;
+    // Reset dynamic header labels
+    this.selectedRentLabel = 'השכרה';
+    this.selectedPriceLabel = '';
+    this.selectedRoomsLabel = 'חדרים';
+    this.selectedOptionToFilter = [];
   }
 
   applyFilters() {
@@ -144,7 +188,7 @@ export class SearchBarComponent implements OnInit {
     } else {
       this.selectedRooms.splice(index, 1);
     }
-    this.updateFilters();
+    this.selectedRoomsLabel = this.selectedRooms.length ? this.selectedRooms[0] : 'חדרים';
   }
 
   isRoomSelected(room: string): boolean {
@@ -153,7 +197,6 @@ export class SearchBarComponent implements OnInit {
 
   resetRooms() {
     this.selectedRooms = [];
-    this.updateFilters();
   }
 
   private updateFilters() {
@@ -161,11 +204,18 @@ export class SearchBarComponent implements OnInit {
       min: this.minPrice ? parseInt(this.minPrice) : undefined,
       max: this.maxPrice ? parseInt(this.maxPrice) : undefined
     };
-    this.searchService.filterApartmentsByCriteria(this.selectedOptionToFilter, priceRange, this.selectedRooms);
+    const types = this.selectedOptionToFilter.map(id => this.typeMap[id] || id);
+    this.searchService.filterApartmentsByCriteria(
+      types,
+      priceRange,
+      this.selectedRooms,
+      this.selectedConditions,
+      this.freeSearchText
+    );
   }
 
   openHiddenElement(event: Event){
-    this.hiddenDisplayedClass = (event.target as HTMLElement).classList[1]
+    this.hiddenDisplayedClass = (event.currentTarget as HTMLElement).classList[1]
     event.stopPropagation();
   }
 
@@ -203,7 +253,7 @@ export class SearchBarComponent implements OnInit {
       this.maxPrice = this.maxPrice.replace(/[^0-9]/g, '')
       this.sliderValue = parseInt(this.maxPrice) || 20000
     }
-    this.updatePriceFilter();
+    this.updatePriceLabel();
   }
 
   onSliderChange() {
@@ -214,15 +264,19 @@ export class SearchBarComponent implements OnInit {
       this.maxPrice = this.sliderValue.toString()
       this.minPrice = ''
     }
-    this.updatePriceFilter();
+    this.updatePriceLabel();
   }
 
-  private updatePriceFilter() {
-    const priceRange = {
-      min: this.minPrice ? parseInt(this.minPrice) : undefined,
-      max: this.maxPrice ? parseInt(this.maxPrice) : undefined
-    };
-    this.searchService.filterApartmentsByCriteria(this.selectedOptionToFilter, priceRange);
+  // Handle rent/sale toggle and update header
+  selectRentOption(value: string, label: string): void {
+    this.selectedRentLabel = label;
+    this.hiddenDisplayedClass = '';
+  }
+
+  // Formats and sets the price header label
+  private updatePriceLabel(): void {
+    const first = this.minPrice || this.maxPrice;
+    this.selectedPriceLabel = first ? `${first}₪` : '';
   }
 
   isOptionSelected(id: string) {
@@ -236,8 +290,7 @@ export class SearchBarComponent implements OnInit {
 
   approveSelection() {
     this.hiddenDisplayedClass = '';
-    this.searchService.filterApartmentsByCriteria(this.selectedOptionToFilter);
-    // Don't clear selectedOptionToFilter anymore
+    this.updateFilters();
     this.router.navigate(['/search-results']);
   }
 }

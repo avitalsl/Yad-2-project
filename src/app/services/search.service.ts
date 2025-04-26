@@ -2,6 +2,7 @@ import { Injectable } from '@angular/core';
 import { DataService } from './data.service';
 import { Ad } from '../models/ad.model';
 import { BehaviorSubject } from 'rxjs';
+import Fuse from 'fuse.js';
 
 interface RangeValue {
   from: number;
@@ -38,6 +39,8 @@ export class SearchService {
 
   private freeSearchText = new BehaviorSubject<string>('');
   freeSearchText$ = this.freeSearchText.asObservable();
+
+  private fuse: Fuse<Ad>;
 
   togglePropertyFeature(feature: string) {
     const currentFeatures = this.selectedPropertyFeatures.value;
@@ -135,21 +138,34 @@ export class SearchService {
   constructor(private dataService: DataService) {
     this.allAds = this.dataService.getAds()
     this.filteredAdsSubject.next(this.allAds)
-   }
+    // initialize Fuse.js for free-text search
+    this.fuse = new Fuse(this.allAds, {
+      keys: ['location','street','neighborhood','propertyDescription','type'],
+      threshold: 0.3
+    });
+  }
 
-  filterApartmentsByCriteria(types: string[], priceRange?: { min?: number; max?: number }, rooms?: string[]): void {
+  filterApartmentsByCriteria(types: string[], priceRange?: { min?: number; max?: number }, rooms?: string[], conditions?: string[], freeText?: string): void {
     const criteria = types;
-    
+    // update Fuse collection and prepare free-text matches
+    this.fuse.setCollection(this.allAds);
+    const txt = (freeText || '').trim();
+    const idSet = txt ? new Set(this.fuse.search(txt).map(r => r.item.id)) : new Set<string>();
+
     this.filteredAdsSubject.next(this.allAds.filter(ad => {
-      const matchesCriteria = criteria.length === 0 || criteria.some(criterion =>
-        Object.values(ad).some(value =>
-          value.toString().includes(criterion))
-      );
+      const matchesCriteria = criteria.length === 0 || criteria.some(criterion => {
+        const crit = criterion.toString().toLowerCase();
+        return Object.values(ad).some(value =>
+          value.toString().toLowerCase().includes(crit)
+        );
+      });
 
       const matchesPrice = !priceRange || this.isInPriceRange(ad.price, priceRange.min, priceRange.max);
       const matchesRooms = !rooms?.length || rooms.includes(ad.numOfRooms?.toString() || '');
+      const matchesConditions = !conditions?.length || conditions.includes(ad.condition);
+      const matchesText = !txt || idSet.has(ad.id);
 
-      return matchesCriteria && matchesPrice && matchesRooms;
+      return matchesCriteria && matchesPrice && matchesRooms && matchesConditions && matchesText;
     }));
   }
 

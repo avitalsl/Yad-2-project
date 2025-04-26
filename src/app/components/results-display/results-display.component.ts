@@ -1,14 +1,14 @@
-import { Component, Input } from '@angular/core';
+import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { Ad } from '../../models/ad.model';
-import { SearchService } from '../../core/services/search.service';
+import { SearchService } from '../../services/search.service';
 import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-results-display',
   templateUrl: './results-display.component.html',
-  styleUrl: './results-display.component.scss'
+  styleUrls: ['./results-display.component.scss']
 })
-export class ResultsDisplayComponent {
+export class ResultsDisplayComponent implements OnInit, OnDestroy {
   adsToDisplay: Ad[] = []
   private subscription: Subscription = new Subscription()
 

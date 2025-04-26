@@ -36,11 +36,15 @@ input[type="checkbox"] {
     @extend .flex-center;
     height: 91%;
     position: relative;
-    padding: 0.5rem;
+    padding: 15px;
     border-left: 1px solid #e8e8e8;
     cursor: pointer;
     &:last-child {
         border: none;
+    }
+
+    svg {
+        padding-right: 5px;
     }
 
     &.rooms {
@@ -204,6 +208,10 @@ input[type="checkbox"] {
 
     &:hover {
         background-color: rgb(238, 238, 238);
+    }
+
+    .additional-filters-label {
+        margin-right: 5px;
     }
 }
 

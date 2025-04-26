@@ -1,9 +1,15 @@
 <div class="main-container">
     <div class="search-container">
-        <input type="text" class="search-bar-element" placeholder="אזור, עיר שכונה או רחוב">
+        <input type="text"
+               class="search-bar-element"
+               placeholder="אזור, עיר שכונה או רחוב"
+               [(ngModel)]="freeSearchText"
+               (input)="onFreeSearchChange($event)"
+               (keyup.enter)="approveSelection()"
+               aria-label="חיפוש חופשי">
         <div class="search-bar-element seperator"></div>
         <div class="search-bar-element rent" (click)="openHiddenElement($event)">
-            השכרה
+            {{ selectedRentLabel }}
             <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="pseudo-drop-button_buttonIcon__ePgkI"><path d="M17.695 8.675a.75.75 0 011.13.98l-.073.085-6.18 6.136a.75.75 0 01-.976.07l-.084-.074L5.41 9.727a.75.75 0 01.98-1.13l.084.074 5.574 5.612 5.647-5.608z" fill="currentColor"></path></svg>
             <div class="rent-dropdown" [class.hidden]="hiddenDisplayedClass !== 'rent'" (click)="stopPropagation($event)">
                 <div>
@@ -16,7 +22,7 @@
             </div>
         </div>
         <div #searchType class="search-bar-element type" (click)="openHiddenElement($event)">
-            סוג הנכס
+            {{ typeLabel }}
             <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="pseudo-drop-button_buttonIcon__ePgkI"><path d="M17.695 8.675a.75.75 0 011.13.98l-.073.085-6.18 6.136a.75.75 0 01-.976.07l-.084-.074L5.41 9.727a.75.75 0 01.98-1.13l.084.074 5.574 5.612 5.647-5.608z" fill="currentColor"></path></svg>
             <div class="type-dropdown" [class.hidden]="hiddenDisplayedClass !== 'type'" (click)="stopPropagation($event)">
                 <div class="type-text">ניתן לבחור מספר סוגים</div>
@@ -120,7 +126,7 @@
             </div>
         </div>
         <div class="search-bar-element price" (click)="openHiddenElement($event)">
-            מחיר
+            {{ selectedPriceLabel || ' מחיר' }}
             <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="pseudo-drop-button_buttonIcon__ePgkI"><path d="M17.695 8.675a.75.75 0 011.13.98l-.073.085-6.18 6.136a.75.75 0 01-.976.07l-.084-.074L5.41 9.727a.75.75 0 01.98-1.13l.084.074 5.574 5.612 5.647-5.608z" fill="currentColor"></path></svg>
             <div class="price-dropdown" [class.hidden]="hiddenDisplayedClass !== 'price'" (click)="stopPropagation($event)">
                 <div class="price-inputs">
@@ -149,7 +155,7 @@
             </div>
         </div>
         <div class="search-bar-element rooms" (click)="openHiddenElement($event)">
-            חדרים
+            {{ selectedRoomsLabel || 'חדרים' }}
             <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="pseudo-drop-button_buttonIcon__ePgkI"><path d="M17.695 8.675a.75.75 0 011.13.98l-.073.085-6.18 6.136a.75.75 0 01-.976.07l-.084-.074L5.41 9.727a.75.75 0 01.98-1.13l.084.074 5.574 5.612 5.647-5.608z" fill="currentColor"></path></svg>
             <div class="rooms-dropdown" [class.hidden]="hiddenDisplayedClass !== 'rooms'" (click)="stopPropagation($event)">
                 <div class="rooms-grid">
@@ -163,8 +169,8 @@
             </div>
         </div>
         <div class="search-bar-element" (click)="showAdditionalFiltersModal = true">
-            <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.72973 7.19595H13.8034C14.1211 6.07289 15.1536 5.25 16.3784 5.25C17.6031 5.25 18.6357 6.07289 18.9533 7.19595H20.2703C20.6733 7.19595 21 7.52266 21 7.92568C21 8.32869 20.6733 8.65541 20.2703 8.65541H18.9533C18.6357 9.77846 17.6031 10.6014 16.3784 10.6014C15.1536 10.6014 14.1211 9.77846 13.8034 8.65541H3.72973C3.32671 8.65541 3 8.32869 3 7.92568C3 7.52266 3.32671 7.19595 3.72973 7.19595ZM16.3784 6.70946C15.7067 6.70946 15.1622 7.25398 15.1622 7.92568C15.1622 8.59737 15.7067 9.14189 16.3784 9.14189C17.0501 9.14189 17.5946 8.59737 17.5946 7.92568C17.5946 7.25398 17.0501 6.70946 16.3784 6.70946Z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M3.72973 14.9797C3.32671 14.9797 3 15.3064 3 15.7095C3 16.1125 3.32671 16.4392 3.72973 16.4392H6.01964C6.33728 17.5622 7.36984 18.3851 8.59459 18.3851C9.81935 18.3851 10.8519 17.5622 11.1696 16.4392H20.2703C20.6733 16.4392 21 16.1125 21 15.7095C21 15.3064 20.6733 14.9797 20.2703 14.9797H11.1696C10.8519 13.8567 9.81935 13.0338 8.59459 13.0338C7.36984 13.0338 6.33728 13.8567 6.01964 14.9797H3.72973ZM12 5.133l-1.25 1.415V20.25h2.5V6.549L12 5.133zm5.75 1.415L19 5.133l1.25 1.416V20.25h-2.5V6.548zm-1.5 8.952h-1.5V17h1.5v-1.5zm-8.5 0h1.5V17h-1.5v-1.5zm8.5-3h-1.5V14h1.5v-1.5zm-8.5 0h1.5V14h-1.5v-1.5zm8.5-3h-1.5V11h1.5V9.5zm-8.5 0h1.5V11h-1.5V9.5z" fill="currentColor"></path></svg>
-            סינונים נוספים
+            <svg width="1.5em" height="1.5em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.72973 7.19595H13.8034C14.1211 6.07289 15.1536 5.25 16.3784 5.25C17.6031 5.25 18.6357 6.07289 18.9533 7.19595H20.2703C20.6733 7.19595 21 7.52266 21 7.92568C21 8.32869 20.6733 8.65541 20.2703 8.65541H18.9533C18.6357 9.77846 17.6031 10.6014 16.3784 10.6014C15.1536 10.6014 14.1211 9.77846 13.8034 8.65541H3.72973C3.32671 8.65541 3 8.32869 3 7.92568C3 7.52266 3.32671 7.19595 3.72973 7.19595ZM16.3784 6.70946C15.7067 6.70946 15.1622 7.25398 15.1622 7.92568C15.1622 8.59737 15.7067 9.14189 16.3784 9.14189C17.0501 9.14189 17.5946 8.59737 17.5946 7.92568C17.5946 7.25398 17.0501 6.70946 16.3784 6.70946Z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M3.72973 14.9797C3.32671 14.9797 3 15.3064 3 15.7095C3 16.1125 3.32671 16.4392 3.72973 16.4392H6.01964C6.33728 17.5622 7.36984 18.3851 8.59459 18.3851C9.81935 18.3851 10.8519 17.5622 11.1696 16.4392H20.2703C20.6733 16.4392 21 16.1125 21 15.7095C21 15.3064 20.6733 14.9797 20.2703 14.9797H11.1696C10.8519 13.8567 9.81935 13.0338 8.59459 13.0338C7.36984 13.0338 6.33728 13.8567 6.01964 14.9797H3.72973ZM9.81081 15.7095C9.81081 15.0378 9.26629 14.4932 8.59459 14.4932C7.9229 14.4932 7.37838 15.0378 7.37838 15.7095C7.37838 16.3812 7.9229 16.9257 8.59459 16.9257C9.26629 16.9257 9.81081 16.3812 9.81081 15.7095Z" fill="currentColor"></path></svg>
+            <div class="additional-filters-label">סינונים נוספים</div>
         </div>
         <button class="search-bar-element search-button" (click)="approveSelection()">חיפוש</button>
         <div class="search-bar-element create-alert">
