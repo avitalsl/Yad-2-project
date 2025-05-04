@@ -1,0 +1,42 @@
+<div class="step-container">
+    <div class="step-title">
+        <div class="circle green">6</div>
+        <div>פרטי התקשרות</div>
+    </div>
+    <h3>באיזה מספר המתעניינים יוכלו להשיג אותך?</h3>
+    <form>
+        <div class="contact-fields">
+            <div class="name-field">
+                <label for="name-field-1">השם שלך</label>
+                <input type="text" id="name-field-1">
+            </div>
+            <div class="phone-field">
+                <label for="phone-field-1">טלפון</label>
+                <input type="text" id="phone-field-1">
+            </div>
+        </div>
+        <div class="contact-fields" *ngIf="moreThen1Contact">
+            <div class="name-field">
+                <label for="name-field-2">השם שלך</label>
+                <input type="text" id="name-field-2">
+            </div>
+            <div class="phone-field">
+                <label for="phone-field-2">טלפון</label>
+                <input type="text" id="phone-field-2">
+            </div>
+        </div>
+        <div class="add-contact" (click)="addOrRemoveContact()">
+            <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.25 2.25c5.523 0 10 4.477 10 10s-4.477 10-10 10-10-4.477-10-10 4.477-10 10-10zm0 1.5a8.5 8.5 0 100 17 8.5 8.5 0 000-17zm.05 3.5a.75.75 0 01.743.648L13.05 8v3.25h3.25a.75.75 0 01.102 1.493l-.102.007h-3.25V16a.75.75 0 01-1.493.102L11.55 16v-3.25H8.3a.75.75 0 01-.102-1.493l.102-.007h3.25V8a.75.75 0 01.75-.75z" fill="currentColor"></path></svg>
+            <p *ngIf="!moreThen1Contact">הוספת איש קשר נוסף</p>
+            <p *ngIf="moreThen1Contact">הסר איש קשר נוסף</p>
+        </div>
+        <app-devider></app-devider>
+        <div class="consent-checkbox">
+            <input type="checkbox" id="consent-box">
+            <label for="consent-box">אני מאשר/ת את <span [routerLink]="['/about']">התקנון*</span> ומדיניות הפרטיות באתר</label>
+        </div>
+        <div class="upgrade">
+            <p>רגע לפני בחירת מסלול, לא לשכוח להעיף מבט על אופציות השדרוג שלנו <span>שיעשו לך חיים קלים</span></p>
+        </div>
+    </form>
+</div>

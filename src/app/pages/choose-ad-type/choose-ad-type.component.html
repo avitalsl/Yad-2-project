@@ -3,7 +3,7 @@
     <div class="title">אני רוצה לפרסם מודעה בלוח...</div>
     <div class="types-container">
         <div class="types-grid">
-            <div class="ad-type real-estate" (mouseover)="showButton(0)" (mouseout)="hideButton()">
+            <div class="ad-type real-estate" (mouseover)="showButton(0)" (mouseout)="hideButton()" routerLink="/create-ad">
                 <img src="https://assets.yad2.co.il/personal/svg/subCategories_publish_icons/mainCategoriesIcons/newIcons/nadlan.svg">
                 <span>נדל״ן</span>
                 <div class="button-container">
@@ -11,7 +11,7 @@
                     <button *ngIf="hoveredIndex === 0">מתחילים</button>
                 </div>
             </div>
-            <div class="ad-type vehicles" (mouseover)="showButton(1)" (mouseout)="hideButton()" routerLink="/search-results">
+            <div class="ad-type vehicles" (mouseover)="showButton(1)" (mouseout)="hideButton()" routerLink="/not-found">
                 <img src="https://assets.yad2.co.il/personal/svg/subCategories_publish_icons/mainCategoriesIcons/newIcons/vehicle.svg">
                 <span>כלי רכב</span>
                 <div class="button-container">
@@ -19,7 +19,7 @@
                     <button *ngIf="hoveredIndex === 1">מתחילים</button>
                 </div>
             </div>
-            <div class="ad-type second-hand" (mouseover)="showButton(2)" (mouseout)="hideButton()" routerLink="/search-results">
+            <div class="ad-type second-hand" (mouseover)="showButton(2)" (mouseout)="hideButton()" routerLink="/not-found">
                 <img src="https://assets.yad2.co.il/personal/svg/subCategories_publish_icons/mainCategoriesIcons/newIcons/second_hand.svg">
                 <span>יד שנייה</span>
                 <div class="button-container">
@@ -27,7 +27,7 @@
                     <button *ngIf="hoveredIndex === 2">מתחילים</button>
                 </div>
             </div>
-            <div class="ad-type business-sale" (mouseover)="showButton(3)" (mouseout)="hideButton()" routerLink="/search-results">
+            <div class="ad-type business-sale" (mouseover)="showButton(3)" (mouseout)="hideButton()" routerLink="/not-found">
                 <img src="https://assets.yad2.co.il/personal/svg/subCategories_publish_icons/mainCategoriesIcons/newIcons/business.svg">
                 <span>עסקים למכירה</span>
                 <div class="button-container">
@@ -35,7 +35,7 @@
                     <button *ngIf="hoveredIndex === 3">מתחילים</button>
                 </div>
             </div>
-            <div class="ad-type professionals" (mouseover)="showButton(4)" (mouseout)="hideButton()" routerLink="/search-results">
+            <div class="ad-type professionals" (mouseover)="showButton(4)" (mouseout)="hideButton()" routerLink="/not-found">
                 <img src="https://assets.yad2.co.il/personal/svg/subCategories_publish_icons/mainCategoriesIcons/newIcons/profession.svg">
                 <span>בעלי מקצוע</span>
                 <div class="button-container">
@@ -43,7 +43,7 @@
                     <button *ngIf="hoveredIndex === 4">מתחילים</button>
                 </div>
             </div>
-            <div class="ad-type commercial-real-estate" (mouseover)="showButton(5)" (mouseout)="hideButton()" routerLink="/search-results">
+            <div class="ad-type commercial-real-estate" (mouseover)="showButton(5)" (mouseout)="hideButton()" routerLink="/not-found">
                 <img src="https://assets.yad2.co.il/personal/svg/subCategories_publish_icons/mainCategoriesIcons/newIcons/commercial.svg">
                 <span>נדל״ן מסחרי</span>
                 <div class="button-container">
@@ -51,7 +51,7 @@
                     <button *ngIf="hoveredIndex === 5">מתחילים</button>
                 </div>
             </div>
-            <div class="ad-type jobs" (mouseover)="showButton(6)" (mouseout)="hideButton()" routerLink="/search-results">
+            <div class="ad-type jobs" (mouseover)="showButton(6)" (mouseout)="hideButton()" routerLink="/not-found">
                 <img src="https://assets.yad2.co.il/personal/svg/subCategories_publish_icons/mainCategoriesIcons/newIcons/drushim_new.svg">
                 <span>משרות</span>
                 <div class="button-container">
@@ -59,7 +59,7 @@
                     <button *ngIf="hoveredIndex === 6">מתחילים</button>
                 </div>
             </div>
-            <div class="last-five-ads" routerLink="/search-results">
+            <div class="last-five-ads" routerLink="/not-found">
                 <div class="ad-type furniture">ריהוט</div>
                 <div class="ad-type fashion-beauty">אופנה וטיפוח</div>
                 <div class="ad-type pets">חיות מחמד</div>

@@ -5,6 +5,7 @@ import { AppRoutingModule } from './app-routing.module';
 // Modules
 import { CoreModule } from './core/core.module';
 import { SharedModule } from './shared/shared.module';
+import { AdCreationModule } from './features/ad-creation/ad-creation.module';
 
 // Components
 import { AppComponent } from './app.component';
@@ -17,14 +18,6 @@ import { LoginPageComponent } from './pages/login-page/login-page.component';
 import { PersonalPageComponent } from './pages/personal-page/personal-page.component';
 import { PersonalHeaderComponent } from './components/personal-header/personal-header.component';
 import { ChooseAdTypeComponent } from './pages/choose-ad-type/choose-ad-type.component';
-import { CreateAddStep3Component } from './components/create-add-step3/create-add-step3.component';
-import { CreateNewAddComponent } from './features/ad-creation/pages/create-new-add/create-new-add.component';
-import { CreateAddStep1Component } from './components/create-add-step1/create-add-step1.component';
-import { CreateAddStep2Component } from './components/create-add-step2/create-add-step2.component';
-import { CreateAddStep4Component } from './components/create-add-step4/create-add-step4.component';
-import { CreateAddStep5Component } from './components/create-add-step5/create-add-step5.component';
-import { CreateAddStep6Component } from './components/create-add-step6/create-add-step6.component';
-import { CreateAddStep7Component } from './components/create-add-step7/create-add-step7.component';
 import { AdPageComponent } from './pages/ad-page/ad-page.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
@@ -43,14 +36,6 @@ import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.com
     PersonalPageComponent,
     PersonalHeaderComponent,
     ChooseAdTypeComponent,
-    CreateAddStep3Component,
-    CreateNewAddComponent,
-    CreateAddStep1Component,
-    CreateAddStep2Component,
-    CreateAddStep4Component,
-    CreateAddStep5Component,
-    CreateAddStep6Component,
-    CreateAddStep7Component,
     AdPageComponent,
     FooterComponent,
     PageNotFoundComponent
@@ -59,7 +44,8 @@ import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.com
     BrowserModule,
     AppRoutingModule,
     CoreModule,
-    SharedModule
+    SharedModule,
+    AdCreationModule
   ],
   bootstrap: [AppComponent]
 })

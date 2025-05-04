@@ -42,26 +42,26 @@ export class FormsService {
       case 3:
         return this.createForm<Ad>([
           { name: 'numOfRooms', value: '', validators: [Validators.required] },
-          { name: 'bathrooms', value: '1', validators: [Validators.required] },
-          { name: 'parking', value: '1', validators: [Validators.required] },
-          { name: 'balcony', value: '1', validators: [Validators.required] },
-          { name: 'propertyCharacteristics', value: '', validators: [Validators.required] },
+          { name: 'bathrooms', value: '1', validators: [] },
+          { name: 'parking', value: '1', validators: [] },
+          { name: 'balcony', value: '1', validators: [] },
+          { name: 'propertyCharacteristics', value: [], validators: [] },
           { name: 'propertyDescription', value: false },
         ])
       case 4:
         return this.createForm<Ad>([
-          { name: 'numOfPayments', value: '', validators: [Validators.required] },
-          { name: 'houseCommitteeFee', value: '', validators: [Validators.required] },
-          { name: 'propertyTax', value: '', validators: [Validators.required] },
-          { name: 'builtSquareMeters', value: '', validators: [Validators.required] },
-          { name: 'gardenSquareMeters', value: '', validators: [Validators.required] },
-          { name: 'totalSquareMeters', value: '', validators: [Validators.required] },
-          { name: 'price', value: '', validators: [Validators.required] },
-          { name: 'pricePerSquareMeter', value: '', validators: [Validators.required] },
-          { name: 'entryDate', value: '', validators: [Validators.required] },
-          { name: 'immediateEntry', value: '', validators: [Validators.required] },
-          { name: 'isFlexible', value: '', validators: [Validators.required] },
-          { name: 'isLongTerm', value: '', validators: [Validators.required] },
+          { name: 'numOfPayments', value: '', validators: [] },
+          { name: 'houseCommitteeFee', value: '', validators: [] },
+          { name: 'propertyTax', value: '', validators: [] },
+          { name: 'builtSquareMeters', value: '', validators: [] },
+          { name: 'gardenSquareMeters', value: '', validators: [] },
+          { name: 'totalSquareMeters', value: '', validators: [] },
+          { name: 'price', value: '', validators: [] },
+          { name: 'pricePerSquareMeter', value: '', validators: [] },
+          { name: 'entryDate', value: '', validators: [] },
+          { name: 'immediateEntry', value: false, validators: [] },
+          { name: 'isFlexible', value: false, validators: [] },
+          { name: 'isLongTerm', value: false, validators: [] },
         ])
         default:
           throw new Error(`Invalid step number: ${step}`);

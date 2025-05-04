@@ -1,5 +1,4 @@
-<div class="page-containet">
-    <app-personal-header></app-personal-header>
+<div class="page-container">
     <div class="steps-container">
         <div class="step" *ngFor="let step of steps; let i = index" [ngClass]="{'opened': openedStep === i}">
             <div class="step-header" *ngIf="openedStep !== i" (click)="toggleStep(i); scrollToElement(i)">
