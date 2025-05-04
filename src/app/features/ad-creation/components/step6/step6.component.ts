@@ -21,7 +21,18 @@ export class Step6Component implements OnInit {
     this.stepsService.getPreviousStep();
   }
 
-  handleSubmit() {}
+  handleSubmit() {
+    // Save form data if needed
+    // Currently would save contact information
+    
+    // Log the current step before proceeding
+    console.log('Current step before navigation:', this.stepsService.getCurrentOpenedStep());
+    
+    // Steps are zero-indexed, so Step 7 is at index 6
+    console.log('Explicitly navigating to step 7 (index 6)');
+    this.stepsService.setCurrentOpenedStep(6);
+    console.log('Current step after navigation:', this.stepsService.getCurrentOpenedStep());
+  }
 
   openNextStep() {
     this.stepsService.getNextStep();

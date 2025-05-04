@@ -38,5 +38,9 @@
         <div class="upgrade">
             <p>רגע לפני בחירת מסלול, לא לשכוח להעיף מבט על אופציות השדרוג שלנו <span>שיעשו לך חיים קלים</span></p>
         </div>
+        <div class="form-buttons">
+            <button type="button" class="back-button" (click)="stepsService.getPreviousStep()">חזרה</button>
+            <button type="button" class="continue-button" (click)="handleSubmit()">המשך לשלב הבא</button>
+        </div>
     </form>
 </div>
