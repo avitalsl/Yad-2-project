@@ -34,5 +34,6 @@ export type Ad = {
     isLongTerm: string;
     images: string[];
     videos: string[];
+    packageType?: 'premium' | 'enhanced' | 'basic';
 }
 

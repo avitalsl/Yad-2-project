@@ -10,8 +10,8 @@ import { AdsService } from '../../../../core/services/ads.service';
   styleUrls: ['./step5.component.scss']
 })
 export class Step5Component implements OnInit {
-  videosList: { name: string }[] = [];
-  picsList: { name: string }[] = [];
+  videosList: { name: string, dataUrl?: string }[] = [];
+  picsList: { name: string, dataUrl?: string }[] = [];
   isDragging = false;
 
   constructor(
@@ -86,9 +86,24 @@ export class Step5Component implements OnInit {
 
   addFiles(files: File[], type: 'video' | 'pic') {
     const filesList = type === 'video' ? this.videosList : this.picsList;
+    
     for (let file of files) {
       if (!filesList.some(f => f.name === file.name)) {
-        filesList.push({ name: file.name });
+        // Create a placeholder with the file name
+        const fileItem = { name: file.name };
+        filesList.push(fileItem);
+        
+        // Convert the file to a data URL
+        const reader = new FileReader();
+        reader.onload = (e: ProgressEvent<FileReader>) => {
+          const dataUrl = e.target?.result as string;
+          // Find the file item we just added and update it with the data URL
+          const index = filesList.findIndex(f => f.name === file.name);
+          if (index !== -1) {
+            filesList[index].dataUrl = dataUrl;
+          }
+        };
+        reader.readAsDataURL(file);
       }
     }
   }
@@ -104,8 +119,9 @@ export class Step5Component implements OnInit {
     console.log('Current step before navigation:', this.stepsService.getCurrentOpenedStep());
     
     const adData: Partial<Ad> = {
-      images: this.picsList.map(pic => pic.name),
-      videos: this.videosList.map(video => video.name)
+      // Use data URLs for images and videos instead of just file names
+      images: this.picsList.map(pic => pic.dataUrl || pic.name),
+      videos: this.videosList.map(video => video.dataUrl || video.name)
     }
     console.log('Step 5 data being saved:', adData);
     
