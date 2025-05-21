@@ -11,6 +11,7 @@ import { ChooseAdTypeComponent } from './pages/choose-ad-type/choose-ad-type.com
 import { NoMessagesComponent } from './components/no-messages/no-messages.component';
 import { AdPageComponent } from './pages/ad-page/ad-page.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
+import { CreateNewAddComponent } from './features/ad-creation/pages/create-new-add/create-new-add.component';
 
 const routes: Routes = [
 { path: 'header', component: HeaderComponent},
@@ -24,7 +25,7 @@ const routes: Routes = [
 },
 { path: 'personal-header', component: PersonalHeaderComponent},
 { path: 'choose-ad', component: ChooseAdTypeComponent},
-
+{ path: 'create-ad', component: CreateNewAddComponent, canActivate: [authGuard]},
 { path: 'ad-page', component: AdPageComponent},
 { path: 'not-found', component: PageNotFoundComponent},
 { path: '**', component: PageNotFoundComponent}

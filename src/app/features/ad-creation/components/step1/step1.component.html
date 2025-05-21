@@ -1,0 +1,30 @@
+<div class="step2-container">
+    <div class="step-title">
+        <div class="circle green">1</div>
+        <div>אני רוצה להשכיר נכס</div>
+    </div>
+    <div class="ad-types">
+        <div class="type" *ngFor="let adType of adTypes, let i = index"
+        [ngClass]="{'chosen': chosenAdType === i }" (click)="toggleAdType($event, i)">
+            <img src="{{adType.icon}}" alt="">
+            <div>{{adType.name}}</div>
+            <div class="type-details">{{adType.details}}</div>
+        </div>
+    </div>
+    <div class="who-rents-container">
+        <div class="who-rents">
+            <div class="icon">
+                <img src="https://www.yad2.co.il/publish-ad/_next/image?url=https%3A%2F%2Fassets.yad2.co.il%2Fmango%2Fillustrations%2Fminispot%2Fuser.svg&w=64&q=75" alt="man icon">
+            </div>
+            <div class="text">
+                <div>רגע לפני שממשיכים, <span>מי מפרסם את הנכס?</span></div>
+                <div>המידע יעזור לנו לדייק את הצורך ולהציג מידע רלוונטי בלבד</div>
+            </div>
+            <div class="boxes">
+                <div class="box" (click)="openNextStep()">בעל הנכס</div>
+                <div class="box"(click)="openNextStep()">שוכר</div>
+                <div class="box" (click)="openNextStep()">אחר</div>
+            </div>
+        </div>
+    </div>
+</div>

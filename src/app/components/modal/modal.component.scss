@@ -62,22 +62,23 @@ input[type="checkbox"] {
 
   .content-section {
     padding: 16px 0;
-
-    .checkbox-wrapper {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 12px;
-
-      label {
-        cursor: pointer;
-        font-size: 14px;
-      }
-    }
   }
 
   .section-divider {
     @extend .divider;
+  }
+}
+
+.checkbox-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+
+  label {
+    cursor: pointer;
+    font-size: 14px;
+    margin-bottom: 0.5rem;
   }
 }
 
@@ -112,6 +113,10 @@ input[type="checkbox"] {
 
   .modal-overlay {
     background-color: white;
+  }
+
+  label {
+    padding: 0.5rem;
   }
 }
 

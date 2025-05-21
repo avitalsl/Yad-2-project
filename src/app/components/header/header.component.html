@@ -99,11 +99,10 @@
 
                         </ul>
                     </li>
-                    <li class="link-item" 
-                        (mouseover)="showHiddenList(4)"
-                        (mouseout)="hideHiddenList(4)">
+                    <li class="link-item" (mouseover)="showHiddenList(4)">
                         <div class="title">עסקים למכירה</div>
-                        <ul class="hidden-list" [ngClass]="currentHoverIndex === 4 ? 'show-hidden-list':''">
+                        <ul class="hidden-list" [ngClass]="currentHoverIndex === 4 ? 'show-hidden-list':''" 
+                            (mouseout)="hideHiddenList(4)">
                                 <li class="hidden-list-item">בתי קפה ומסעדות</li>
                                 <li class="hidden-list-item">זכיינות</li>
                                 <li class="hidden-list-item">קווי חלוקה</li>
@@ -113,11 +112,10 @@
                                 <li class="hidden-list-item">לכל העסקים</li>
                         </ul>
                     </li>
-                    <li class="link-item" 
-                        (mouseover)="showHiddenList(5)"
-                        (mouseout)="hideHiddenList(5)">
+                    <li class="link-item" (mouseover)="showHiddenList(5)">
                         <div class="title">חיות מחמד</div>
-                        <ul class="hidden-list" [ngClass]="currentHoverIndex === 5 ? 'show-hidden-list':''">
+                        <ul class="hidden-list" [ngClass]="currentHoverIndex === 5 ? 'show-hidden-list':''" 
+                            (mouseout)="hideHiddenList(5)">
                                 <li class="hidden-list-item">כלבים</li>
                                 <li class="hidden-list-item">חתולים</li>
                                 <li class="hidden-list-item">תוכים ובעלי כנף</li>
@@ -130,11 +128,10 @@
                                 <li class="hidden-list-item">חמוסים</li>
                         </ul>
                     </li>
-                    <li class="link-item" 
-                        (mouseover)="showHiddenList(6)"
-                        (mouseout)="hideHiddenList(6)">
+                    <li class="link-item" (mouseover)="showHiddenList(6)">
                         <div class="title">בעלי מקצוע</div>
-                        <ul class="hidden-list" [ngClass]="currentHoverIndex === 6 ? 'show-hidden-list':''">
+                        <ul class="hidden-list" [ngClass]="currentHoverIndex === 6 ? 'show-hidden-list':''" 
+                            (mouseout)="hideHiddenList(6)">
                                 <li class="hidden-list-item">מכוני בדיקה ורישוי לרכב</li>
                                 <li class="hidden-list-item">רחיצת רכב</li>
                                 <li class="hidden-list-item">חומרי בניין</li>
@@ -170,7 +167,7 @@
                 </div>
                 <div class="text" (click)="navigateToLogin()">התחברות</div>
             </div>
-            <div class="add-ad">
+            <div class="add-ad" routerLink="/choose-ad">
                 <div class="plus-container">
                     <svg width="12" height="12" viewBox="0 0 12 12" xmlns="http://www.w3.org/2000/svg">
                         <rect x="0" y="5.25" width="12" height="1.5" fill="rgb(255, 113, 0)"/>

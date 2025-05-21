@@ -1,29 +1,60 @@
-import { Component, ViewChildren, QueryList, OnDestroy, ViewChild, ElementRef } from '@angular/core';
+import { Component, ViewChildren, QueryList, OnDestroy, ViewChild, ElementRef, ChangeDetectorRef, NgZone } from '@angular/core';
 import { Subscription } from 'rxjs';
+import { Step1Component } from '../../components/step1/step1.component';
+import { Step2Component } from '../../components/step2/step2.component';
+import { Step3Component } from '../../components/step3/step3.component';
+import { Step4Component } from '../../components/step4/step4.component';
+import { Step5Component } from '../../components/step5/step5.component';
+import { Step6Component } from '../../components/step6/step6.component';
+import { Step7Component } from '../../components/step7/step7.component';
+import { CreateAddStepsService } from '../../services/create-add-steps.service';
 
 @Component({
   selector: 'app-create-new-add',
   templateUrl: './create-new-add.component.html',
-  styleUrl: './create-new-add.component.scss'
+  styleUrls: ['./create-new-add.component.scss']
 })
 export class CreateNewAddComponent implements OnDestroy {
   steps = [
-    { step: '1', component: null, header: 'אני רוצה למכור נכס' },
-    { step: '2', component: null, header: 'כתובת הנכס' },
-    { step: '3', component: null, header: 'על הנכס' },
-    { step: '4', component: null, header: 'תשלומים, תאריכים ועוד' },
-    { step: '5', component: null, header: 'תמונות וסרטונים' },
-    { step: '6', component: null, header: 'פרטי התקשרות' },
-    { step: '7', component: null, header: 'בחירת המסלול שלך' }
+    { step: '1', component: Step1Component, header: 'אני רוצה למכור נכס' },
+    { step: '2', component: Step2Component, header: 'כתובת הנכס' },
+    { step: '3', component: Step3Component, header: 'על הנכס' },
+    { step: '4', component: Step4Component, header: 'תשלומים, תאריכים ועוד' },
+    { step: '5', component: Step5Component, header: 'תמונות וסרטונים' },
+    { step: '6', component: Step6Component, header: 'פרטי התקשרות' },
+    { step: '7', component: Step7Component, header: 'בחירת המסלול שלך' }
   ]
   @ViewChild('stepElement', { static: false}) stepElement!: ElementRef
   whoRents: string | null = null
   openedStep: number | null = 0
   private subscription: Subscription | null = null
 
-  constructor() {
-    // Service injection will be added when the service is properly implemented
-    // For now, we're just creating a placeholder component
+  constructor(
+    private createAddStepsService: CreateAddStepsService,
+    private cdr: ChangeDetectorRef,
+    private ngZone: NgZone
+  ) {
+    this.subscription = this.createAddStepsService.currentOpenedStep$.subscribe(step => {
+      console.log(`Step changed from ${this.openedStep} to ${step}`);
+      
+      // Update current step
+      this.openedStep = step;
+      
+      // Force change detection to ensure the DOM updates
+      this.cdr.detectChanges();
+      
+      // Use ngZone to ensure smooth execution of the scroll action
+      this.ngZone.runOutsideAngular(() => {
+        // Use a longer timeout to ensure DOM has fully updated
+        setTimeout(() => {
+          console.log('Scrolling to top');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          
+          // Run another change detection cycle after scrolling
+          this.ngZone.run(() => this.cdr.detectChanges());
+        }, 200);
+      });
+    });
   }
 
   ngOnDestroy(): void {
@@ -31,12 +62,27 @@ export class CreateNewAddComponent implements OnDestroy {
   }
 
   scrollToElement(index: number): void {
-   setTimeout(() => {
-    this.stepElement?.nativeElement?.scrollIntoView({ behavior: 'smooth', block: 'start' })
-   }, 100)
+    // Force change detection before scrolling
+    this.cdr.detectChanges();
+    
+    // Run scroll outside of Angular zone for better performance
+    this.ngZone.runOutsideAngular(() => {
+      setTimeout(() => {
+        if (this.stepElement?.nativeElement) {
+          console.log(`Scrolling to element for step ${index}`);
+          this.stepElement.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          console.log('Step element not found, scrolling to top');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      }, 200);
+    });
   }
 
   toggleStep(index: number): void {
-    this.openedStep = this.openedStep === index ? null : index
+    console.log(`Toggling step to ${index}, current is ${this.openedStep}`);
+    this.openedStep = this.openedStep === index ? null : index;
+    // Force change detection to ensure UI updates
+    this.cdr.detectChanges();
   }
 }

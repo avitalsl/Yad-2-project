@@ -1,0 +1,118 @@
+<form class="page-container" [formGroup]="form" (ngSubmit)="handleSubmit($event)">
+    <div class="step2-form-container">
+        <div class="step-title">
+            <div class="circle green">2</div>
+            <div>כתובת הנכס</div>
+        </div>
+        <div class="form-helper-text">סימנו עבורך את שדות החובה, שלא נפספס פרט חשוב</div>
+        <div class="form-field-location form-field">
+            <label for="location">ישוב*</label>
+            <input id="location" type="text" placeholder="איפה נמצא הנכס?" formControlName="location" [class.error]="!form.get('location')?.valid && form.get('location')?.touched">
+            <div *ngIf="!form.get('location')?.valid && form.get('location')?.touched" class="error-message">שדה חובה</div>
+        </div>
+        <div class="form-field-street form-field">
+            <label for="street">רחוב*</label>
+            <input id="street" type="text" placeholder="הכנס שם הרחוב" formControlName="street" [class.error]="!form.get('street')?.valid && form.get('street')?.touched">
+            <p class="field-street-note">לא ניתן יהיה לעדכן את שם הרחוב לאחר פרסום המודעה</p>
+            <div *ngIf="!form.get('street')?.valid && form.get('street')?.touched" class="error-message">שדה חובה</div>
+        </div>
+        <div class="field-street-question" (click)="openModal()">לא מצאת את הרחוב?</div>
+        <div class="modal-backdrop" *ngIf="isModalOpen">
+            <div class="modal-box">
+              <button class="close-button" (click)="closeModal()">×</button>
+              <div class="modal-title">הקלידו את הרחוב החסר</div>
+              <div class="modal-text">את הרחוב נוסיף למאגר בהקדם האפשרי</div>
+              <img src="https://dev-assets.yad2.co.il/personal/svg/address_icon.svg" alt="missing-address-form-img" class="missing-address-popup_missing-address-image__yLiis">
+              <form action="">
+                <div class="form-field modal-field">
+                    <label for="modal-form-location">ישוב</label>
+                    <input id="modal-form-location" type="text" placeholder="הקלדת ישוב">
+                </div>
+                <div class="form-field modal-field">
+                    <label for="modal-form-street">רחוב</label>
+                    <input id="modal-form-street" type="text" placeholder="רחוב">
+                </div>
+                <div class="form-field modal-field">
+                    <label for="modal-form-house">בית</label>
+                    <input id="modal-form-house" type="text" placeholder="בית">
+                </div>
+              </form>
+              <button (click)="closeModal()" class="modal-button">שליחת כתובת</button>
+            </div>
+          </div>
+        <div class="form-field-house form-field">
+            <label for="house-number">מספר בית*</label>
+            <input id="house-number" type="text" placeholder="מספר בית" formControlName="houseNumber" [class.error]="!form.get('houseNumber')?.valid && form.get('houseNumber')?.touched">
+            <div *ngIf="!form.get('houseNumber')?.valid && form.get('houseNumber')?.touched" class="error-message">שדה חובה</div>
+        </div>
+        <div class="field-group-floor form-field">
+            <div class="which-floor-input">
+                <label for="floor">קומה*</label>
+                <input id="floor" type="text" placeholder="מספר קומה" formControlName="floor" [class.error]="!form.get('floor')?.valid && form.get('floor')?.touched">
+                <div *ngIf="!form.get('floor')?.valid && form.get('floor')?.touched" class="error-message">שדה חובה</div>
+            </div>
+            <div class="out-of-input">
+                <label for="total-floors">מתוך</label>
+                <input id="total-floors" type="text" placeholder="סך הקומות בבניין" formControlName="totalFloors">
+            </div>
+            <div class="pillars">
+                <input type="checkbox" id="onPillars" formControlName="onPillars">
+                <label for="onPillars"></label>
+                <span>על עמודים</span>
+            </div>
+        </div>
+        <div class="form-field-neighborhood form-field">
+            <label for="neighborhood">שכונה*</label>
+            <input id="neighborhood" type="text" placeholder="באיזו שכונה נמצא הנכס?" formControlName="neighborhood" [class.error]="!form.get('neighborhood')?.valid && form.get('neighborhood')?.touched">
+            <div *ngIf="!form.get('neighborhood')?.valid && form.get('neighborhood')?.touched" class="error-message">שדה חובה</div>
+        </div>
+        <div class="form-field-area form-field greyed-out">
+            <label for="area">אזור</label>
+            <input id="area" type="text" formControlName="area" [attr.disabled]="true">
+            <p>המידע הזה מגיע מגוף ממשלתי ולא ניתן לשינוי</p>
+        </div>
+        <div class="form-field-type form-field">
+            <label for="property-type" class="label">סוג נכס*</label>
+            <app-dropdown formControlName="type" [options]="propertyTypeOptions" (optionSelected)="onPropertyTypeSelected($event)"></app-dropdown>
+            <div *ngIf="!form.get('type')?.valid && form.get('type')?.touched" class="error-message">שדה חובה</div>
+        </div>
+        <div class="form-field-condition form-field">
+            <label for="condition" class="label">מצב הנכס*</label>
+            <app-dropdown formControlName="condition" [options]="conditionOptions" (optionSelected)="onConditionSelected($event)"></app-dropdown>
+            <div *ngIf="!form.get('condition')?.valid && form.get('condition')?.touched" class="error-message">שדה חובה</div>
+        </div>
+        <div class="form-field">
+            <label for="directions" class="label">כיוון אוויר</label>
+            <div class="directions">
+                <div class="direction-option" *ngFor="let direction of directions" (click)="setActiveDirection(direction)" [ngClass]="{'active': activeDirection === direction}">
+                    <div>{{direction}}</div>
+                </div>
+            </div>
+        </div>
+        <div class="form-field">
+            <label for="views" class="label">נוף לים</label>
+            <div class="views">
+                <div class="view-option" *ngFor="let view of views" (click)="setActiveView(view)" [ngClass]="{'active': activeView === view}">
+                    <div>{{view}}</div>
+                </div>
+            </div>
+        </div>
+        <div class="form-field-rear-property form-field-checkbox">
+            <div class="property-checkbox">
+                <input type="checkbox" id="rear-property" formControlName="rearProperty">
+                <label for="rear-property">נכס עורפי</label>
+            </div>
+        </div>
+        <div class="form-field-updates form-field-checkbox">
+            <div class="property-checkbox">
+                <input type="checkbox" id="updates" formControlName="updates">
+                <label for="updates">שופץ לאחרונה</label>
+            </div>
+        </div>
+        <hr>
+        <div class="form-buttons">
+            <button type="button" (click)="stepsService.getPreviousStep()" class="back-button">חזרה</button>
+            <button type="submit" class="continue-button">המשך לשלב הבא</button>
+        </div>
+    </div>
+</form>

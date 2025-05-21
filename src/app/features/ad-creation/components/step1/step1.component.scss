@@ -1,0 +1,101 @@
+.step2-container {
+    width: 800px;
+    color: #333;
+    .step-title {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        font-weight: bold;
+        margin-bottom: 2rem;
+        padding: 0.5rem 0;
+    }
+    .circle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 0.15rem solid #d0cfcf;
+        border-radius: 50%;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        font-size: 16px;
+        font-weight: bold;
+
+        &.green {
+          border-color: #07bc0c;
+          color: #07bc0c;
+        }
+    }
+    .ad-types {
+        display: flex;
+        justify-content: space-between;
+        gap: 20px;
+        .type {
+            width: 190px;
+            height: 240px;
+            background-color: white;
+            border: 1px solid #d0cfcf;
+            border-radius: 10px;
+            text-align: center;
+            padding: 15px 10px;
+            box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+            transition: transform 0.2s ease, border-color 0.2s ease;
+            cursor: pointer;
+            div {
+                font-size: 1.2rem;
+                font-weight: bold;
+            }
+            .type-details {
+                font-size: 0.9rem;
+                color: #d0cfcf;
+                margin-top: 0.5rem;
+            }
+            &:hover {
+                border-color: rgb(255, 113, 0);
+            }
+            &.chosen {
+                border: 2px solid #ff9800;
+            }
+        }      
+    }
+    .who-rents-container {
+        background-color: white;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-top: 2rem;
+        box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1);
+        .who-rents {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+        .text {
+            flex-grow: 1;
+            color: rgb(65, 61, 61);
+            padding-top: 0.5rem;
+            span {
+                font-weight: bold;
+                color: #333;
+                font-size: 1.05rem;
+            }
+        }
+        .boxes {
+            display: flex;
+            gap: 0.1rem;
+            margin-top: 1rem;
+            .box {
+                flex-grow: 1;
+                padding: 0.5rem 1rem;
+                border: 1px solid #ddd;
+                border-radius: 5px;
+                font-size: 0.8rem;
+                cursor: pointer;
+                &:hover {
+                    border-color: rgb(255, 113, 0);
+                    color: rgb(255, 113, 0);
+                }
+            }
+        }
+    }
+}
