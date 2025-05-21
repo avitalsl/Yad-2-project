@@ -126,34 +126,48 @@
             </div>
         </div>
         <div class="search-bar-element price" (click)="openHiddenElement($event)">
-            {{ selectedPriceLabel || ' מחיר' }}
-            <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="pseudo-drop-button_buttonIcon__ePgkI"><path d="M17.695 8.675a.75.75 0 011.13.98l-.073.085-6.18 6.136a.75.75 0 01-.976.07l-.084-.074L5.41 9.727a.75.75 0 01.98-1.13l.084.074 5.574 5.612 5.647-5.608z" fill="currentColor"></path></svg>
-            <div class="price-dropdown" [class.hidden]="hiddenDisplayedClass !== 'price'" (click)="stopPropagation($event)">
-                <div class="price-inputs">
-                    <div class="price-input">
-                        <span class="currency">₪</span>
-                        <input type="text" [(ngModel)]="minPrice" (input)="onPriceInput('min')" placeholder="0">
-                    </div>
-                    <div class="separator">-</div>
-                    <div class="price-input">
-                        <span class="currency">₪</span>
-                        <input type="text" [(ngModel)]="maxPrice" (input)="onPriceInput('max')" placeholder="+20,000">
-                    </div>
-                </div>
-                <div class="price-slider">
-                    <input type="range" 
-                           [min]="0" 
-                           [max]="20000" 
-                           [(ngModel)]="sliderValue" 
-                           (input)="onSliderChange()" 
-                           class="slider">
-                    <div class="slider-markers">
-                        <span>₪0</span>
-                        <span>₪20,000</span>
-                    </div>
-                </div>
+    {{ selectedPriceLabel || ' מחיר' }}
+    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="pseudo-drop-button_buttonIcon__ePgkI"><path d="M17.695 8.675a.75.75 0 011.13.98l-.073.085-6.18 6.136a.75.75 0 01-.976.07l-.084-.074L5.41 9.727a.75.75 0 01.98-1.13l.084.074 5.574 5.612 5.647-5.608z" fill="currentColor"></path></svg>
+    <div class="price-dropdown" [class.hidden]="hiddenDisplayedClass !== 'price'" (click)="stopPropagation($event)">
+        <div class="price-inputs">
+            <div class="price-input">
+                <span class="currency">₪</span>
+                <input type="text" [(ngModel)]="minPrice" (input)="onPriceInput('min')" placeholder="מחיר מינימלי">
+            </div>
+            <div class="separator">-</div>
+            <div class="price-input">
+                <span class="currency">₪</span>
+                <input type="text" [(ngModel)]="maxPrice" (input)="onPriceInput('max')" placeholder="מחיר מקסימלי">
             </div>
         </div>
+        <div class="price-slider">
+            <div class="dual-range-container">
+                <div class="slider-track"></div>
+                <div class="slider-range" [style.left]="minPricePercent + '%'" [style.width]="(maxPricePercent - minPricePercent) + '%'"></div>
+                <input type="range" 
+                       class="min-slider"
+                       [min]="0" 
+                       [max]="20000" 
+                       [(ngModel)]="minPriceValue" 
+                       (input)="onMinSliderChange()">
+                <input type="range" 
+                       class="max-slider"
+                       [min]="0" 
+                       [max]="20000" 
+                       [(ngModel)]="maxPriceValue" 
+                       (input)="onMaxSliderChange()">
+            </div>
+            <div class="slider-markers">
+                <span>₪0</span>
+                <span>₪20,000</span>
+            </div>
+        </div>
+        <div class="ok-reset-buttons">
+            <button (click)="resetPriceFilter()">נקה</button>
+            <button (click)="approveSelection()">אישור</button>
+        </div>
+    </div>
+</div>
         <div class="search-bar-element rooms" (click)="openHiddenElement($event)">
             {{ selectedRoomsLabel || 'חדרים' }}
             <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="pseudo-drop-button_buttonIcon__ePgkI"><path d="M17.695 8.675a.75.75 0 011.13.98l-.073.085-6.18 6.136a.75.75 0 01-.976.07l-.084-.074L5.41 9.727a.75.75 0 01.98-1.13l.084.074 5.574 5.612 5.647-5.608z" fill="currentColor"></path></svg>

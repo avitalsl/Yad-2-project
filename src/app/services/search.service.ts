@@ -116,7 +116,6 @@ export class SearchService {
       currentConditions.splice(index, 1);
       this.selectedPropertyConditions.next([...currentConditions]);
     }
-    console.log(this.selectedPropertyConditions.value);
   }
 
   getSelectedPropertyConditions(): string[] {

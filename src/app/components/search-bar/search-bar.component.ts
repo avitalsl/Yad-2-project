@@ -28,7 +28,14 @@ export class SearchBarComponent implements OnInit {
   selectedOptionToFilter: string[] = []
   minPrice: string = ''
   maxPrice: string = ''
+  
+  // Price slider properties
   sliderValue: number = 0
+  minPriceValue: number = 0
+  maxPriceValue: number = 20000
+  minPricePercent: number = 0
+  maxPricePercent: number = 100
+  
   roomOptions: string[] = ['1', '1.5', '2', '2.5', '3', '3.5', '4', '4.5', '5', '5.5', '6+']
   selectedRooms: string[] = []
   showAdditionalFiltersModal = false;
@@ -247,24 +254,84 @@ export class SearchBarComponent implements OnInit {
 
   onPriceInput(type: 'min' | 'max') {
     if (type === 'min') {
+      // Remove non-numeric characters
       this.minPrice = this.minPrice.replace(/[^0-9]/g, '')
-      this.sliderValue = parseInt(this.minPrice) || 0
+      const minValue = parseInt(this.minPrice) || 0
+      
+      // Update slider position
+      this.minPriceValue = minValue
+      this.minPricePercent = this.calculatePercent(minValue)
+      
+      // Ensure min doesn't exceed max
+      if (minValue > this.maxPriceValue) {
+        this.maxPrice = minValue.toString()
+        this.maxPriceValue = minValue
+        this.maxPricePercent = this.minPricePercent
+      }
     } else {
+      // Remove non-numeric characters
       this.maxPrice = this.maxPrice.replace(/[^0-9]/g, '')
-      this.sliderValue = parseInt(this.maxPrice) || 20000
+      const maxValue = parseInt(this.maxPrice) || 20000
+      
+      // Update slider position
+      this.maxPriceValue = maxValue
+      this.maxPricePercent = this.calculatePercent(maxValue)
+      
+      // Ensure max isn't below min
+      if (maxValue < this.minPriceValue) {
+        this.minPrice = maxValue.toString()
+        this.minPriceValue = maxValue
+        this.minPricePercent = this.maxPricePercent
+      }
     }
     this.updatePriceLabel();
   }
-
-  onSliderChange() {
-    if (this.sliderValue <= 10000) {
-      this.minPrice = this.sliderValue.toString()
-      this.maxPrice = ''
-    } else {
-      this.maxPrice = this.sliderValue.toString()
-      this.minPrice = ''
+  
+  // Calculate percentage position for slider (0-100)
+  private calculatePercent(value: number): number {
+    return Math.min(100, Math.max(0, (value / 20000) * 100));
+  }
+  
+  // Handle minimum slider change
+  onMinSliderChange() {
+    // Update the text input
+    this.minPrice = this.minPriceValue.toString();
+    
+    // Update percent for visual slider range
+    this.minPricePercent = this.calculatePercent(this.minPriceValue);
+    
+    // Ensure min doesn't exceed max
+    if (this.minPriceValue > this.maxPriceValue) {
+      this.maxPriceValue = this.minPriceValue;
+      this.maxPrice = this.minPriceValue.toString();
+      this.maxPricePercent = this.minPricePercent;
     }
+    
     this.updatePriceLabel();
+  }
+  
+  // Handle maximum slider change
+  onMaxSliderChange() {
+    // Update the text input
+    this.maxPrice = this.maxPriceValue.toString();
+    
+    // Update percent for visual slider range
+    this.maxPricePercent = this.calculatePercent(this.maxPriceValue);
+    
+    // Ensure max isn't below min
+    if (this.maxPriceValue < this.minPriceValue) {
+      this.minPriceValue = this.maxPriceValue;
+      this.minPrice = this.maxPriceValue.toString();
+      this.minPricePercent = this.maxPricePercent;
+    }
+    
+    this.updatePriceLabel();
+  }
+  
+  // Legacy method - keep for compatibility
+  onSliderChange() {
+    // This method is no longer used but kept for backward compatibility
+    this.onMinSliderChange();
   }
 
   // Handle rent/sale toggle and update header
@@ -275,8 +342,30 @@ export class SearchBarComponent implements OnInit {
 
   // Formats and sets the price header label
   private updatePriceLabel(): void {
-    const first = this.minPrice || this.maxPrice;
-    this.selectedPriceLabel = first ? `${first}₪` : '';
+    if (this.minPrice && this.maxPrice) {
+      // Both min and max are set - show as a range
+      this.selectedPriceLabel = `₪${this.minPrice} - ₪${this.maxPrice}`;
+    } else if (this.minPrice) {
+      // Only min is set - show as "from X"
+      this.selectedPriceLabel = `מ-₪${this.minPrice}`;
+    } else if (this.maxPrice) {
+      // Only max is set - show as "up to X"
+      this.selectedPriceLabel = `עד ₪${this.maxPrice}`;
+    } else {
+      // Nothing set
+      this.selectedPriceLabel = '';
+    }
+  }
+  
+  // Reset price filter values
+  resetPriceFilter(): void {
+    this.minPrice = '';
+    this.maxPrice = '';
+    this.minPriceValue = 0;
+    this.maxPriceValue = 20000;
+    this.minPricePercent = 0;
+    this.maxPricePercent = 100;
+    this.selectedPriceLabel = '';
   }
 
   isOptionSelected(id: string) {
