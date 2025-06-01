@@ -21,6 +21,7 @@ import { ChooseAdTypeComponent } from './pages/choose-ad-type/choose-ad-type.com
 import { AdPageComponent } from './pages/ad-page/ad-page.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
+import { NewProjectCardComponent } from './components/new-project-card/new-project-card.component';
 
 
 
@@ -38,7 +39,8 @@ import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.com
     ChooseAdTypeComponent,
     AdPageComponent,
     FooterComponent,
-    PageNotFoundComponent
+    PageNotFoundComponent,
+    NewProjectCardComponent
   ],
   imports: [
     BrowserModule,

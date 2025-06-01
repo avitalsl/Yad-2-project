@@ -16,37 +16,17 @@
                 </div>
             </div>
             <div class="new-project-ads">
-                <div class="project-ad">
+                <div *ngFor="let ad of newProjectAds" class="project-ad">
                     <div class="image-container">
-                        <img src="assets/building.jpeg" alt="">
-                        <svg #heartIcon class="heart-icon" (click)="toggleHeart(heartIcon)" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path _ngcontent-ng-c901743128="" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="black" stroke-width="1.5"></path></svg>
+                        <img [src]="ad.imageUrl" [alt]="ad.title">
+                        <svg class="heart-icon" (click)="toggleHeart($event.currentTarget)" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="black" stroke-width="1.5"></path>
+                        </svg>
                     </div>
                     <div class="ad-details">
-                        <div class="ad-line-1">שבירו בקריניצי</div>
-                        <div class="ad-line-2">רמת גן</div>
-                        <div class="ad-line-3">במחירי מבצע נוחים!</div>
-                    </div>
-                </div>
-                <div class="project-ad">
-                    <div class="image-container">
-                        <img src="assets/building.jpeg" alt="">
-                        <svg #heartIcon class="heart-icon" (click)="toggleHeart(heartIcon)" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path _ngcontent-ng-c901743128="" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="black" stroke-width="1.5"></path></svg>
-                    </div>
-                    <div class="ad-details">
-                        <div class="ad-line-1">שבירו בקריניצי</div>
-                        <div class="ad-line-2">רמת גן</div>
-                        <div class="ad-line-3">במחירי מבצע נוחים!</div>
-                    </div>
-                </div>
-                <div class="project-ad">
-                    <div class="image-container">
-                        <img src="assets/building.jpeg" alt="">
-                        <svg #heartIcon class="heart-icon" (click)="toggleHeart(heartIcon)" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path _ngcontent-ng-c901743128="" d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41 1.01 4.5 2.09C13.09 4.01 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" fill="none" stroke="black" stroke-width="1.5"></path></svg>
-                    </div>
-                    <div class="ad-details">
-                        <div class="ad-line-1">שבירו בקריניצי</div>
-                        <div class="ad-line-2">רמת גן</div>
-                        <div class="ad-line-3">במחירי מבצע נוחים!</div>
+                        <div class="ad-line-1">{{ ad.title }}</div>
+                        <div class="ad-line-2">{{ ad.location }}</div>
+                        <div class="ad-line-3">{{ ad.priceDetails }}</div>
                     </div>
                 </div>
             </div>
