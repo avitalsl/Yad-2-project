@@ -15,6 +15,27 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
   options = ['תאריך', 'מחיר- מהזול ליקר', 'מחיר - מהיקר לזול', 'קרוב אליי'];
   private subscription!: Subscription;
 
+  newProjectAds = [
+    {
+      imageUrl: 'assets/aparttment_1.jpg', // Updated path
+      title: 'פרויקט היוקרה בתל אביב',
+      location: 'תל אביב-יפו',
+      priceDetails: 'החל מ-3,500,000 ₪'
+    },
+    {
+      imageUrl: 'assets/building.jpeg', // Updated path
+      title: 'נופי הכרמל בחיפה',
+      location: 'חיפה',
+      priceDetails: 'דירות 4 חדרים החל מ-1,800,000 ₪'
+    },
+    {
+      imageUrl: 'assets/building1.jpeg', // Updated path
+      title: 'שכונת הפארק בבאר שבע',
+      location: 'באר שבע',
+      priceDetails: 'הזדמנות אחרונה! החל מ-1,250,000 ₪'
+    }
+  ];
+
   constructor(private searchService: SearchService) {}
 
   ngOnInit(): void {
@@ -29,8 +50,10 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
 
   @ViewChildren('heartIcon') heartIcons!: QueryList<ElementRef>;
 
-  toggleHeart(heartIcon: HTMLElement): void {
-    heartIcon.classList.toggle('active');
+  toggleHeart(target: EventTarget | null): void {
+    if (target instanceof Element) {
+      target.classList.toggle('active');
+    }
   }
 
   get filteredAdsCount(): number {
