@@ -2,6 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CreateAddStepsService } from '../../services/create-add-steps.service';
 import { AdsService } from '../../../../core/services/ads.service';
+import { SearchService } from '../../../../services/search.service';
 
 @Component({
   selector: 'app-step7',
@@ -12,6 +13,7 @@ export class Step7Component implements OnInit {
   constructor(
     public stepsService: CreateAddStepsService,
     private adsService: AdsService,
+    private searchService: SearchService,
     private router: Router
   ) {}
 
@@ -31,6 +33,12 @@ export class Step7Component implements OnInit {
     
     // Add the finalized ad to the ads list
     this.adsService.addAd(newAd);
+    
+    // Log the updated ads list
+    console.log('All ads after adding new ad:', this.adsService.getAdsList());
+    
+    // Refresh search results to include the new ad
+    this.searchService.refreshSearchResults();
     
     // Save to localStorage
     this.saveToLocalStorage(newAd);

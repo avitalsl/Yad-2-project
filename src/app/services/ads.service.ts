@@ -5,7 +5,6 @@ import { DataService } from './data.service';
 @Injectable()
 export class AdsService implements OnInit {
   private selectedAd: Ad | null = null;
-  adsList: Ad[] = [];
   private newAd: Ad = {
     id: '',
     location: '',
@@ -45,7 +44,6 @@ export class AdsService implements OnInit {
   };
   
   constructor(private dataService: DataService){
-    this.adsList = this.dataService.getAds();
   }
 
   ngOnInit(): void {

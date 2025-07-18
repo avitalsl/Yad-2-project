@@ -1,13 +1,14 @@
-import { Component, HostListener, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
 import { SearchService } from '../../services/search.service';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-search-bar',
   templateUrl: './search-bar.component.html',
   styleUrls: ['./search-bar.component.scss']
 })
-export class SearchBarComponent implements OnInit {
+export class SearchBarComponent implements OnInit, OnDestroy {
   selectedFeatures: string[] = [];
   selectedConditions: string[] = [];
 
@@ -22,6 +23,10 @@ export class SearchBarComponent implements OnInit {
 
   // Free search text
   freeSearchText = this.searchService.getFreeSearchText();
+
+  // Error handling
+  searchError: string | null = null;
+  private subscriptions: Subscription[] = [];
 
   constructor(private searchService: SearchService, private router: Router) {}
   hiddenDisplayedClass: string = ''
@@ -80,19 +85,43 @@ export class SearchBarComponent implements OnInit {
   }
 
   ngOnInit() {
-    // Initialize sliders to max values for RTL
+    // Initialize ranges with updated default values
     this.floorRange = this.searchService.getFloorRange();
     this.sizeRange = this.searchService.getSizeRange();
+    this.builtRange = this.searchService.getBuiltRange();
 
-    this.searchService.selectedPropertyFeatures$.subscribe(
+    // Subscribe to search features
+    const featuresSubscription = this.searchService.selectedPropertyFeatures$.subscribe(
       features => this.selectedFeatures = features
     );
-    this.searchService.selectedPropertyConditions$.subscribe(
+    this.subscriptions.push(featuresSubscription);
+
+    // Subscribe to search conditions
+    const conditionsSubscription = this.searchService.selectedPropertyConditions$.subscribe(
       conditions => this.selectedConditions = conditions
     );
+    this.subscriptions.push(conditionsSubscription);
+
+    // Subscribe to search errors
+    const errorSubscription = this.searchService.searchError$.subscribe(
+      error => {
+        this.searchError = error;
+        if (error) {
+          console.warn('Search error:', error);
+          // Auto-clear error after 5 seconds
+          setTimeout(() => this.searchError = null, 5000);
+        }
+      }
+    );
+    this.subscriptions.push(errorSubscription);
     
     // Initialize selectedOptionToFilter from the service
     this.selectedOptionToFilter = this.searchService.getSelectedPropertyTypes();
+  }
+
+  ngOnDestroy() {
+    // Clean up all subscriptions
+    this.subscriptions.forEach(sub => sub.unsubscribe());
   }
 
   toggleFeature(feature: string) {
@@ -103,7 +132,7 @@ export class SearchBarComponent implements OnInit {
     // Reset service state
     this.searchService.resetAllFilters();
     
-    // Reset component local state
+    // Reset component local state with updated default values
     this.selectedFeatures = [];
     this.selectedConditions = [];
     this.floorRange = this.searchService.getFloorRange();
@@ -121,6 +150,9 @@ export class SearchBarComponent implements OnInit {
     this.selectedPriceLabel = '';
     this.selectedRoomsLabel = 'חדרים';
     this.selectedOptionToFilter = [];
+    
+    // Clear any errors
+    this.searchError = null;
   }
 
   applyFilters() {
@@ -141,33 +173,47 @@ export class SearchBarComponent implements OnInit {
   }
 
   onFloorFromChange(value: number) {
-    this.floorRange.from = value;
-    this.searchService.updateFloorRange(this.floorRange);
+    if (value >= 0 && value <= 100) {
+      this.floorRange.from = value;
+      this.searchService.updateFloorRange(this.floorRange);
+    }
   }
 
   onFloorToChange(value: number) {
-    this.floorRange.to = value;
-    this.searchService.updateFloorRange(this.floorRange);
+    if (value >= 0 && value <= 100 && value >= this.floorRange.from) {
+      this.floorRange.to = value;
+      this.searchService.updateFloorRange(this.floorRange);
+    }
   }
 
   onSizeFromChange(value: number) {
-    this.sizeRange.from = value;
-    this.searchService.updateSizeRange(this.sizeRange);
+    if (value >= 0 && value <= 1000) {
+      this.sizeRange.from = value;
+      this.searchService.updateSizeRange(this.sizeRange);
+    }
   }
 
   onSizeToChange(value: number) {
-    this.sizeRange.to = value;
-    this.searchService.updateSizeRange(this.sizeRange);
+    if (value >= 0 && value <= 1000 && value >= this.sizeRange.from) {
+      this.sizeRange.to = value;
+      this.searchService.updateSizeRange(this.sizeRange);
+    }
   }
 
   onBuiltFromChange(value: number) {
-    this.builtRange.from = value;
-    this.searchService.updateBuiltRange(this.builtRange);
+    const currentYear = new Date().getFullYear();
+    if (value >= 1800 && value <= currentYear) {
+      this.builtRange.from = value;
+      this.searchService.updateBuiltRange(this.builtRange);
+    }
   }
 
   onBuiltToChange(value: number) {
-    this.builtRange.to = value;
-    this.searchService.updateBuiltRange(this.builtRange);
+    const currentYear = new Date().getFullYear();
+    if (value >= 1800 && value <= currentYear && value >= this.builtRange.from) {
+      this.builtRange.to = value;
+      this.searchService.updateBuiltRange(this.builtRange);
+    }
   }
 
   onEntryDateChange(event: Event) {
@@ -212,6 +258,13 @@ export class SearchBarComponent implements OnInit {
       max: this.maxPrice ? parseInt(this.maxPrice) : undefined
     };
     const types = this.selectedOptionToFilter.map(id => this.typeMap[id] || id);
+    console.log('SearchBarComponent.updateFilters() called with filters:', {
+      types,
+      priceRange,
+      selectedRooms: this.selectedRooms,
+      selectedConditions: this.selectedConditions,
+      freeSearchText: this.freeSearchText
+    });
     this.searchService.filterApartmentsByCriteria(
       types,
       priceRange,
@@ -334,7 +387,20 @@ export class SearchBarComponent implements OnInit {
     this.onMinSliderChange();
   }
 
-  // Handle rent/sale toggle and update header
+  /**
+   * Clear search error manually
+   */
+  clearError() {
+    this.searchError = null;
+  }
+
+  /**
+   * Enhanced range validation with user feedback
+   */
+
+  /**
+   * Handle rent/sale toggle and update header
+   */
   selectRentOption(value: string, label: string): void {
     this.selectedRentLabel = label;
     this.hiddenDisplayedClass = '';

@@ -16,6 +16,7 @@ export class ResultsDisplayComponent implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.subscription = this.searchService.filteredAds$.subscribe(ads => {
+      console.log('ResultsDisplayComponent received', ads.length, 'ads from filteredAds$');
       this.adsToDisplay = ads
     })
   }

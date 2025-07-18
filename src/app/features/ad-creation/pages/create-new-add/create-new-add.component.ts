@@ -37,22 +37,16 @@ export class CreateNewAddComponent implements OnDestroy {
     this.subscription = this.createAddStepsService.currentOpenedStep$.subscribe(step => {
       console.log(`Step changed from ${this.openedStep} to ${step}`);
       
-      // Update current step
-      this.openedStep = step;
-      
-      // Force change detection to ensure the DOM updates
-      this.cdr.detectChanges();
-      
-      // Use ngZone to ensure smooth execution of the scroll action
-      this.ngZone.runOutsideAngular(() => {
-        // Use a longer timeout to ensure DOM has fully updated
+      // Use NgZone.run to ensure proper change detection cycle
+      this.ngZone.run(() => {
+        // Update current step
+        this.openedStep = step;
+        
+        // Schedule scroll action after view update
         setTimeout(() => {
           console.log('Scrolling to top');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-          
-          // Run another change detection cycle after scrolling
-          this.ngZone.run(() => this.cdr.detectChanges());
-        }, 200);
+          this.scrollToTop();
+        }, 100);
       });
     });
   }
@@ -84,5 +78,9 @@ export class CreateNewAddComponent implements OnDestroy {
     this.openedStep = this.openedStep === index ? null : index;
     // Force change detection to ensure UI updates
     this.cdr.detectChanges();
+  }
+
+  scrollToTop(): void {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 }

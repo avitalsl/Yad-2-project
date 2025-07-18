@@ -420,6 +420,7 @@ export class DataService {
     },
   ];
   getAds(): Ad[] {
+    console.log('DataService.getAds() called, returning', this.adsList.length, 'ads');
     return this.adsList
   }
 

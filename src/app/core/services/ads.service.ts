@@ -7,7 +7,6 @@ import { DataService } from '../services/data.service';
 })
 export class AdsService implements OnInit {
   private selectedAd: Ad | null = null;
-  adsList: Ad[] = [];
   private newAd: Ad = {
     id: '',
     location: '',
@@ -47,7 +46,6 @@ export class AdsService implements OnInit {
   };
   
   constructor(private dataService: DataService){
-    this.adsList = this.dataService.getAds();
   }
 
   ngOnInit(): void {
@@ -83,7 +81,9 @@ export class AdsService implements OnInit {
   }
 
   addAd(newAd: Ad): void{
+    console.log('AdsService.addAd() - Before adding:', this.dataService.adsList.length, 'ads');
     this.dataService.adsList.push(newAd);
+    console.log('AdsService.addAd() - After adding:', this.dataService.adsList.length, 'ads, new ID:', newAd.id);
   }
 
   adObjectToString(ad: Ad): string {

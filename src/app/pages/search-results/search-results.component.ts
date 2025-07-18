@@ -1,7 +1,7 @@
 import { Component, OnInit, OnDestroy, ViewChildren, QueryList, ElementRef } from '@angular/core';
-import { Subscription } from 'rxjs';
 import { SearchService } from '../../services/search.service';
 import { Ad } from '../../models/ad.model';
+import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-search-results',
@@ -13,7 +13,10 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
   isDropdownVisible = false;
   selectedOption = 'תאריך';
   options = ['תאריך', 'מחיר- מהזול ליקר', 'מחיר - מהיקר לזול', 'קרוב אליי'];
-  private subscription!: Subscription;
+  
+  // Error handling
+  searchError: string | null = null;
+  private subscriptions: Subscription[] = [];
 
   newProjectAds = [
     {
@@ -39,13 +42,30 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
   constructor(private searchService: SearchService) {}
 
   ngOnInit(): void {
-    this.subscription = this.searchService.filteredAds$.subscribe(
-      ads => this.filteredAds = ads
+    // Subscribe to filtered ads
+    const adsSubscription = this.searchService.filteredAds$.subscribe(
+      ads => {
+        console.log('SearchResultsComponent received', ads.length, 'ads from filteredAds$');
+        this.filteredAds = ads;
+      }
     );
+    this.subscriptions.push(adsSubscription);
+
+    // Subscribe to search errors
+    const errorSubscription = this.searchService.searchError$.subscribe(
+      error => {
+        this.searchError = error;
+        if (error) {
+          console.warn('Search error in results:', error);
+        }
+      }
+    );
+    this.subscriptions.push(errorSubscription);
   }
 
   ngOnDestroy(): void {
-    this.subscription.unsubscribe();
+    // Clean up all subscriptions
+    this.subscriptions.forEach(sub => sub.unsubscribe());
   }
 
   @ViewChildren('heartIcon') heartIcons!: QueryList<ElementRef>;
@@ -67,5 +87,20 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
   selectOption(option: string) {
     this.selectedOption = option;
     this.isDropdownVisible = false;
+  }
+
+  /**
+   * Clear search error manually
+   */
+  clearError() {
+    this.searchError = null;
+  }
+
+  /**
+   * Retry search operation
+   */
+  retrySearch() {
+    this.searchError = null;
+    this.searchService.refreshSearchResults();
   }
 }

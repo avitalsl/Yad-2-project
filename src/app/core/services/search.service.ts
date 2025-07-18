@@ -125,14 +125,17 @@ export class SearchService {
   otherOptions: string[] = ["typeOption18", "typeOption19", "typeOptio20", 
   "typeOption21", "typeOption22", "typeOption23", "typeOption24"]
 
-  allAds: Ad[] = []
   private filteredAdsSubject = new BehaviorSubject<Ad[]>([]);
   filteredAds$ = this.filteredAdsSubject.asObservable();
 
   constructor(private dataService: DataService) {
-    this.allAds = this.dataService.getAds()
-    this.filteredAdsSubject.next(this.allAds)
+    this.refreshInitialState();
    }
+
+  private refreshInitialState(): void {
+    const currentAds = this.dataService.getAds();
+    this.filteredAdsSubject.next(currentAds);
+  }
 
   convertHtmlElementToCriteria(element: HTMLElement[]): string[] {
     return element.map(element => (element.textContent?.trim() || ''));
@@ -148,12 +151,19 @@ export class SearchService {
     this.entryDate.next('');
     this.immediateEntry.next(false);
     this.freeSearchText.next('');
+    // Refresh with current data
+    this.refreshInitialState();
+  }
+
+  refreshSearchResults(): void {
+    this.refreshInitialState();
   }
 
   filterApartmentsByCriteria(elements: HTMLElement[], priceRange?: { min?: number; max?: number }, rooms?: string[]): void {
+    const allAds = this.dataService.getAds();
     const criteria = this.convertHtmlElementToCriteria(elements);
     
-    this.filteredAdsSubject.next(this.allAds.filter(ad => {
+    this.filteredAdsSubject.next(allAds.filter(ad => {
       const matchesCriteria = criteria.length === 0 || criteria.some(criterion =>
         Object.values(ad).some(value =>
           value.toString().includes(criterion))
