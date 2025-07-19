@@ -103,4 +103,17 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
     this.searchError = null;
     this.searchService.refreshSearchResults();
   }
+
+  // TrackBy functions for ngFor loops to improve performance
+  trackByAdId(index: number, ad: Ad): string {
+    return ad.id;
+  }
+
+  trackByProjectAdTitle(index: number, ad: { imageUrl: string; title: string; location: string; priceDetails: string }): string {
+    return ad.title;
+  }
+
+  trackByOption(index: number, option: string): string {
+    return option;
+  }
 }

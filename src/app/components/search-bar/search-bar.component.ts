@@ -10,19 +10,25 @@ import { Subscription } from 'rxjs';
 })
 export class SearchBarComponent implements OnInit, OnDestroy {
   selectedFeatures: string[] = [];
+  selectedFeaturesSet: Set<string> = new Set();
   selectedConditions: string[] = [];
+  selectedConditionsSet: Set<string> = new Set();
+  selectedOptions: string[] = [];
+  selectedOptionsSet: Set<string> = new Set();
+  selectedRooms: string[] = [];
+  selectedRoomsSet: Set<string> = new Set();
 
   // Floor range
-  floorRange = this.searchService.getFloorRange();
-  sizeRange = this.searchService.getSizeRange();
-  builtRange = this.searchService.getBuiltRange();
+  floorRange = { from: 0, to: 100 };
+  sizeRange = { from: 0, to: 1000 };
+  builtRange = { from: 1800, to: new Date().getFullYear() };
 
   // Entry date and immediate entry
-  entryDate = this.searchService.getEntryDate();
-  immediateEntry = this.searchService.getImmediateEntry();
+  entryDate = '';
+  immediateEntry = false;
 
   // Free search text
-  freeSearchText = this.searchService.getFreeSearchText();
+  freeSearchText = '';
 
   // Error handling
   searchError: string | null = null;
@@ -30,7 +36,6 @@ export class SearchBarComponent implements OnInit, OnDestroy {
 
   constructor(private searchService: SearchService, private router: Router) {}
   hiddenDisplayedClass: string = ''
-  selectedOptionToFilter: string[] = []
   minPrice: string = ''
   maxPrice: string = ''
   
@@ -42,7 +47,7 @@ export class SearchBarComponent implements OnInit, OnDestroy {
   maxPricePercent: number = 100
   
   roomOptions: string[] = ['1', '1.5', '2', '2.5', '3', '3.5', '4', '4.5', '5', '5.5', '6+']
-  selectedRooms: string[] = []
+  
   showAdditionalFiltersModal = false;
   // Dynamic header labels
   selectedRentLabel: string = 'השכרה';
@@ -79,44 +84,46 @@ export class SearchBarComponent implements OnInit, OnDestroy {
 
   // Computed header for property type dropdown
   get typeLabel(): string {
-    return this.selectedOptionToFilter.length
-      ? (this.typeMap[this.selectedOptionToFilter[0]] || this.selectedOptionToFilter[0])
+    return this.selectedOptions.length
+      ? (this.typeMap[this.selectedOptions[0]] || this.selectedOptions[0])
       : 'סוג הנכס';
   }
 
-  ngOnInit() {
+  ngOnInit(): void {
     // Initialize ranges with updated default values
-    this.floorRange = this.searchService.getFloorRange();
-    this.sizeRange = this.searchService.getSizeRange();
-    this.builtRange = this.searchService.getBuiltRange();
+    this.floorRange = { from: 0, to: 100 };
+    this.sizeRange = { from: 0, to: 1000 };
+    this.builtRange = { from: 1800, to: new Date().getFullYear() };
 
-    // Subscribe to search features
-    const featuresSubscription = this.searchService.selectedPropertyFeatures$.subscribe(
-      features => this.selectedFeatures = features
-    );
+    // Initialize room selection locally (no observable in SearchService)
+    this.selectedRooms = [];
+    this.selectedRoomsSet = new Set();
+    this.updateSelectedRoomsLabel();
+
+    // Subscribe to search service state
+    const featuresSubscription = this.searchService.selectedPropertyFeatures$.subscribe((features: string[]) => {
+      this.selectedFeatures = features;
+      this.selectedFeaturesSet = new Set(features);
+    });
     this.subscriptions.push(featuresSubscription);
 
-    // Subscribe to search conditions
-    const conditionsSubscription = this.searchService.selectedPropertyConditions$.subscribe(
-      conditions => this.selectedConditions = conditions
-    );
+    const conditionsSubscription = this.searchService.selectedPropertyConditions$.subscribe((conditions: string[]) => {
+      this.selectedConditions = conditions;
+      this.selectedConditionsSet = new Set(conditions);
+    });
     this.subscriptions.push(conditionsSubscription);
 
+    const typesSubscription = this.searchService.selectedPropertyTypes$.subscribe((types: string[]) => {
+      this.selectedOptions = types;
+      this.selectedOptionsSet = new Set(types);
+    });
+    this.subscriptions.push(typesSubscription);
+
     // Subscribe to search errors
-    const errorSubscription = this.searchService.searchError$.subscribe(
-      error => {
-        this.searchError = error;
-        if (error) {
-          console.warn('Search error:', error);
-          // Auto-clear error after 5 seconds
-          setTimeout(() => this.searchError = null, 5000);
-        }
-      }
-    );
+    const errorSubscription = this.searchService.searchError$.subscribe((error: string | null) => {
+      this.searchError = error;
+    });
     this.subscriptions.push(errorSubscription);
-    
-    // Initialize selectedOptionToFilter from the service
-    this.selectedOptionToFilter = this.searchService.getSelectedPropertyTypes();
   }
 
   ngOnDestroy() {
@@ -124,8 +131,80 @@ export class SearchBarComponent implements OnInit, OnDestroy {
     this.subscriptions.forEach(sub => sub.unsubscribe());
   }
 
-  toggleFeature(feature: string) {
+  toggleFeature(feature: string): void {
+    const index = this.selectedFeatures.indexOf(feature);
+    if (index === -1) {
+      this.selectedFeatures.push(feature);
+      this.selectedFeaturesSet.add(feature);
+    } else {
+      this.selectedFeatures.splice(index, 1);
+      this.selectedFeaturesSet.delete(feature);
+    }
     this.searchService.togglePropertyFeature(feature);
+  }
+
+  toggleCondition(condition: string): void {
+    const index = this.selectedConditions.indexOf(condition);
+    if (index === -1) {
+      this.selectedConditions.push(condition);
+      this.selectedConditionsSet.add(condition);
+    } else {
+      this.selectedConditions.splice(index, 1);
+      this.selectedConditionsSet.delete(condition);
+    }
+    this.searchService.togglePropertyCondition(condition);
+  }
+
+  toggleRoomSelection(room: string): void {
+    const index = this.selectedRooms.indexOf(room);
+    if (index === -1) {
+      this.selectedRooms.push(room);
+      this.selectedRoomsSet.add(room);
+    } else {
+      this.selectedRooms.splice(index, 1);
+      this.selectedRoomsSet.delete(room);
+    }
+    this.updateSelectedRoomsLabel();
+    this.triggerSearch();
+  }
+
+  isRoomSelected(room: string): boolean {
+    return this.selectedRoomsSet.has(room);
+  }
+
+  isFeatureSelected(feature: string): boolean {
+    return this.selectedFeaturesSet.has(feature);
+  }
+
+  isConditionSelected(condition: string): boolean {
+    return this.selectedConditionsSet.has(condition);
+  }
+
+  isOptionSelected(id: string): boolean {
+    return this.selectedOptionsSet.has(id);
+  }
+
+  resetSelected(): void {
+    this.selectedFeatures = [];
+    this.selectedFeaturesSet = new Set();
+    this.selectedConditions = [];
+    this.selectedConditionsSet = new Set();
+    this.selectedRooms = [];
+    this.selectedRoomsSet = new Set();
+    this.selectedOptions = [];
+    this.selectedOptionsSet = new Set();
+    this.updateSelectedRoomsLabel();
+    this.searchService.resetAllFilters();
+  }
+
+  private updateSelectedRoomsLabel(): void {
+    if (this.selectedRooms.length === 0) {
+      this.selectedRoomsLabel = 'חדרים';
+    } else if (this.selectedRooms.length === 1) {
+      this.selectedRoomsLabel = this.selectedRooms[0];
+    } else {
+      this.selectedRoomsLabel = `${this.selectedRooms.length} נבחרו`;
+    }
   }
 
   resetFilters() {
@@ -134,22 +213,26 @@ export class SearchBarComponent implements OnInit, OnDestroy {
     
     // Reset component local state with updated default values
     this.selectedFeatures = [];
+    this.selectedFeaturesSet = new Set();
     this.selectedConditions = [];
-    this.floorRange = this.searchService.getFloorRange();
-    this.sizeRange = this.searchService.getSizeRange();
-    this.builtRange = this.searchService.getBuiltRange();
-    this.entryDate = this.searchService.getEntryDate();
-    this.immediateEntry = this.searchService.getImmediateEntry();
-    this.freeSearchText = this.searchService.getFreeSearchText();
+    this.selectedConditionsSet = new Set();
+    this.floorRange = { from: 0, to: 100 };
+    this.sizeRange = { from: 0, to: 1000 };
+    this.builtRange = { from: 1800, to: new Date().getFullYear() };
+    this.entryDate = '';
+    this.immediateEntry = false;
+    this.freeSearchText = '';
     this.minPrice = '';
     this.maxPrice = '';
     this.selectedRooms = [];
+    this.selectedRoomsSet = new Set();
     this.sliderValue = 0;
     // Reset dynamic header labels
     this.selectedRentLabel = 'השכרה';
     this.selectedPriceLabel = '';
     this.selectedRoomsLabel = 'חדרים';
-    this.selectedOptionToFilter = [];
+    this.selectedOptions = [];
+    this.selectedOptionsSet = new Set();
     
     // Clear any errors
     this.searchError = null;
@@ -158,18 +241,6 @@ export class SearchBarComponent implements OnInit, OnDestroy {
   applyFilters() {
     // Close the modal
     this.showAdditionalFiltersModal = false;
-  }
-
-  isFeatureSelected(feature: string): boolean {
-    return this.selectedFeatures.includes(feature);
-  }
-
-  toggleCondition(condition: string) {
-    this.searchService.togglePropertyCondition(condition);
-  }
-
-  isConditionSelected(condition: string): boolean {
-    return this.selectedConditions.includes(condition);
   }
 
   onFloorFromChange(value: number) {
@@ -234,30 +305,12 @@ export class SearchBarComponent implements OnInit, OnDestroy {
     this.searchService.updateFreeSearchText(value);
   }
 
-  toggleRoomSelection(room: string) {
-    const index = this.selectedRooms.indexOf(room);
-    if (index === -1) {
-      this.selectedRooms.push(room);
-    } else {
-      this.selectedRooms.splice(index, 1);
-    }
-    this.selectedRoomsLabel = this.selectedRooms.length ? this.selectedRooms[0] : 'חדרים';
-  }
-
-  isRoomSelected(room: string): boolean {
-    return this.selectedRooms.includes(room);
-  }
-
-  resetRooms() {
-    this.selectedRooms = [];
-  }
-
   private updateFilters() {
     const priceRange = {
       min: this.minPrice ? parseInt(this.minPrice) : undefined,
       max: this.maxPrice ? parseInt(this.maxPrice) : undefined
     };
-    const types = this.selectedOptionToFilter.map(id => this.typeMap[id] || id);
+    const types = this.selectedOptions.map(id => this.typeMap[id] || id);
     console.log('SearchBarComponent.updateFilters() called with filters:', {
       types,
       priceRange,
@@ -295,12 +348,12 @@ export class SearchBarComponent implements OnInit, OnDestroy {
 
   onOptionClick(event: Event) {
     const id = (event.currentTarget as HTMLElement).id;
-    const index = this.selectedOptionToFilter.indexOf(id);
+    const index = this.selectedOptions.indexOf(id);
     if (index === -1) {
-      this.selectedOptionToFilter.push(id);
+      this.selectedOptions.push(id);
       this.searchService.addPropertyType(id);
     } else {
-      this.selectedOptionToFilter.splice(index, 1);
+      this.selectedOptions.splice(index, 1);
       this.searchService.removePropertyType(id);
     }
   }
@@ -434,18 +487,34 @@ export class SearchBarComponent implements OnInit, OnDestroy {
     this.selectedPriceLabel = '';
   }
 
-  isOptionSelected(id: string) {
-    return this.selectedOptionToFilter.includes(id);
-  }
-
-  resetSelected() {
-    this.selectedOptionToFilter = [];
-    this.searchService.updateSelectedPropertyTypes([]);
-  }
-
   approveSelection() {
     this.hiddenDisplayedClass = '';
     this.updateFilters();
     this.router.navigate(['/search-results']);
+  }
+
+  // TrackBy functions for ngFor loops to improve performance
+  trackByRoom(index: number, room: string): string {
+    return room;
+  }
+
+  trackByIndex(index: number, item: any): number {
+    return index;
+  }
+
+  /**
+   * Trigger search with current filter state
+   */
+  private triggerSearch(): void {
+    const selectedTypes = this.searchService.getSelectedPropertyTypes();
+    const selectedConditions = this.searchService.getSelectedPropertyConditions();
+    
+    this.searchService.filterApartmentsByCriteria(
+      selectedTypes,
+      undefined, // price range - handled separately
+      this.selectedRooms,
+      selectedConditions,
+      this.searchService.getFreeSearchText()
+    );
   }
 }

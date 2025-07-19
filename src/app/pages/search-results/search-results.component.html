@@ -16,7 +16,7 @@
                 </div>
             </div>
             <div class="new-project-ads">
-                <div *ngFor="let ad of newProjectAds" class="project-ad">
+                <div *ngFor="let ad of newProjectAds; trackBy: trackByProjectAdTitle" class="project-ad">
                     <div class="image-container">
                         <img [src]="ad.imageUrl" [alt]="ad.title">
                         <svg class="heart-icon" (click)="toggleHeart($event.currentTarget)" width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
@@ -39,7 +39,7 @@
                 {{ selectedOption }}
             </div>
             <div *ngIf="isDropdownVisible" class="dropdown-options">
-                <div *ngFor="let option of options" (click)="selectOption(option)" class="option-item">
+                <div *ngFor="let option of options; trackBy: trackByOption" (click)="selectOption(option)" class="option-item">
                     {{ option }}
                     <span *ngIf="option === selectedOption" class="checked">✔</span>
                 </div>

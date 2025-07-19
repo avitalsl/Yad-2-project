@@ -38,7 +38,8 @@ export class FormsService {
           { name: 'view', value: 1, validators: [Validators.required] },
           { name: 'rearProperty', value: false },
           { name: 'updates', value: false },
-        ])
+        ]);
+        break;
       case 3:
         return this.createForm<Ad>([
           { name: 'numOfRooms', value: '', validators: [Validators.required] },
@@ -47,7 +48,8 @@ export class FormsService {
           { name: 'balcony', value: '1', validators: [Validators.required] },
           { name: 'propertyCharacteristics', value: '', validators: [Validators.required] },
           { name: 'propertyDescription', value: false },
-        ])
+        ]);
+        break;
       case 4:
         return this.createForm<Ad>([
           { name: 'numOfPayments', value: '', validators: [Validators.required] },
@@ -62,11 +64,10 @@ export class FormsService {
           { name: 'immediateEntry', value: '', validators: [Validators.required] },
           { name: 'isFlexible', value: '', validators: [Validators.required] },
           { name: 'isLongTerm', value: '', validators: [Validators.required] },
-        ])
-        default:
-          throw new Error(`Invalid step number: ${step}`);
+        ]);
+        break;
+      default:
+        throw new Error(`Invalid step number: ${step}`);
     }
   }
 }
-
-

@@ -1,20 +1,23 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { FormGroup } from '@angular/forms';
 import { CreateAddStepsService } from '../../services/create-add-steps.service';
 import { DropdownService } from '../../../../shared/services/dropdown.service';
 import { FormsService } from '../../../../shared/services/forms.service';
 import { Ad } from '../../../../models/ad.model';
 import { AdsService } from '../../../../core/services/ads.service';
+import { Subject } from 'rxjs';
+import { takeUntil } from 'rxjs/operators';
 
 @Component({
   selector: 'app-step4',
   templateUrl: './step4.component.html',
   styleUrls: ['./step4.component.scss']
 })
-export class Step4Component implements OnInit {
+export class Step4Component implements OnInit, OnDestroy {
   form!: FormGroup
   numOfPayments: any[] = []
   selectedPaymentOption: any | null = ''
+  private destroy$ = new Subject<void>();
 
   constructor(private formService: FormsService, 
               public stepsService: CreateAddStepsService, 
@@ -22,22 +25,15 @@ export class Step4Component implements OnInit {
               private adsService: AdsService) { }
 
   ngOnInit(): void {
-    // Get the form fields with default values
     this.form = this.formService.getFormFields(4)
-    
-    // Get existing ad data
-    const savedAd = this.adsService.getNewAd()
-    
-    // Populate form with saved values if they exist
+    const savedAd = this.adsService.getNewAd()   
     if (savedAd) {
-      // Set form control values from saved ad data
       Object.keys(this.form.controls).forEach(key => {
         if (savedAd[key as keyof Ad] !== undefined && savedAd[key as keyof Ad] !== null) {
           this.form.get(key)?.setValue(savedAd[key as keyof Ad])
         }
       })
       
-      // Set selected payment option if saved
       if (savedAd.numOfPayments) {
         this.selectedPaymentOption = savedAd.numOfPayments
       }
@@ -45,13 +41,18 @@ export class Step4Component implements OnInit {
     
     this.numOfPayments = this.dropdownService.getNumOfPaymentsOptions()
     
-    // Subscribe to form changes to calculate price per meter
-    this.form?.valueChanges.subscribe(() => {
+    this.form?.valueChanges.pipe(
+      takeUntil(this.destroy$)
+    ).subscribe(() => {
       this.calculatePricePerMeter()
     })
     
-    // Calculate price per meter initially if data exists
     this.calculatePricePerMeter()
+  }
+
+  ngOnDestroy(): void {
+    this.destroy$.next();
+    this.destroy$.complete();
   }
 
   calculatePricePerMeter(): void {
@@ -72,7 +73,6 @@ export class Step4Component implements OnInit {
     console.log('Form values:', this.form.value);
     console.log('Form errors:', this.form.errors);
     
-    // Check each required field
     console.log('numOfPayments valid:', this.form.get('numOfPayments')?.valid);
     console.log('numOfPayments value:', this.form.get('numOfPayments')?.value);
     console.log('numOfPayments errors:', this.form.get('numOfPayments')?.errors);

@@ -1,7 +1,7 @@
-import { Injectable } from '@angular/core';
+import { Injectable, OnDestroy } from '@angular/core';
 import { DataService } from '../core/services/data.service';
 import { Ad } from '../models/ad.model';
-import { BehaviorSubject, Subject, debounceTime, distinctUntilChanged, switchMap, catchError, of } from 'rxjs';
+import { BehaviorSubject, Subject, debounceTime, distinctUntilChanged, switchMap, catchError, of, takeUntil } from 'rxjs';
 import Fuse from 'fuse.js';
 
 interface RangeValue {
@@ -12,7 +12,7 @@ interface RangeValue {
 @Injectable({
   providedIn: 'root'
 })
-export class SearchService {
+export class SearchService implements OnDestroy {
   private selectedPropertyFeatures = new BehaviorSubject<string[]>([]);
   selectedPropertyFeatures$ = this.selectedPropertyFeatures.asObservable();
 
@@ -47,6 +47,9 @@ export class SearchService {
   // Add error handling subject
   private searchErrorSubject = new BehaviorSubject<string | null>(null);
   searchError$ = this.searchErrorSubject.asObservable();
+
+  // Add destroy subject for subscription cleanup
+  private destroy$ = new Subject<void>();
 
   private fuse!: Fuse<Ad>;
 
@@ -184,7 +187,8 @@ export class SearchService {
         this.searchErrorSubject.next('Search error occurred');
         console.error('Search error:', error);
         return of('');
-      })
+      }),
+      takeUntil(this.destroy$)
     ).subscribe();
   }
 
@@ -357,6 +361,10 @@ export class SearchService {
    * Cleanup method for proper resource management
    */
   ngOnDestroy(): void {
+    // Signal all subscriptions to complete
+    this.destroy$.next();
+    this.destroy$.complete();
+    
     if (this.fuse) {
       this.fuse.setCollection([]);
     }
