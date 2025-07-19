@@ -24,6 +24,69 @@ export class Step2Component implements OnInit {
   views: number[] = [4, 3, 2, 1]
   activeView: number = 1
 
+  // Modal form fields data
+  modalFields = [
+    { id: 'modal-form-location', label: 'ישוב', placeholder: 'הקלדת ישוב' },
+    { id: 'modal-form-street', label: 'רחוב', placeholder: 'רחוב' },
+    { id: 'modal-form-house', label: 'בית', placeholder: 'בית' }
+  ];
+
+  // Main form fields data
+  formFields = [
+    {
+      id: 'location',
+      label: 'ישוב*',
+      placeholder: 'איפה נמצא הנכס?',
+      controlName: 'location',
+      required: true,
+      note: null,
+      cssClass: 'form-field-location'
+    },
+    {
+      id: 'street',
+      label: 'רחוב*',
+      placeholder: 'הכנס שם הרחוב',
+      controlName: 'street',
+      required: true,
+      note: 'לא ניתן יהיה לעדכן את שם הרחוב לאחר פרסום המודעה',
+      cssClass: 'form-field-street'
+    },
+    {
+      id: 'house-number',
+      label: 'מספר בית*',
+      placeholder: 'מספר בית',
+      controlName: 'houseNumber',
+      required: true,
+      note: null,
+      cssClass: 'form-field-house'
+    },
+    {
+      id: 'neighborhood',
+      label: 'שכונה*',
+      placeholder: 'באיזו שכונה נמצא הנכס?',
+      controlName: 'neighborhood',
+      required: true,
+      note: null,
+      cssClass: 'form-field-neighborhood'
+    }
+  ];
+
+  // Checkbox fields data
+  checkboxFields = [
+    { 
+      id: 'rear-property', 
+      controlName: 'rearProperty', 
+      label: 'נכס עורפי', 
+      cssClass: 'form-field-rear-property' 
+    },
+    { 
+      id: 'updates', 
+      controlName: 'updates', 
+      label: 'שופץ לאחרונה', 
+      cssClass: 'form-field-updates' 
+    }
+  ];
+
   constructor(private dropdownService: DropdownService, public formService: FormsService, 
      public stepsService: CreateAddStepsService, private adsService: AdsService) {}
   
@@ -128,5 +191,18 @@ export class Step2Component implements OnInit {
 
   setActiveView(view: number): void {
     this.activeView = view
+  }
+
+  // TrackBy functions for performance optimization
+  trackByModalField(_index: number, field: any): string {
+    return field.id;
+  }
+
+  trackByFormField(_index: number, field: any): string {
+    return field.id;
+  }
+
+  trackByCheckboxField(_index: number, field: any): string {
+    return field.id;
   }
 }

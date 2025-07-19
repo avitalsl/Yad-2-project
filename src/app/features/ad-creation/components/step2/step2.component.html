@@ -5,16 +5,16 @@
             <div>כתובת הנכס</div>
         </div>
         <div class="form-helper-text">סימנו עבורך את שדות החובה, שלא נפספס פרט חשוב</div>
-        <div class="form-field-location form-field">
-            <label for="location">ישוב*</label>
-            <input id="location" type="text" placeholder="איפה נמצא הנכס?" formControlName="location" [class.error]="formService.hasFieldError(form, 'location')">
-            <div *ngIf="formService.hasFieldError(form, 'location')" class="error-message">שדה חובה</div>
-        </div>
-        <div class="form-field-street form-field">
-            <label for="street">רחוב*</label>
-            <input id="street" type="text" placeholder="הכנס שם הרחוב" formControlName="street" [class.error]="formService.hasFieldError(form, 'street')">
-            <p class="field-street-note">לא ניתן יהיה לעדכן את שם הרחוב לאחר פרסום המודעה</p>
-            <div *ngIf="formService.hasFieldError(form, 'street')" class="error-message">שדה חובה</div>
+        <div [class]="field.cssClass + ' form-field'" *ngFor="let field of formFields; trackBy: trackByFormField">
+            <label [for]="field.id">{{ field.label }}</label>
+            <input 
+                [id]="field.id" 
+                type="text" 
+                [placeholder]="field.placeholder" 
+                [formControlName]="field.controlName" 
+                [class.error]="formService.hasFieldError(form, field.controlName)">
+            <p *ngIf="field.note" [class]="field.id === 'street' ? 'field-street-note' : ''">{{ field.note }}</p>
+            <div *ngIf="formService.hasFieldError(form, field.controlName)" class="error-message">שדה חובה</div>
         </div>
         <div class="field-street-question" (click)="openModal()">לא מצאת את הרחוב?</div>
         <div class="modal-backdrop" *ngIf="isModalOpen">
@@ -24,27 +24,14 @@
               <div class="modal-text">את הרחוב נוסיף למאגר בהקדם האפשרי</div>
               <img src="https://dev-assets.yad2.co.il/personal/svg/address_icon.svg" alt="missing-address-form-img" class="missing-address-popup_missing-address-image__yLiis">
               <form action="">
-                <div class="form-field modal-field">
-                    <label for="modal-form-location">ישוב</label>
-                    <input id="modal-form-location" type="text" placeholder="הקלדת ישוב">
-                </div>
-                <div class="form-field modal-field">
-                    <label for="modal-form-street">רחוב</label>
-                    <input id="modal-form-street" type="text" placeholder="רחוב">
-                </div>
-                <div class="form-field modal-field">
-                    <label for="modal-form-house">בית</label>
-                    <input id="modal-form-house" type="text" placeholder="בית">
+                <div class="form-field modal-field" *ngFor="let field of modalFields; trackBy: trackByModalField">
+                    <label [for]="field.id">{{ field.label }}</label>
+                    <input [id]="field.id" type="text" [placeholder]="field.placeholder">
                 </div>
               </form>
               <button (click)="closeModal()" class="modal-button">שליחת כתובת</button>
             </div>
           </div>
-        <div class="form-field-house form-field">
-            <label for="house-number">מספר בית*</label>
-            <input id="house-number" type="text" placeholder="מספר בית" formControlName="houseNumber" [class.error]="formService.hasFieldError(form, 'houseNumber')">
-            <div *ngIf="formService.hasFieldError(form, 'houseNumber')" class="error-message">שדה חובה</div>
-        </div>
         <div class="field-group-floor form-field">
             <div class="which-floor-input">
                 <label for="floor">קומה*</label>
@@ -60,11 +47,6 @@
                 <label for="onPillars"></label>
                 <span>על עמודים</span>
             </div>
-        </div>
-        <div class="form-field-neighborhood form-field">
-            <label for="neighborhood">שכונה*</label>
-            <input id="neighborhood" type="text" placeholder="באיזו שכונה נמצא הנכס?" formControlName="neighborhood" [class.error]="formService.hasFieldError(form, 'neighborhood')">
-            <div *ngIf="formService.hasFieldError(form, 'neighborhood')" class="error-message">שדה חובה</div>
         </div>
         <div class="form-field-area form-field greyed-out">
             <label for="area">אזור</label>
@@ -97,16 +79,10 @@
                 </div>
             </div>
         </div>
-        <div class="form-field-rear-property form-field-checkbox">
+        <div [class]="checkbox.cssClass + ' form-field-checkbox'" *ngFor="let checkbox of checkboxFields; trackBy: trackByCheckboxField">
             <div class="property-checkbox">
-                <input type="checkbox" id="rear-property" formControlName="rearProperty">
-                <label for="rear-property">נכס עורפי</label>
-            </div>
-        </div>
-        <div class="form-field-updates form-field-checkbox">
-            <div class="property-checkbox">
-                <input type="checkbox" id="updates" formControlName="updates">
-                <label for="updates">שופץ לאחרונה</label>
+                <input type="checkbox" [id]="checkbox.id" [formControlName]="checkbox.controlName">
+                <label [for]="checkbox.id">{{ checkbox.label }}</label>
             </div>
         </div>
         <hr>
