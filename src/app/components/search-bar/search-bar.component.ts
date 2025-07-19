@@ -48,6 +48,22 @@ export class SearchBarComponent implements OnInit, OnDestroy {
   
   roomOptions: string[] = ['1', '1.5', '2', '2.5', '3', '3.5', '4', '4.5', '5', '5.5', '6+']
   
+  // Apartment type options
+  apartmentTypeOptions = [
+    { id: 'typeOption1', name: 'הכל', class: 'select-all' },
+    { id: 'typeOption2', name: 'דירה', class: '' },
+    { id: 'typeOption3', name: 'דירת גן', class: '' },
+    { id: 'typeOption4', name: 'גג/פנטהאוז', class: '' },
+    { id: 'typeOption5', name: 'דופלקס', class: '' },
+    { id: 'typeOption6', name: 'תיירות ונופש', class: '' },
+    { id: 'typeOption7', name: 'מרתף/פרטר', class: '' },
+    { id: 'typeOption8', name: 'טריפלקס', class: '' },
+    { id: 'typeOption9', name: 'יחידת דיור', class: '' },
+    { id: 'typeOption10', name: 'החלפת דירות', class: '' },
+    { id: 'typeOption11', name: 'סאבלט', class: '' },
+    { id: 'typeOption12', name: 'סטודיו/לופט', class: '' }
+  ]
+  
   showAdditionalFiltersModal = false;
   // Dynamic header labels
   selectedRentLabel: string = 'השכרה';
@@ -498,6 +514,10 @@ export class SearchBarComponent implements OnInit, OnDestroy {
   // TrackBy functions for ngFor loops to improve performance
   trackByRoom(index: number, room: string): string {
     return room;
+  }
+
+  trackByApartmentType(index: number, option: any): string {
+    return option.id;
   }
 
   trackByIndex(index: number, item: any): number {
