@@ -351,9 +351,11 @@ export class SearchBarComponent implements OnInit, OnDestroy {
     const index = this.selectedOptions.indexOf(id);
     if (index === -1) {
       this.selectedOptions.push(id);
+      this.selectedOptionsSet.add(id);
       this.searchService.addPropertyType(id);
     } else {
       this.selectedOptions.splice(index, 1);
+      this.selectedOptionsSet.delete(id);
       this.searchService.removePropertyType(id);
     }
   }
