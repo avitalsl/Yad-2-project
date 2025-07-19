@@ -9,7 +9,7 @@
                 <label for="num-of-rooms">מספר חדרים*</label>
                 <app-dropdown [id]="'dropdown-type'" [options]="numOfRooms" placeholder="בחירת מספר חדרים"
                 [(selectedOption)]="selectedRoomsOption" formControlName="numOfRooms"
-                [hasError]="!form.get('numOfRooms')?.valid && form.get('numOfRooms')?.touched">
+                [hasError]="formService.hasFieldError(form, 'numOfRooms')">
                 </app-dropdown>
             </div>
             <div class="bathromms">

@@ -20,6 +20,39 @@ export class FormsService {
 
   constructor() { }
 
+  /**
+   * Check if a form field has validation errors and has been touched
+   * @param form - The FormGroup instance
+   * @param fieldName - The name of the field to check
+   * @returns boolean indicating if field should show error state
+   */
+  hasFieldError(form: FormGroup, fieldName: string): boolean {
+    const field = form.get(fieldName);
+    return !!(field && !field.valid && field.touched);
+  }
+
+  /**
+   * Check if a form field is valid
+   * @param form - The FormGroup instance
+   * @param fieldName - The name of the field to check
+   * @returns boolean indicating if field is valid
+   */
+  isFieldValid(form: FormGroup, fieldName: string): boolean {
+    const field = form.get(fieldName);
+    return !!(field && field.valid);
+  }
+
+  /**
+   * Check if a form field has been touched
+   * @param form - The FormGroup instance
+   * @param fieldName - The name of the field to check
+   * @returns boolean indicating if field has been touched
+   */
+  isFieldTouched(form: FormGroup, fieldName: string): boolean {
+    const field = form.get(fieldName);
+    return !!(field && field.touched);
+  }
+
   getFormFields(step: number): FormGroup {
     switch (step) {
       case 2:

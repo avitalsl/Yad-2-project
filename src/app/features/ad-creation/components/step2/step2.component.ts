@@ -24,7 +24,7 @@ export class Step2Component implements OnInit {
   views: number[] = [4, 3, 2, 1]
   activeView: number = 1
 
-  constructor(private dropdownService: DropdownService, private formService: FormsService, 
+  constructor(private dropdownService: DropdownService, public formService: FormsService, 
      public stepsService: CreateAddStepsService, private adsService: AdsService) {}
   
   ngOnInit(): void {

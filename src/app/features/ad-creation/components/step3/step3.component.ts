@@ -26,7 +26,7 @@ export class Step3Component implements OnInit {
   selectedBalconyOption: any | null = 1
   selectedPropertyDetails: string[] | null = null
 
-  constructor(private formService: FormsService, 
+  constructor(public formService: FormsService, 
               public stepsService: CreateAddStepsService,
               private dropdownService: DropdownService, 
               private adsService: AdsService) { }
