@@ -29,12 +29,9 @@
             </div>
         </div>
         <div class="options">
-            <div class="panel-option option1">המודעות שלי</div>
-            <div class="panel-option option2">עדכון פרטים</div>
-            <div class="panel-option option3">סטטיסטיקות</div>
-            <div class="panel-option option4">מודעות שמורות</div>
-            <div class="panel-option option5">חיפושים אחרונים</div>
-            <div class="panel-option option6">טיפים ומידע</div>
+            <div *ngFor="let option of panelOptions; trackBy: trackByPanelOption" [class]="option.cssClass">
+                {{ option.title }}
+            </div>
         </div>
         <div class="empty-cell"></div>
         <div class="footer">
