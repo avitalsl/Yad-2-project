@@ -4,145 +4,18 @@
         <div class="right-container">
             <div class="test-wraper">
                 <ul class="link-items">
-                    <li class="link-item" (mouseover)="showHiddenList(0)">
-                        <div class="title">נדל״ן</div>
-                        <ul class="hidden-list nadlan" 
-                            [ngClass]="currentHoverIndex === 0 ? 'show-hidden-list':''" 
-                            (mouseout)="hideHiddenList(0)">
-                                <li class="hidden-list-item">דירות למכירה</li>
-                                <li class="hidden-list-item">דירות להשכרה</li>
-                                <li class="hidden-list-item">נדל״ןמסחרי</li>
-                                <li class="hidden-list-item">עסקים למכירה</li>
-                                
-                                <li class="hidden-list-item"></li>
-                                <li class="hidden-list-item">
-                                    <svg width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.2 4.31v16.11h2v-3.5a1 1 0 011-1h4a1 1 0 011 1v3.5h2V3.54l-10 .77zm6.5 13.11h-3v3h3v-3zm-6.5 4.5h17V10.787a1 1 0 00-.858-.99L15.7 9.135V3a1 1 0 00-1.076-.997l-11 .846a1 1 0 00-.924.997V21.92h1.5zm11.5-1.5v-9.77l4 .571v9.2h-4zM6.2 11.5a.5.5 0 01.5-.5h.5a.5.5 0 01.5.5v2a.5.5 0 01-.5.5h-.5a.5.5 0 01-.5-.5v-2zm.5-5.58a.5.5 0 00-.5.5v2a.5.5 0 00.5.5h.5a.5.5 0 00.5-.5v-2a.5.5 0 00-.5-.5h-.5zm4 5.58a.5.5 0 01.5-.5h.5a.5.5 0 01.5.5v2a.5.5 0 01-.5.5h-.5a.5.5 0 01-.5-.5v-2zm.5-5.58a.5.5 0 00-.5.5v2a.5.5 0 00.5.5h.5a.5.5 0 00.5-.5v-2a.5.5 0 00-.5-.5h-.5z" fill="currentColor"></path></svg>
-                                    יד1 דירות חדשות</li>
-                                <li class="hidden-list-item">
-                                    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.703 11.267a.25.25 0 01.024-.397L6.5 9.014a6.75 6.75 0 002.434-2.909l1.081-2.476a.25.25 0 01.393-.09l5.054 4.353a.25.25 0 01.027.351l-1.201 1.425a1.75 1.75 0 00.304 2.54l5.213 3.82a.25.25 0 01.053.351l-1.246 1.662a.25.25 0 01-.352.048l-5.43-4.153a1.75 1.75 0 00-2.365.221L9.144 15.63a.25.25 0 01-.35.022l-5.091-4.385zm-.81-1.645a1.75 1.75 0 00-.17 2.781l5.093 4.386a1.75 1.75 0 002.443-.157l1.322-1.471a.25.25 0 01.338-.032l5.43 4.153a1.75 1.75 0 002.463-.34l1.246-1.662a1.75 1.75 0 00-.366-2.462l-5.214-3.819a.25.25 0 01-.044-.363l1.202-1.425a1.75 1.75 0 00-.196-2.454l-5.054-4.353a1.75 1.75 0 00-2.745.625L7.559 5.505a5.25 5.25 0 01-1.893 2.263L2.893 9.622zm1.143 8.497a1 1 0 100 2h7.014a1 1 0 100-2H4.036z" fill="currentColor"></path></svg>
-                                    כונס נכסים</li>
-                                <li class="hidden-list-item">
-                                    <svg width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.75 20c0 .414.336.75.75.75h13a.75.75 0 00.75-.75V4a.75.75 0 00-.75-.75h-13a.75.75 0 00-.75.75v16zm1.5-.75V4.75h11.5v14.5H6.25zM8 9.8a.3.3 0 01.3-.3h1.4a.3.3 0 01.3.3v1.4a.3.3 0 01-.3.3H8.3a.3.3 0 01-.3-.3V9.8zm.3-3.3a.3.3 0 00-.3.3v1.4a.3.3 0 00.3.3h7.4a.3.3 0 00.3-.3V6.8a.3.3 0 00-.3-.3H8.3zM11 9.8a.3.3 0 01.3-.3h1.4a.3.3 0 01.3.3v1.4a.3.3 0 01-.3.3h-1.4a.3.3 0 01-.3-.3V9.8zm3.3-.3a.3.3 0 00-.3.3v1.4a.3.3 0 00.3.3h1.4a.3.3 0 00.3-.3V9.8a.3.3 0 00-.3-.3h-1.4zM8 12.8a.3.3 0 01.3-.3h1.4a.3.3 0 01.3.3v1.4a.3.3 0 01-.3.3H8.3a.3.3 0 01-.3-.3v-1.4zm3.3-.3a.3.3 0 00-.3.3v1.4a.3.3 0 00.3.3h1.4a.3.3 0 00.3-.3v-1.4a.3.3 0 00-.3-.3h-1.4zm2.7.3a.3.3 0 01.3-.3h1.4a.3.3 0 01.3.3v1.4a.3.3 0 01-.3.3h-1.4a.3.3 0 01-.3-.3v-1.4zm-5.7 2.7a.3.3 0 00-.3.3v1.4a.3.3 0 00.3.3h1.4a.3.3 0 00.3-.3v-1.4a.3.3 0 00-.3-.3H8.3zm2.7.3a.3.3 0 01.3-.3h1.4a.3.3 0 01.3.3v1.4a.3.3 0 01-.3.3h-1.4a.3.3 0 01-.3-.3v-1.4zm3.3-.3a.3.3 0 00-.3.3v1.4a.3.3 0 00.3.3h1.4a.3.3 0 00.3-.3v-1.4a.3.3 0 00-.3-.3h-1.4z" fill="currentColor"></path></svg>
-                                    הערכת שווי נכס</li>
-                                <li class="hidden-list-item">
-                                    <svg width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon"><path d="M12 4c.53 0 1.061.195 1.478.585l.035.034 7.261 7.1a.736.736 0 01.17.814.72.72 0 01-.652.464h-2.111v6.259a.745.745 0 01-.61.733l-.033.005-.095.006h-3.101a.745.745 0 01-.737-.713v-.031l-.001-3.907h-3.052v3.907a.745.745 0 01-.611.733l-.032.005-.096.006H6.478a.744.744 0 01-.737-.713v-6.29H3.738a.726.726 0 01-.663-.417.764.764 0 01-.072-.411.723.723 0 01.135-.349l.02-.027.068-.074 7.26-7.1A2.158 2.158 0 0112 4zm0 1.488a.694.694 0 00-.487.199L5.56 11.509h.918l.033.002a.745.745 0 01.699.648l.006.096v6.257h1.861v-3.907l.001-.033a.744.744 0 01.643-.705l.095-.006h4.526l.03.001c.192.008.365.09.492.217.133.135.215.321.215.526v3.907h1.627v-6.258l.001-.033a.745.745 0 01.643-.705l.096-.006.993-.001-5.952-5.822-.023-.021A.693.693 0 0012 5.488z" fill="currentColor"></path></svg>
-                                    משרדי תיווך בישראל</li>
-                                <li class="hidden-list-item">
-                                    <svg width="1.1em" height="1.1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon"><path d="M10.127 20.602a.236.236 0 01-.087.02.236.236 0 01-.086-.02L4.07 18.781a.866.866 0 01.317-.522.88.88 0 01.545-.182H9.83c.436 0 .807-.017 1.112-.05.305-.033.619-.106.94-.22l1.57-.513a.689.689 0 00.435-.384.785.785 0 00.036-.588.717.717 0 00-.372-.438.743.743 0 00-.58-.043l-1.3.455a5.196 5.196 0 01-1.015.205c-.375.04-.86.066-1.456.076h-.267c0-.248.055-.461.167-.64a.83.83 0 01.44-.364l5.802-2.13a.455.455 0 01.053-.015.262.262 0 01.053-.005h1.85v5.154l-7.171 2.025zm.39 1.47l6.781-1.945c.114.414.346.746.696.997.35.25.72.376 1.112.376h1.384a1.74 1.74 0 001.277-.531 1.74 1.74 0 00.531-1.277v-5.961a1.74 1.74 0 00-.531-1.277 1.74 1.74 0 00-1.277-.53h-5.03c-.106 0-.212.01-.32.034-.107.023-.207.05-.3.08l-5.827 2.147c-.453.168-.83.465-1.13.891-.3.426-.45.927-.45 1.501h-2.5c-.718 0-1.303.232-1.755.695-.452.464-.678 1.065-.678 1.805 0 .283.075.511.225.684.15.174.377.31.68.412l6.068 1.883c.164.054.337.082.517.085.181.004.357-.02.527-.07zm10.281-2.38a.3.3 0 01-.086.221.3.3 0 01-.222.087h-1.384a.335.335 0 01-.222-.072c-.057-.048-.086-.127-.086-.236v-6.269h1.692c.09 0 .164.029.222.087a.3.3 0 01.086.22v5.962z" fill="currentColor"></path><path d="M15.12 9.85v-.87a.2.2 0 01.194-.199l2.017-.052a.2.2 0 00.13-.347l-6.88-6.334a1 1 0 00-1.375.02L2.578 8.512a.2.2 0 00.14.343h1.801c.11 0 .2.09.2.2v5.476" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"></path></svg>
-                                    ייעוץ משכנתאות</li>
-                        </ul>
-                    </li>
-                    <li class="link-item" (mouseover)="showHiddenList(1)">
-                        <div class="title">רכב</div>
-                        <ul class="hidden-list car" 
-                            [ngClass]="currentHoverIndex === 1 ? 'show-hidden-list':''"
-                            (mouseout)="hideHiddenList(1)">
-                                <li class="hidden-list-item">פרטיים ומסחריים</li>
-                                <li class="hidden-list-item">אופנועים</li>
-                                <li class="hidden-list-item">קטנועים</li>
-                                <li class="hidden-list-item">מיוחדים</li>
-                                <li class="hidden-list-item">אביזרים</li>
-                                <li class="hidden-list-item">משאיות</li>
-                                <li class="hidden-list-item">כלי שייט</li>
-                                <li class="hidden-list-item">
-                                    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon"><path fill-rule="evenodd" clip-rule="evenodd" d="M8.501 2.02a3.73 3.73 0 013.27 3.41l.005.167c.008.333.017.666.025 1.043a.747.747 0 010 .26v.011c-.01.431-.026 1.129-.77 1.129-.76 0-.76-.62-.76-1.05V5.56a2.26 2.26 0 00-1.87-2l-1.34-.06a1.26 1.26 0 00-1.22 1.25v7a.75.75 0 01-1.5 0v-7A2.76 2.76 0 017.061 2l1.44.02zm13.3 12.54a2 2 0 00-1-.72l-.56-.17-.77-1.86a3 3 0 00-1.14-1.25 3 3 0 00-1.66-.5h-4.89a3 3 0 00-2 .73l-2.72 2.36a1.91 1.91 0 01-1 .46l-2.37.41a2 2 0 00-1.63 1.91l-.06 2A2 2 0 003.941 20h.42a2.73 2.73 0 005.4 0h4.6a2.73 2.73 0 005.4 0h.44a2 2 0 002-2v-2.2a2 2 0 00-.4-1.24zm-6.04-3h.91a1.49 1.49 0 011.38.92l.57 1.36h-2.86v-2.28zm-4 0a1.48 1.48 0 00-1 .37l-2.16 1.91h5.66v-2.28h-2.5zm-3.77 8.81c-.105.11-.226.205-.36.28l-.13.07a1.12 1.12 0 01-.88 0l-.13-.07a.861.861 0 01-.22-.15.86.86 0 01-.14-.13 1.275 1.275 0 01-.13-.19 1.19 1.19 0 01.68-1.79.94.94 0 01.76 0 1.19 1.19 0 01.68 1.79c-.037.067-.08.13-.13.19zm9.87.13c.046-.04.09-.084.13-.13.05-.06.093-.123.13-.19a1.19 1.19 0 00-.68-1.79.94.94 0 00-.76 0 1.19 1.19 0 00-.68 1.79c.038.067.081.13.13.19.106.11.227.205.36.28l.13.07c.281.12.6.12.88 0l.13-.07c.083-.04.16-.09.23-.15zm2.84-2.49a.51.51 0 01-.15.35.47.47 0 01-.35.15h-.6a2.75 2.75 0 00-5.08 0h-4.92a2.75 2.75 0 00-5.08 0h-.55a.5.5 0 01-.47-.52l.06-2a.53.53 0 01.12-.31.57.57 0 01.3-.17l1.51-.27v.06h14.85a.5.5 0 01.36.48v2.23zM14.061 2a.76.76 0 00-.75.75v4a.75.75 0 001.5 0v-4a.76.76 0 00-.75-.75zM7.534 5.177a.75.75 0 01.527-.227.75.75 0 01.74.74c.005.424.018.867.032 1.33.018.632.038 1.301.038 2.01V9.45a.76.76 0 01-.65.81h-.1a.72.72 0 01-.73-.61 2.14 2.14 0 010-.45v-.13c-.07-1.24-.07-2.36-.07-3.36a.75.75 0 01.213-.533z" fill="currentColor"></path></svg>
-                                    מחירון רכב</li>
-                                <li class="hidden-list-item">
-                                    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="icon"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.75 20c0 .414.336.75.75.75h13a.75.75 0 00.75-.75V4a.75.75 0 00-.75-.75h-13a.75.75 0 00-.75.75v16zm1.5-.75V4.75h11.5v14.5H6.25zM8 9.8a.3.3 0 01.3-.3h1.4a.3.3 0 01.3.3v1.4a.3.3 0 01-.3.3H8.3a.3.3 0 01-.3-.3V9.8zm.3-3.3a.3.3 0 00-.3.3v1.4a.3.3 0 00.3.3h7.4a.3.3 0 00.3-.3V6.8a.3.3 0 00-.3-.3H8.3zM11 9.8a.3.3 0 01.3-.3h1.4a.3.3 0 01.3.3v1.4a.3.3 0 01-.3.3h-1.4a.3.3 0 01-.3-.3V9.8zm3.3-.3a.3.3 0 00-.3.3v1.4a.3.3 0 00.3.3h1.4a.3.3 0 00.3-.3V9.8a.3.3 0 00-.3-.3h-1.4zM8 12.8a.3.3 0 01.3-.3h1.4a.3.3 0 01.3.3v1.4a.3.3 0 01-.3.3H8.3a.3.3 0 01-.3-.3v-1.4zm3.3-.3a.3.3 0 00-.3.3v1.4a.3.3 0 00.3.3h1.4a.3.3 0 00.3-.3v-1.4a.3.3 0 00-.3-.3h-1.4zm2.7.3a.3.3 0 01.3-.3h1.4a.3.3 0 01.3.3v1.4a.3.3 0 01-.3.3h-1.4a.3.3 0 01-.3-.3v-1.4zm-5.7 2.7a.3.3 0 00-.3.3v1.4a.3.3 0 00.3.3h1.4a.3.3 0 00.3-.3v-1.4a.3.3 0 00-.3-.3H8.3zm2.7.3a.3.3 0 01.3-.3h1.4a.3.3 0 01.3.3v1.4a.3.3 0 01-.3.3h-1.4a.3.3 0 01-.3-.3v-1.4zm3.3-.3a.3.3 0 00-.3.3v1.4a.3.3 0 00.3.3h1.4a.3.3 0 00.3-.3v-1.4a.3.3 0 00-.3-.3h-1.4z" fill="currentColor"></path></svg>
-                                    מימון רכב</li>
-                        </ul>
-                    </li>
-                    <li class="link-item" (mouseover)="showHiddenList(2)">
-                        <div class="title">יד שנייה</div>
-                        <ul class="hidden-list yad2" 
-                            [ngClass]="currentHoverIndex === 2 ? 'show-hidden-list':''"
-                            (mouseout)="hideHiddenList(2)">
-                                <li class="hidden-list-item">כל המוצרים</li>
-                                <li class="hidden-list-item">מוצרי חשמל</li>
-                                <li class="hidden-list-item">ריהוט</li>
-                                <li class="hidden-list-item">ספורט</li>
-                                <li class="hidden-list-item">סלולרי</li>
-                                <li class="hidden-list-item">לתינוק ולילד</li>
-                                <li class="hidden-list-item">הכל בחינם!</li>
-                                <li class="hidden-list-item">קונסולות משחק</li>
-                                <li class="hidden-list-item">מחשבים וציוד נלווה</li>
-                                <li class="hidden-list-item">לגינה</li>
-                                <li class="hidden-list-item">אופנה וטיפוח</li>
-                        </ul>
-                    </li>
                     <li class="link-item" 
-                        (mouseover)="showHiddenList(3)">
-                        <div class="title">דרושים IL</div>
-                        <ul class="hidden-list drushim" 
-                            [ngClass]="currentHoverIndex === 3 ? 'show-hidden-list':''"
-                            (mouseout)="hideHiddenList(3)">
-                                <li class="hidden-list-item">חיפוש עבודה</li>
-                                <li class="hidden-list-item">פרסום משרות</li>
-                                <li class="hidden-list-item">כתיבת קורות חיים</li>
-                                <li class="hidden-list-item">אודות החברות</li>
-                                <li class="hidden-list-item">דרושים הייטק</li>
-                                <li class="hidden-list-item">דרושים סטודנטים</li>
-                                <li class="hidden-list-item">מגזין הקריירה</li>
-                                <li class="hidden-list-item">כספים</li>
-                                <li class="hidden-list-item">מכירות</li>
-                                <li class="hidden-list-item">שירות לקוחות</li>
-                                <li class="hidden-list-item">אדמניסטרציה</li>
-                                <li class="hidden-list-item">מהנדסים</li>
-                                <li class="hidden-list-item">תחבורה</li>
-                                <li class="hidden-list-item">מסעדנות/תיירות</li>
-                                <li class="hidden-list-item">אבטחה</li>
-                                <li class="hidden-list-item">בריאות</li>
-                                <li class="hidden-list-item">בעלי מקצוע</li>
-                                <li class="hidden-list-item">הדרכה/הוראה</li>
-                                <li class="hidden-list-item">שיווק</li>
-                                <li class="hidden-list-item">לתחומים נוספים</li>
-
-                        </ul>
-                    </li>
-                    <li class="link-item" (mouseover)="showHiddenList(4)">
-                        <div class="title">עסקים למכירה</div>
-                        <ul class="hidden-list" [ngClass]="currentHoverIndex === 4 ? 'show-hidden-list':''" 
-                            (mouseout)="hideHiddenList(4)">
-                                <li class="hidden-list-item">בתי קפה ומסעדות</li>
-                                <li class="hidden-list-item">זכיינות</li>
-                                <li class="hidden-list-item">קווי חלוקה</li>
-                                <li class="hidden-list-item">הזדמנויות עסקיות</li>
-                                <li class="hidden-list-item">מינימרקטים וסופרמרקטים</li>
-                                <li class="hidden-list-item">קיוסקים ופיצוציות</li>
-                                <li class="hidden-list-item">לכל העסקים</li>
-                        </ul>
-                    </li>
-                    <li class="link-item" (mouseover)="showHiddenList(5)">
-                        <div class="title">חיות מחמד</div>
-                        <ul class="hidden-list" [ngClass]="currentHoverIndex === 5 ? 'show-hidden-list':''" 
-                            (mouseout)="hideHiddenList(5)">
-                                <li class="hidden-list-item">כלבים</li>
-                                <li class="hidden-list-item">חתולים</li>
-                                <li class="hidden-list-item">תוכים ובעלי כנף</li>
-                                <li class="hidden-list-item">דגים</li>
-                                <li class="hidden-list-item">זוחלים</li>
-                                <li class="hidden-list-item">מכרסמים</li>
-                                <li class="hidden-list-item">סוסים</li>
-                                <li class="hidden-list-item">תרנגולים</li>
-                                <li class="hidden-list-item">חיות משק</li>
-                                <li class="hidden-list-item">חמוסים</li>
-                        </ul>
-                    </li>
-                    <li class="link-item" (mouseover)="showHiddenList(6)">
-                        <div class="title">בעלי מקצוע</div>
-                        <ul class="hidden-list" [ngClass]="currentHoverIndex === 6 ? 'show-hidden-list':''" 
-                            (mouseout)="hideHiddenList(6)">
-                                <li class="hidden-list-item">מכוני בדיקה ורישוי לרכב</li>
-                                <li class="hidden-list-item">רחיצת רכב</li>
-                                <li class="hidden-list-item">חומרי בניין</li>
-                                <li class="hidden-list-item">אינסטלטורים</li>
-                                <li class="hidden-list-item">חשמלאים</li>
-                                <li class="hidden-list-item">שמאי מקרקעין</li>
-                                <li class="hidden-list-item">שיפוצים</li>
-                                <li class="hidden-list-item">הובלות</li>
-                                <li class="hidden-list-item">רהיטים</li>
-                                <li class="hidden-list-item">חברות ניקיון ואחזקה</li>
-                                <li class="hidden-list-item">לכל בעלי המקצוע</li>
+                        *ngFor="let menuItem of menuItems; let i = index" 
+                        (mouseover)="showHiddenList(i)">
+                        <div class="title">{{ menuItem.title }}</div>
+                        <ul class="hidden-list" 
+                            [ngClass]="[menuItem.cssClass || '', currentHoverIndex === i ? 'show-hidden-list' : '']" 
+                            (mouseout)="hideHiddenList(i)">
+                            <li class="hidden-list-item" 
+                                *ngFor="let item of menuItem.items">
+                                <span *ngIf="item.icon" [innerHTML]="getSafeHtml(item.icon)"></span>
+                                <span *ngIf="!item.isEmpty">{{ item.title }}</span>
+                            </li>
                         </ul>
                     </li>
                 </ul>
