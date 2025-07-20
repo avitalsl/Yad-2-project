@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { ReactiveFormsModule, FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 
 // Components
 import { ButtonComponent } from './components/button/button.component';
@@ -12,6 +13,7 @@ import { SmallAdComponent } from './components/small-ad/small-ad.component';
 // Services
 import { DropdownService } from './services/dropdown.service';
 import { FormsService } from './services/forms.service';
+import { LogoComponent } from './components/logo/logo.component';
 
 /**
  * SharedModule contains common components, directives, and pipes that are used
@@ -24,25 +26,29 @@ import { FormsService } from './services/forms.service';
     DropdownComponent,
     DeviderComponent,
     ModalComponent,
-    SmallAdComponent
+    SmallAdComponent,
+    LogoComponent
   ],
   imports: [
     CommonModule,
     ReactiveFormsModule,
-    FormsModule
+    FormsModule,
+    RouterModule
   ],
   exports: [
     // Modules
     CommonModule,
     ReactiveFormsModule,
     FormsModule,
+    RouterModule,
     
     // Components
     ButtonComponent,
     DropdownComponent,
     DeviderComponent,
     ModalComponent,
-    SmallAdComponent
+    SmallAdComponent,
+    LogoComponent
   ],
   providers: [
     DropdownService,
