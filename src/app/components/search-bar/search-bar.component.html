@@ -47,16 +47,13 @@
                         <div>בתים</div>
                     </div>
                     <div class="type-options">
-                        <div #typeOption13 id="typeOption13" class="type-option" (click)="onOptionClick($event)"
-                        [ngClass]="{'selected-option': selectedOptionsSet.has('typeOption13')}">הכל</div>
-                        <div #typeOption14 id="typeOption14" class="type-option" (click)="onOptionClick($event)"
-                        [ngClass]="{'selected-option': selectedOptionsSet.has('typeOption14')}">בית פרטי/קוטג׳</div>
-                        <div #typeOption15 id="typeOption15" class="type-option" (click)="onOptionClick($event)"
-                        [ngClass]="{'selected-option': selectedOptionsSet.has('typeOption15')}">דו משפחתי</div>
-                        <div #typeOption16 id="typeOption16" class="type-option" (click)="onOptionClick($event)"
-                        [ngClass]="{'selected-option': selectedOptionsSet.has('typeOption16')}">משק חקלאי/נחלה</div>
-                        <div #typeOption17 id="typeOption17" class="type-option" (click)="onOptionClick($event)"
-                        [ngClass]="{'selected-option': selectedOptionsSet.has('typeOption17')}">משק עזר</div>
+                        <div *ngFor="let option of houseTypeOptions; trackBy: trackByHouseType" 
+                             [id]="option.id" 
+                             class="type-option" 
+                             (click)="onOptionClick($event)"
+                             [ngClass]="{'selected-option': selectedOptionsSet.has(option.id)}">
+                            {{ option.label }}
+                        </div>
                     </div>
                 </div>
                 <div class="type-other">
@@ -65,20 +62,13 @@
                         <div>אחר</div>
                     </div>
                     <div class="type-options">
-                        <div #typeOption18 id="typeOption18" class="type-option" (click)="onOptionClick($event)"
-                        [ngClass]="{'selected-option': selectedOptionsSet.has('typeOption18')}">מגרשים</div>
-                        <div #typeOption19 id="typeOption19" class="type-option" (click)="onOptionClick($event)"
-                        [ngClass]="{'selected-option': selectedOptionsSet.has('typeOption19')}">דיור מוגן</div>
-                        <div #typeOption20 id="typeOption20" class="type-option" (click)="onOptionClick($event)"
-                        [ngClass]="{'selected-option': selectedOptionsSet.has('typeOption20')}">בניין מגורים</div>
-                        <div #typeOption21 id="typeOption21" class="type-option" (click)="onOptionClick($event)"
-                        [ngClass]="{'selected-option': selectedOptionsSet.has('typeOption21')}">מחסן</div>
-                        <div #typeOption22 id="typeOption22" class="type-option" (click)="onOptionClick($event)"
-                        [ngClass]="{'selected-option': selectedOptionsSet.has('typeOption22')}">חניה</div>
-                        <div #typeOption23 id="typeOption23" class="type-option" (click)="onOptionClick($event)"
-                        [ngClass]="{'selected-option': selectedOptionsSet.has('typeOption23')}">קב׳ רכישה/זכות לנכס</div>
-                        <div #typeOption24 id="typeOption24" class="type-option" (click)="onOptionClick($event)"
-                        [ngClass]="{'selected-option': selectedOptionsSet.has('typeOption24')}">כללי</div>
+                        <div *ngFor="let option of otherTypeOptions; trackBy: trackByOtherType" 
+                             [id]="option.id" 
+                             class="type-option" 
+                             (click)="onOptionClick($event)"
+                             [ngClass]="{'selected-option': selectedOptionsSet.has(option.id)}">
+                            {{ option.label }}
+                        </div>
                     </div>
                 </div>
                 <hr>

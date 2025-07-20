@@ -47,6 +47,26 @@ export class SearchBarComponent implements OnInit, OnDestroy {
   maxPricePercent: number = 100
   
   roomOptions: string[] = ['1', '1.5', '2', '2.5', '3', '3.5', '4', '4.5', '5', '5.5', '6+']
+
+  // Property type options for houses section
+  houseTypeOptions = [
+    { id: 'typeOption13', label: 'הכל' },
+    { id: 'typeOption14', label: 'בית פרטי/קוטג׳' },
+    { id: 'typeOption15', label: 'דו משפחתי' },
+    { id: 'typeOption16', label: 'משק חקלאי/נחלה' },
+    { id: 'typeOption17', label: 'משק עזר' }
+  ];
+
+  // Property type options for other section
+  otherTypeOptions = [
+    { id: 'typeOption18', label: 'מגרשים' },
+    { id: 'typeOption19', label: 'דיור מוגן' },
+    { id: 'typeOption20', label: 'בניין מגורים' },
+    { id: 'typeOption21', label: 'מחסן' },
+    { id: 'typeOption22', label: 'חניה' },
+    { id: 'typeOption23', label: 'קב׳ רכישה/זכות לנכס' },
+    { id: 'typeOption24', label: 'כללי' }
+  ];
   
   // Apartment type options
   apartmentTypeOptions = [
@@ -517,6 +537,14 @@ export class SearchBarComponent implements OnInit, OnDestroy {
   }
 
   trackByApartmentType(index: number, option: any): string {
+    return option.id;
+  }
+
+  trackByHouseType(index: number, option: any): string {
+    return option.id;
+  }
+
+  trackByOtherType(index: number, option: any): string {
     return option.id;
   }
 
