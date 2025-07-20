@@ -12,7 +12,9 @@
                             [ngClass]="[menuItem.cssClass || '', currentHoverIndex === i ? 'show-hidden-list' : '']" 
                             (mouseout)="hideHiddenList(i)">
                             <li class="hidden-list-item" 
-                                *ngFor="let item of menuItem.items">
+                                *ngFor="let item of menuItem.items"
+                                [routerLink]="item.route"
+                                [style.cursor]="item.route ? 'pointer' : 'default'">
                                 <span *ngIf="item.icon" [innerHTML]="getSafeHtml(item.icon)"></span>
                                 <span *ngIf="!item.isEmpty">{{ item.title }}</span>
                             </li>
