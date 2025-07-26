@@ -1,6 +1,7 @@
 import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
 import { AppRoutingModule } from './app-routing.module';
+import { GoogleMapsModule } from '@angular/google-maps';
 
 // Modules
 import { CoreModule } from './core/core.module';
@@ -44,7 +45,8 @@ import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.com
     AppRoutingModule,
     CoreModule,
     SharedModule,
-    AdCreationModule
+    AdCreationModule,
+    GoogleMapsModule
   ],
   bootstrap: [AppComponent]
 })

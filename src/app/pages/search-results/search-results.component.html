@@ -54,7 +54,32 @@
     </div>
     <div class="left-container">
         <div class="map">
-            
+            <google-map 
+                [center]="mapCenter"
+                [zoom]="mapZoom"
+                [options]="mapOptions"
+                width="100%"
+                height="100%">
+                
+                <map-marker 
+                    *ngFor="let marker of mapMarkers; trackBy: trackByMarkerId"
+                    [position]="marker.position"
+                    [title]="marker.title"
+                    [options]="getMarkerOptions()"
+                    (mapClick)="onMarkerClick(marker)">
+                    
+                    <map-info-window>
+                        <div class="marker-info">
+                            <h4>{{ marker.info.rooms }} חדרים</h4>
+                            <p class="price">{{ marker.info.price }}</p>
+                            <p class="address">{{ marker.info.address }}</p>
+                            <button class="view-ad-btn" (click)="viewAd(marker.info.adId)">
+                                צפה במודעה
+                            </button>
+                        </div>
+                    </map-info-window>
+                </map-marker>
+            </google-map>
         </div>
     </div>
 </div>

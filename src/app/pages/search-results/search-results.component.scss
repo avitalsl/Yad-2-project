@@ -149,7 +149,66 @@
 }
 
 .map {
+  width: 100%;
+  height: 600px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+  google-map {
     width: 100%;
     height: 100%;
-    background-color: antiquewhite;
+  }
+
+  // עיצוב חלון המידע של המסמן
+  ::ng-deep .marker-info {
+    padding: 12px;
+    min-width: 200px;
+    font-family: 'Heebo', sans-serif;
+    direction: rtl;
+    text-align: right;
+
+    h4 {
+      margin: 0 0 8px 0;
+      color: #333;
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    .price {
+      margin: 4px 0;
+      color: #ff7100;
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .address {
+      margin: 8px 0;
+      color: #666;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .view-ad-btn {
+      background-color: #ff7100;
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 14px;
+      font-weight: 500;
+      margin-top: 8px;
+      transition: background-color 0.2s ease;
+
+      &:hover {
+        background-color: #e55a00;
+      }
+
+      &:active {
+        transform: translateY(1px);
+      }
+    }
+  }
 }
