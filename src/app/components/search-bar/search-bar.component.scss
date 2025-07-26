@@ -1,5 +1,16 @@
 @import '../../styles/shared';
 
+// Hide search bar on mobile screens (880px and below)
+@media (max-width: 880px) {
+    :host {
+        display: none !important;
+    }
+    
+    .main-container {
+        display: none !important;
+    }
+}
+
 .main-container {
     height: 5rem;
     border-top: 1px solid $border-color;

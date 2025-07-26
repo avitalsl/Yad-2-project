@@ -63,3 +63,115 @@ img {
     display: flex;
     justify-content: left;
 }
+
+// Responsive design for mobile screens
+// Gradually shrink ads between 880px and 480px
+@media (max-width: 880px) {
+    .ad-container {
+        width: 95vw;
+        max-width: 44rem;
+        min-width: 20rem;
+        height: auto;
+        min-height: 6rem;
+        padding: 0.5rem;
+        margin: 0.3rem auto;
+    }
+    
+    .pic-container {
+        width: 6rem;
+        height: 6rem;
+    }
+    
+    .details-container {
+        gap: 0.5rem;
+        
+        > :nth-child(1) {
+            font-size: 0.9rem;
+        }
+        
+        > :nth-child(2) {
+            font-size: 0.7rem;
+        }
+        
+        > :nth-child(3) {
+            font-size: 0.8rem;
+        }
+    }
+    
+    .price-container {
+        gap: 1.5rem;
+        padding: 0.5rem;
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 680px) {
+    .ad-container {
+        width: 98vw;
+        height: auto;
+        min-height: 5rem;
+        gap: 0.5rem;
+        padding: 0.3rem;
+    }
+    
+    .pic-container {
+        width: 5rem;
+        height: 5rem;
+    }
+    
+    .details-container {
+        gap: 0.3rem;
+        
+        > :nth-child(1) {
+            font-size: 0.8rem;
+        }
+        
+        > :nth-child(2) {
+            font-size: 0.65rem;
+        }
+        
+        > :nth-child(3) {
+            font-size: 0.75rem;
+        }
+    }
+    
+    .price-container {
+        gap: 1rem;
+        padding: 0.3rem;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .ad-container {
+        width: 100vw;
+        margin: 0.2rem 0;
+        padding: 0.2rem;
+        border-radius: 0;
+    }
+    
+    .pic-container {
+        width: 4.5rem;
+        height: 4.5rem;
+    }
+    
+    .details-container {
+        > :nth-child(1) {
+            font-size: 0.75rem;
+        }
+        
+        > :nth-child(2) {
+            font-size: 0.6rem;
+        }
+        
+        > :nth-child(3) {
+            font-size: 0.7rem;
+        }
+    }
+    
+    .price-container {
+        font-size: 0.9rem;
+        gap: 0.5rem;
+        padding: 0.2rem;
+    }
+}

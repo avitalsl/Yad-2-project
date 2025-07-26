@@ -5,6 +5,24 @@
     overflow: hidden;
 }
 
+// Mobile responsive design - hide map and center search results
+@media (max-width: 880px) {
+    .main-content {
+        grid-template-columns: 1fr;
+        justify-content: center;
+    }
+    
+    .left-container {
+        display: none;
+    }
+    
+    .right-container {
+        width: 100%;
+        max-width: 100%;
+        padding: 0 10px;
+    }
+}
+
 .right-container {
     overflow-y: auto;
     height: 100%;
