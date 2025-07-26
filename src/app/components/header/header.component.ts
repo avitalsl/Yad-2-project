@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { SearchService } from '../../services/search.service';
 
 interface MenuItem {
   id: string;
@@ -23,6 +24,24 @@ interface MenuSubItem {
 })
 export class HeaderComponent implements OnInit{
   currentHoverIndex: number = -1;
+  showSearchMenu: boolean = false;
+  
+  // Search menu properties
+  searchLocation: string = '';
+  selectedRentType: string = 'השכרה';
+  selectedPropertyType: string = 'כל הסוגים';
+  priceFrom: string = '';
+  priceTo: string = '';
+  
+  propertyTypes = [
+    'כל הסוגים',
+    'דירה',
+    'דירת גן',
+    'דופלקס',
+    'בית פרטי',
+    'פנטהאוס',
+    'סטודיו/לופט'
+  ];
   
   menuItems: MenuItem[] = [
     {
@@ -173,7 +192,11 @@ export class HeaderComponent implements OnInit{
     }
   ];
 
-  constructor(private router: Router, private sanitizer: DomSanitizer) {}
+  constructor(
+    private router: Router, 
+    private sanitizer: DomSanitizer,
+    private searchService: SearchService
+  ) {}
   
   ngOnInit(): void {
     
@@ -189,6 +212,52 @@ export class HeaderComponent implements OnInit{
 
   hideHiddenList(index: number): void {
     this.currentHoverIndex = -1;
+  }
+
+  toggleSearchMenu() {
+    this.showSearchMenu = !this.showSearchMenu;
+  }
+
+  closeSearchMenu() {
+    this.showSearchMenu = false;
+  }
+
+  selectRentType(type: string) {
+    this.selectedRentType = type;
+  }
+
+  selectPropertyType(type: string) {
+    this.selectedPropertyType = type;
+  }
+
+  performSearch() {
+    // Convert our search parameters to the format expected by SearchService
+    const types = this.selectedPropertyType === 'כל הסוגים' ? [] : [this.selectedPropertyType];
+    const priceRange = {
+      min: this.priceFrom ? parseInt(this.priceFrom) : undefined,
+      max: this.priceTo ? parseInt(this.priceTo) : undefined
+    };
+    
+    console.log('Performing search with params:', {
+      types,
+      priceRange,
+      selectedRooms: [], // Empty for minimal search
+      selectedConditions: [], // Empty for minimal search
+      freeSearchText: this.searchLocation
+    });
+    
+    // Use the SearchService to filter apartments with the same logic as the main search bar
+    this.searchService.filterApartmentsByCriteria(
+      types,
+      priceRange,
+      [], // selectedRooms - empty for minimal search
+      [], // selectedConditions - empty for minimal search  
+      this.searchLocation // freeSearchText
+    );
+    
+    // Close the search menu and navigate to search results
+    this.closeSearchMenu();
+    this.router.navigate(['/search-results']);
   }
 
   navigateToLogin(): void {

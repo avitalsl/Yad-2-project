@@ -62,8 +62,81 @@
     </nav>
     
     <!-- Mobile Search Bar Button -->
-    <div class="mobile-search-button">
+    <div class="mobile-search-button" (click)="toggleSearchMenu()">
         <span class="search-text">חיפוש נדל״ן</span>
+        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="search-icon">
+            <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+    </div>
+
+    <!-- Minimalistic Search Menu -->
+    <div class="search-menu-overlay" [class.show]="showSearchMenu" (click)="closeSearchMenu()">
+        <div class="search-menu" (click)="$event.stopPropagation()">
+            <div class="search-menu-header">
+                <h3>חיפוש נדל״ן</h3>
+                <button class="close-btn" (click)="closeSearchMenu()">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <div class="search-menu-content">
+                <!-- Location Search -->
+                <div class="search-field">
+                    <label>מיקום</label>
+                    <input type="text" 
+                           [(ngModel)]="searchLocation" 
+                           placeholder="אזור, עיר, שכונה או רחוב"
+                           class="search-input">
+                </div>
+
+                <!-- Rent/Sale Selection -->
+                <div class="search-field">
+                    <label>סוג עסקה</label>
+                    <div class="button-group">
+                        <button [class.active]="selectedRentType === 'השכרה'" 
+                                (click)="selectRentType('השכרה')"
+                                class="toggle-btn">השכרה</button>
+                        <button [class.active]="selectedRentType === 'מכירה'" 
+                                (click)="selectRentType('מכירה')"
+                                class="toggle-btn">מכירה</button>
+                    </div>
+                </div>
+
+                <!-- Property Type -->
+                <div class="search-field">
+                    <label>סוג נכס</label>
+                    <select [(ngModel)]="selectedPropertyType" class="search-select">
+                        <option *ngFor="let type of propertyTypes" [value]="type">{{ type }}</option>
+                    </select>
+                </div>
+
+                <!-- Price Range -->
+                <div class="search-field">
+                    <label>טווח מחירים</label>
+                    <div class="price-range">
+                        <input type="number" 
+                               [(ngModel)]="priceFrom" 
+                               placeholder="מחיר מינימום"
+                               class="price-input">
+                        <span class="price-separator">עד</span>
+                        <input type="number" 
+                               [(ngModel)]="priceTo" 
+                               placeholder="מחיר מקסימום"
+                               class="price-input">
+                    </div>
+                </div>
+
+                <!-- Search Button -->
+                <button class="search-btn" (click)="performSearch()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    חפש
+                </button>
+            </div>
+        </div>
     </div>
 </div>
 
