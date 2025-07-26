@@ -228,7 +228,11 @@
 @media (max-width: 880px) {
     nav {
         display: block;
+        min-height: 3rem;
         img {
+            display: none;
+        }
+        > app-logo {
             display: none;
         }
     }
@@ -240,16 +244,45 @@
     }
     .mobile-menu {
         display: grid;
-        grid-template-columns: 1fr 2fr 1fr; 
+        grid-template-columns: 1fr 10fr 1fr; 
         align-items: center;
+        justify-items: center;
         width: 100%;
+        height: 3rem;
         img {
             display: block;
         }
     }
+    .hamburger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.5rem;
+        cursor: pointer;
+    }
+    
+    .mobile-menu .logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        
+        ::ng-deep img.logo {
+            width: 45px;
+            height: auto;
+            margin-top: 5px;
+        }
+    }
+    
     .message-icon {
-        text-align: left;
-        padding-left: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        
+        svg {
+            width: 1.5em;
+            height: 1.5em;
+        }
     }
 }
  
