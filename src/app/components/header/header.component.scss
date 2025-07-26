@@ -208,24 +208,7 @@
      }
  }
 
-@media (max-width: 1200px) {
-    nav {
-    grid-template-columns: repeat(8, 1fr);
-    grid-template-rows: 1fr 1fr;
-    }
-    img {
-    grid-column: 1 / 2;
-    }
-    .right-container {
-        grid-column: 2 / 9;
-    }
-    .left-container {
-        grid-column: 1 / 4;
-    }
-    .login {
-        grid-column: 4 / 5;
-    }
-}
+
 
 @media (max-width: 880px) {
     nav {
