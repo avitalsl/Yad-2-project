@@ -26,7 +26,7 @@
     padding: 1rem;
     gap: 1.5rem;
     margin: 0 auto;
-    margin-right: 5rem;
+    margin-right: 10rem;
     .logo {
         position: relative;
         right: -1rem;
@@ -220,6 +220,11 @@ form .invalid-message {
 }
 
 // Responsive design for screens less than 980px
+@media (max-width: 1200px) {
+    .right-inner-container {
+        margin-right: 5rem;
+    }
+}
 @media (max-width: 980px) {
     .left-inner-container > :nth-child(1) {
         font-size: 1.8rem; // Reduced from 2.2rem
@@ -244,6 +249,9 @@ form .invalid-message {
     
     .feature-image .text {
         font-size: 0.9rem; // Smaller text for feature labels
+    }
+    .right-inner-container {
+        margin-right: 0;
     }
 }
 
