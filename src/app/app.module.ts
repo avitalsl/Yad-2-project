@@ -16,6 +16,7 @@ import { SearchResultsComponent } from './pages/search-results/search-results.co
 import { AdComponent } from './components/ad/ad.component';
 import { ResultsDisplayComponent } from './components/results-display/results-display.component';
 import { LoginPageComponent } from './pages/login-page/login-page.component';
+import { SubscribePageComponent } from './pages/subscribe-page/subscribe-page.component';
 import { PersonalPageComponent } from './pages/personal-page/personal-page.component';
 import { PersonalHeaderComponent } from './components/personal-header/personal-header.component';
 import { ChooseAdTypeComponent } from './pages/choose-ad-type/choose-ad-type.component';
@@ -33,6 +34,7 @@ import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.com
     AdComponent,
     ResultsDisplayComponent,
     LoginPageComponent,
+    SubscribePageComponent,
     PersonalPageComponent,
     PersonalHeaderComponent,
     ChooseAdTypeComponent,

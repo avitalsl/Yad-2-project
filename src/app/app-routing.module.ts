@@ -4,6 +4,7 @@ import { HeaderComponent } from './components/header/header.component';
 import { SearchBarComponent } from './components/search-bar/search-bar.component';
 import { SearchResultsComponent } from './pages/search-results/search-results.component';
 import { LoginPageComponent } from './pages/login-page/login-page.component';
+import { SubscribePageComponent } from './pages/subscribe-page/subscribe-page.component';
 import { PersonalPageComponent } from './pages/personal-page/personal-page.component';
 import { authGuard } from './guards/auth.guard';
 import { PersonalHeaderComponent } from './components/personal-header/personal-header.component';
@@ -18,6 +19,7 @@ const routes: Routes = [
 { path: 'search-bar', component: SearchBarComponent},
 { path: 'search-results', component: SearchResultsComponent},
 { path: 'login-page', component: LoginPageComponent},
+{ path: 'subscribe-page', component: SubscribePageComponent},
 { path: 'personal-page', component: PersonalPageComponent, canActivate: [authGuard],
   children: [
     {path: '', component: NoMessagesComponent}

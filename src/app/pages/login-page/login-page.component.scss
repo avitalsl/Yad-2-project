@@ -3,7 +3,8 @@
 }
 
 .main-container {
-    height: 100vh;
+    min-height: 100vh;
+    height: 100%;
     width: 100%;
     background-color: rgb(255, 248, 239);
     display: grid;
@@ -215,4 +216,69 @@ form .invalid-message {
 .feature-image {
     justify-content: center;
     align-items: center;
+}
+
+// Responsive design for screens less than 980px
+@media (max-width: 980px) {
+    .left-inner-container > :nth-child(1) {
+        font-size: 1.8rem; // Reduced from 2.2rem
+    }
+    
+    .left-inner-container > :nth-child(2) {
+        font-size: 1.8rem; // Reduced from 2.2rem
+    }
+    
+    .left-inner-container > :nth-child(3) {
+        gap: 2rem; // Reduced from 3rem
+    }
+    
+    .feature-image {
+        transform: scale(0.8); // Scale down feature images
+    }
+    
+    .login-features-image {
+        width: 60px; // Reduced from default size
+        height: 60px;
+    }
+    
+    .feature-image .text {
+        font-size: 0.9rem; // Smaller text for feature labels
+    }
+}
+
+// Hide left container for screens less than 880px
+@media (max-width: 880px) {
+    .main-container {
+        grid-template-columns: 1fr; // Single column layout
+        min-height: 100vh;
+        height: auto;
+    }
+    
+    .left-container {
+        display: none; // Hide the entire left section
+    }
+    
+    .right-container {
+        width: 100%; // Take full width
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 2rem 1rem;
+    }
+    
+    .right-inner-container {
+        margin: 0; // Remove all margins
+        width: 100%;
+        max-width: 500px; // Set max width for better UX
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 1rem;
+    }
+    
+    .login-box {
+        width: 100%;
+        max-width: 400px;
+        margin: 0;
+    }
 }
