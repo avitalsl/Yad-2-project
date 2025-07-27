@@ -11,27 +11,27 @@
                     [formGroup]="subscribeForm"
                     (ngSubmit)="onSubmitSubscribeForm()"
                     >
-                    <div class="input-container" [ngClass]="{'has-error': invalidMessageDisplayed && mail.invalid}">
+                    <div class="input-container" [ngClass]="{'has-error': isFieldInvalid('mail')}">
                         <label for="mail">מייל</label>
                         <input
-                            type="text"
+                            type="email"
                             id="mail"
                             placeholder="yourmail@email.co.il"
                             formControlName = "mail"
                         >
-                        <div class="invalid-message" *ngIf="invalidMessageDisplayed && mail.invalid">לא לשכוח את המייל</div>
+                        <div class="invalid-message" *ngIf="isFieldInvalid('mail')">{{ getFieldError('mail') }}</div>
                     </div>
-                    <div class="input-container" [ngClass]="{'has-error': invalidMessageDisplayed && password.invalid}">
+                    <div class="input-container" [ngClass]="{'has-error': isFieldInvalid('password')}">
                         <label for="password">סיסמה</label>
                         <input
                             type="password"
                             id="password"
-                            placeholder="הקלד סיסמה"
+                            placeholder="הקלד סיסמה (לפחות 6 תווים)"
                             formControlName = "password"
                         >
-                        <div class="invalid-message" *ngIf="invalidMessageDisplayed && password.invalid">לא לשכוח להזין סיסמה</div>
+                        <div class="invalid-message" *ngIf="isFieldInvalid('password')">{{ getFieldError('password') }}</div>
                     </div>
-                    <div class="input-container" [ngClass]="{'has-error': invalidMessageDisplayed && confirmPassword.invalid}">
+                    <div class="input-container" [ngClass]="{'has-error': isFieldInvalid('confirmPassword') || !passwordsMatch()}">
                         <label for="confirmPassword">אימות סיסמה</label>
                         <input
                             type="password"
@@ -39,10 +39,19 @@
                             placeholder="הקלד סיסמה שוב"
                             formControlName = "confirmPassword"
                         >
-                        <div class="invalid-message" *ngIf="invalidMessageDisplayed && confirmPassword.invalid">לא לשכוח לאמת את הסיסמה</div>
+                        <div class="invalid-message" *ngIf="isFieldInvalid('confirmPassword')">{{ getFieldError('confirmPassword') }}</div>
+                        <div class="invalid-message" *ngIf="!passwordsMatch() && confirmPassword.value && password.value">הסיסמאות אינן תואמות</div>
                     </div>
-                        <button type="button"  class="login-button" (click)="onSubmitSubscribeForm()">הרשמה</button>
-                        <div class="invalid-message" *ngIf="invalidMessageDisplayed">הפרטים שהזנת אינם נכונים או שהסיסמאות אינן זהות</div>
+                        <button 
+                            type="submit"  
+                            class="login-button" 
+                            [disabled]="isLoading || !subscribeForm.valid || !passwordsMatch()"
+                            [ngClass]="{'loading': isLoading}"
+                        >
+                            <span *ngIf="!isLoading">הרשמה</span>
+                            <span *ngIf="isLoading">מעבד...</span>
+                        </button>
+                        <div class="invalid-message" *ngIf="invalidMessageDisplayed && errorMessage">{{ errorMessage }}</div>
                 </form>
                 <div class="seperator">
                     <div class="line"></div>
