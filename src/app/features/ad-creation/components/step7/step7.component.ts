@@ -27,6 +27,13 @@ export class Step7Component implements OnInit {
     // Get the current new ad data
     const newAd = this.adsService.getNewAd();
     
+    // Debug: Check image data before finalizing
+    console.log('🖼️ DEBUG: New ad images before finalization:', {
+      images: newAd.images,
+      imageCount: newAd.images?.length || 0,
+      firstImagePreview: newAd.images?.[0]?.substring(0, 50) + '...' || 'No image'
+    });
+    
     // Add package type and generate ID
     newAd.id = 'ad-' + Date.now().toString();
     newAd.packageType = packageType;

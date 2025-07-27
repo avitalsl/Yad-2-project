@@ -1,7 +1,10 @@
 <div class="main-container" (click)="navigateToAdPage()">
     <div class="ad-container">
         <div class="pic-container">
-            <img src="/assets/image.webp" alt="">
+            <img [src]="rentAd?.images?.[0] || '/assets/image.webp'" 
+                 [alt]="'Property image for ' + rentAd?.id"
+                 (error)="onImageError($event)"
+                 (load)="onImageLoad($event)">
         </div>
         <div class="details-container">
             <div>{{ rentAd.street }} {{ rentAd.houseNumber }}</div>
