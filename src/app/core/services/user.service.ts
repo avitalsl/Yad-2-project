@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { DataService } from '../services/data.service';
+import { DataService } from './data.service';
 import { User } from '../../models/user.model';
 import { Router } from '@angular/router';
 

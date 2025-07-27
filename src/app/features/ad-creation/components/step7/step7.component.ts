@@ -2,7 +2,7 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { CreateAddStepsService } from '../../services/create-add-steps.service';
 import { AdsService } from '../../../../core/services/ads.service';
-import { SearchService } from '../../../../services/search.service';
+import { SearchService } from '../../../../core/services/search.service';
 
 @Component({
   selector: 'app-step7',

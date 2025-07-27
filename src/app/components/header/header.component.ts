@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
-import { SearchService } from '../../services/search.service';
+import { SearchService } from '../../core/services/search.service';
 
 interface MenuItem {
   id: string;
@@ -231,7 +231,6 @@ export class HeaderComponent implements OnInit{
   }
 
   performSearch() {
-    // Convert our search parameters to the format expected by SearchService
     const types = this.selectedPropertyType === 'כל הסוגים' ? [] : [this.selectedPropertyType];
     const priceRange = {
       min: this.priceFrom ? parseInt(this.priceFrom) : undefined,
@@ -241,21 +240,19 @@ export class HeaderComponent implements OnInit{
     console.log('Performing search with params:', {
       types,
       priceRange,
-      selectedRooms: [], // Empty for minimal search
-      selectedConditions: [], // Empty for minimal search
+      selectedRooms: [], 
+      selectedConditions: [], 
       freeSearchText: this.searchLocation
     });
     
-    // Use the SearchService to filter apartments with the same logic as the main search bar
     this.searchService.filterApartmentsByCriteria(
       types,
       priceRange,
-      [], // selectedRooms - empty for minimal search
-      [], // selectedConditions - empty for minimal search  
-      this.searchLocation // freeSearchText
+      [], 
+      [], 
+      this.searchLocation
     );
     
-    // Close the search menu and navigate to search results
     this.closeSearchMenu();
     this.router.navigate(['/search-results']);
   }

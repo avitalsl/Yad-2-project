@@ -1,6 +1,6 @@
 import { Component, HostListener, OnInit, OnDestroy } from '@angular/core';
 import { Router } from '@angular/router';
-import { SearchService } from '../../services/search.service';
+import { SearchService } from '../../core/services/search.service';
 import { Subscription } from 'rxjs';
 
 @Component({

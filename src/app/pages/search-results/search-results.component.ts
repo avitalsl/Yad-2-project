@@ -1,5 +1,5 @@
 import { Component, OnInit, OnDestroy, ViewChildren, QueryList, ElementRef } from '@angular/core';
-import { SearchService } from '../../services/search.service';
+import { SearchService } from '../../core/services/search.service';
 import { Ad } from '../../models/ad.model';
 import { Subscription } from 'rxjs';
 

@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
-import { DataService } from './data.service';
+import { DataService } from '../core/services/data.service';
 import { User } from '../models/user.model';
 import { Router } from '@angular/router';
 
@@ -29,7 +29,7 @@ export class UserService {
 
   isUserSubscribed(user: User): boolean {
     const currentUsers = this.dataService.subscribedUsersSubject.getValue()
-    return currentUsers.some(u => u.mail === user.mail && u.password === user.password)
+    return currentUsers.some((u: User) => u.mail === user.mail && u.password === user.password)
   }
 
   logInUser(user: User): void {

@@ -1,6 +1,6 @@
 import { Injectable, OnInit } from '@angular/core';
 import { Ad } from '../../models/ad.model';
-import { DataService } from '../services/data.service';
+import { DataService } from './data.service';
 
 @Injectable({
   providedIn: 'root'

@@ -1,6 +1,6 @@
 import { Component, Input, OnInit, OnDestroy } from '@angular/core';
 import { Ad } from '../../models/ad.model';
-import { SearchService } from '../../services/search.service';
+import { SearchService } from '../../core/services/search.service';
 import { Subscription } from 'rxjs';
 
 @Component({
