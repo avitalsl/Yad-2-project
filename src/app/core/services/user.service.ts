@@ -26,12 +26,12 @@ export class UserService {
   }
 
   addSubscribedUser(user: User): void {
-    const currentUsers = this.dataService.subscribedUsersSubject.getValue();
+    const currentUsers = this.dataService.getCurrentSubscribedUsers();
     this.dataService.updateSubscribedUsers([...currentUsers, user]);
   }
 
   isUserSubscribed(user: User): boolean {
-    const currentUsers = this.dataService.subscribedUsersSubject.getValue();
+    const currentUsers = this.dataService.getCurrentSubscribedUsers();
     return currentUsers.some((u) => u.mail === user.mail && u.password === user.password);
   }
 
