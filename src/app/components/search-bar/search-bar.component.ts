@@ -2,6 +2,7 @@ import { Component, DestroyRef, HostListener, OnInit, inject } from '@angular/co
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { SearchService } from '../../core/services/search.service';
+import { FilterStateService } from '../../core/services/filter-state.service';
 
 @Component({
   selector: 'app-search-bar',
@@ -36,6 +37,7 @@ export class SearchBarComponent implements OnInit {
 
   constructor(
     private searchService: SearchService,
+    private filterState: FilterStateService,
     private router: Router
   ) {}
   hiddenDisplayedClass: string = '';
@@ -139,21 +141,21 @@ export class SearchBarComponent implements OnInit {
     this.selectedRoomsSet = new Set();
     this.updateSelectedRoomsLabel();
 
-    this.searchService.selectedPropertyFeatures$
+    this.filterState.selectedPropertyFeatures$
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((features: string[]) => {
         this.selectedFeatures = features;
         this.selectedFeaturesSet = new Set(features);
       });
 
-    this.searchService.selectedPropertyConditions$
+    this.filterState.selectedPropertyConditions$
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((conditions: string[]) => {
         this.selectedConditions = conditions;
         this.selectedConditionsSet = new Set(conditions);
       });
 
-    this.searchService.selectedPropertyTypes$
+    this.filterState.selectedPropertyTypes$
       .pipe(takeUntilDestroyed(this.destroyRef))
       .subscribe((types: string[]) => {
         this.selectedOptions = types;
@@ -176,7 +178,7 @@ export class SearchBarComponent implements OnInit {
       this.selectedFeatures.splice(index, 1);
       this.selectedFeaturesSet.delete(feature);
     }
-    this.searchService.togglePropertyFeature(feature);
+    this.filterState.togglePropertyFeature(feature);
   }
 
   toggleCondition(condition: string): void {
@@ -188,7 +190,7 @@ export class SearchBarComponent implements OnInit {
       this.selectedConditions.splice(index, 1);
       this.selectedConditionsSet.delete(condition);
     }
-    this.searchService.togglePropertyCondition(condition);
+    this.filterState.togglePropertyCondition(condition);
   }
 
   toggleRoomSelection(room: string): void {
@@ -282,28 +284,28 @@ export class SearchBarComponent implements OnInit {
   onFloorFromChange(value: number) {
     if (value >= 0 && value <= 100) {
       this.floorRange.from = value;
-      this.searchService.updateFloorRange(this.floorRange);
+      this.filterState.updateFloorRange(this.floorRange);
     }
   }
 
   onFloorToChange(value: number) {
     if (value >= 0 && value <= 100 && value >= this.floorRange.from) {
       this.floorRange.to = value;
-      this.searchService.updateFloorRange(this.floorRange);
+      this.filterState.updateFloorRange(this.floorRange);
     }
   }
 
   onSizeFromChange(value: number) {
     if (value >= 0 && value <= 1000) {
       this.sizeRange.from = value;
-      this.searchService.updateSizeRange(this.sizeRange);
+      this.filterState.updateSizeRange(this.sizeRange);
     }
   }
 
   onSizeToChange(value: number) {
     if (value >= 0 && value <= 1000 && value >= this.sizeRange.from) {
       this.sizeRange.to = value;
-      this.searchService.updateSizeRange(this.sizeRange);
+      this.filterState.updateSizeRange(this.sizeRange);
     }
   }
 
@@ -311,7 +313,7 @@ export class SearchBarComponent implements OnInit {
     const currentYear = new Date().getFullYear();
     if (value >= 1800 && value <= currentYear) {
       this.builtRange.from = value;
-      this.searchService.updateBuiltRange(this.builtRange);
+      this.filterState.updateBuiltRange(this.builtRange);
     }
   }
 
@@ -319,26 +321,26 @@ export class SearchBarComponent implements OnInit {
     const currentYear = new Date().getFullYear();
     if (value >= 1800 && value <= currentYear && value >= this.builtRange.from) {
       this.builtRange.to = value;
-      this.searchService.updateBuiltRange(this.builtRange);
+      this.filterState.updateBuiltRange(this.builtRange);
     }
   }
 
   onEntryDateChange(event: Event) {
     const value = (event.target as HTMLInputElement).value;
     this.entryDate = value;
-    this.searchService.updateEntryDate(value);
+    this.filterState.updateEntryDate(value);
   }
 
   onImmediateEntryChange(event: Event) {
     const value = (event.target as HTMLInputElement).checked;
     this.immediateEntry = value;
-    this.searchService.updateImmediateEntry(value);
+    this.filterState.updateImmediateEntry(value);
   }
 
   onFreeSearchChange(event: Event) {
     const value = (event.target as HTMLInputElement).value;
     this.freeSearchText = value;
-    this.searchService.updateFreeSearchText(value);
+    this.filterState.setFreeSearchText(value);
   }
 
   private updateFilters() {
@@ -386,11 +388,11 @@ export class SearchBarComponent implements OnInit {
     if (index === -1) {
       this.selectedOptions.push(id);
       this.selectedOptionsSet.add(id);
-      this.searchService.addPropertyType(id);
+      this.filterState.addPropertyType(id);
     } else {
       this.selectedOptions.splice(index, 1);
       this.selectedOptionsSet.delete(id);
-      this.searchService.removePropertyType(id);
+      this.filterState.removePropertyType(id);
     }
   }
 
@@ -554,15 +556,15 @@ export class SearchBarComponent implements OnInit {
    * Trigger search with current filter state
    */
   private triggerSearch(): void {
-    const selectedTypes = this.searchService.getSelectedPropertyTypes();
-    const selectedConditions = this.searchService.getSelectedPropertyConditions();
+    const selectedTypes = this.filterState.getSelectedPropertyTypes();
+    const selectedConditions = this.filterState.getSelectedPropertyConditions();
 
     this.searchService.filterApartmentsByCriteria(
       selectedTypes,
       undefined, // price range - handled separately
       this.selectedRooms,
       selectedConditions,
-      this.searchService.getFreeSearchText()
+      this.filterState.getFreeSearchText()
     );
   }
 }
