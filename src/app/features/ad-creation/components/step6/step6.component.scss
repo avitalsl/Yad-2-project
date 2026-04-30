@@ -1,134 +1,135 @@
 .step-container h3 {
-    font-size: 0.9rem;
-    font-weight: lighter;
+  font-size: 0.9rem;
+  font-weight: lighter;
 }
 
 .step-title {
-    display: flex;
-    align-items: center;
-    font-size: 1.2rem;
-    margin-right: -20px;
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+  margin-right: -20px;
 }
 
 .circle {
-    margin-left: 1rem;
-    margin-top: 1rem;
-    margin: 1rem 0 1rem 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 0.15rem solid #d0cfcf;
-    border-radius: 50%;
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    font-size: 18px;
-    font-weight: bold;
+  margin-left: 1rem;
+  margin-top: 1rem;
+  margin: 1rem 0 1rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.15rem solid #d0cfcf;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: bold;
 
-    &.green {
-      border-color: #07bc0c;
-      color: #07bc0c;
-    }
+  &.green {
+    border-color: #07bc0c;
+    color: #07bc0c;
+  }
 }
 
 .contact-fields {
-    display: flex;
-    flex-direction: column;
-    margin-bottom: 1rem;
-    gap: 1rem;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+  gap: 1rem;
 }
 
-.name-field, .phone-field {
-    width: 100%;
+.name-field,
+.phone-field {
+  width: 100%;
 }
 
 label {
-    display: block;
-    margin-bottom: 0.5rem;
-    font-size: 0.9rem;
+  display: block;
+  margin-bottom: 0.5rem;
+  font-size: 0.9rem;
 }
 
-input[type="text"] {
-    padding: 0.5rem;
-    border: 1px solid #ccc;
-    border-radius: 4px;
+input[type='text'] {
+  padding: 0.5rem;
+  border: 1px solid #ccc;
+  border-radius: 4px;
 }
 
 .add-contact {
-    display: flex;
-    align-items: center;
-    cursor: pointer;
-    color: #ff6600;
-    margin-bottom: 1rem;
-    
-    svg {
-        margin-left: 0.5rem;
-    }
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+  color: #ff6600;
+  margin-bottom: 1rem;
+
+  svg {
+    margin-left: 0.5rem;
+  }
 }
 
 .consent-checkbox {
-    position: relative;
-    padding: 0.5rem 1.8rem 0.5rem 0;
-    margin: 1rem 0;
-    direction: rtl;
-    
-    input[type="checkbox"] {
-        position: absolute;
-        top: 0.5rem;
-        right: 0;
-        margin: 0;
-        transform: scale(1.2);
-    }
-    
-    label {
-        display: block;
-        margin: 0;
-        text-align: right;
-    }
-    
-    label span {
-        color: #ff6600;
-        cursor: pointer;
-    }
+  position: relative;
+  padding: 0.5rem 1.8rem 0.5rem 0;
+  margin: 1rem 0;
+  direction: rtl;
+
+  input[type='checkbox'] {
+    position: absolute;
+    top: 0.5rem;
+    right: 0;
+    margin: 0;
+    transform: scale(1.2);
+  }
+
+  label {
+    display: block;
+    margin: 0;
+    text-align: right;
+  }
+
+  label span {
+    color: #ff6600;
+    cursor: pointer;
+  }
 }
 
 .upgrade {
-    background-color: #f9f9f9;
-    padding: 1rem;
-    border-radius: 4px;
-    margin: 1rem 0;
-    
-    p span {
-        color: #ff6600;
-    }
+  background-color: #f9f9f9;
+  padding: 1rem;
+  border-radius: 4px;
+  margin: 1rem 0;
+
+  p span {
+    color: #ff6600;
+  }
 }
 
 .form-buttons {
-    display: flex;
-    justify-content: space-between;
-    height: 40px;
-    margin-top: 20px;
-    margin-bottom: 10px;
-    margin-left: 15px;
-    
-    .back-button {
-        width: 5rem;
-        border: 1px solid;
-        border-radius: 20px;
-        &:hover {
-            border-color: #999898;
-        }
+  display: flex;
+  justify-content: space-between;
+  height: 40px;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  margin-left: 15px;
+
+  .back-button {
+    width: 5rem;
+    border: 1px solid;
+    border-radius: 20px;
+    &:hover {
+      border-color: #999898;
     }
-    
-    .continue-button {
-        width: 9rem;
-        color: #ff6600;
-        background-color: #fff;
-        border: 1px solid #ff6600;
-        border-radius: 20px;
-        &:hover {
-            background-color: #ff6600;
-            color: #fff;
-        }
+  }
+
+  .continue-button {
+    width: 9rem;
+    color: #ff6600;
+    background-color: #fff;
+    border: 1px solid #ff6600;
+    border-radius: 20px;
+    &:hover {
+      background-color: #ff6600;
+      color: #fff;
     }
+  }
 }

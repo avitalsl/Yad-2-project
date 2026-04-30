@@ -24,7 +24,6 @@ import { AdPageComponent } from './pages/ad-page/ad-page.component';
 import { FooterComponent } from './components/footer/footer.component';
 import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.component';
 
-
 @NgModule({
   declarations: [
     AppComponent,
@@ -48,8 +47,8 @@ import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.com
     CoreModule,
     SharedModule,
     AdCreationModule,
-    GoogleMapsModule
+    GoogleMapsModule,
   ],
-  bootstrap: [AppComponent]
+  bootstrap: [AppComponent],
 })
-export class AppModule { }
+export class AppModule {}

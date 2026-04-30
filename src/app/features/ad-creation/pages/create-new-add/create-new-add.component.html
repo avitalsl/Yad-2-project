@@ -1,15 +1,19 @@
 <div class="page-container">
-    <div class="steps-container">
-        <div class="step" *ngFor="let step of steps; let i = index" [ngClass]="{'opened': openedStep === i}">
-            <div class="step-header" *ngIf="openedStep !== i" (click)="toggleStep(i); scrollToElement(i)">
-                <div class="circle">{{i+1}}</div>
-                <div class="step-title">
-                    {{step.header}}
-                </div>
-            </div>
-            <div class="step-content" *ngIf="openedStep === i" #stepElement>
-                <ng-container *ngComponentOutlet="step.component"></ng-container>
-            </div>
+  <div class="steps-container">
+    <div
+      class="step"
+      *ngFor="let step of steps; let i = index"
+      [ngClass]="{ opened: openedStep === i }"
+    >
+      <div class="step-header" *ngIf="openedStep !== i" (click)="toggleStep(i); scrollToElement(i)">
+        <div class="circle">{{ i + 1 }}</div>
+        <div class="step-title">
+          {{ step.header }}
         </div>
+      </div>
+      <div class="step-content" *ngIf="openedStep === i" #stepElement>
+        <ng-container *ngComponentOutlet="step.component"></ng-container>
+      </div>
     </div>
+  </div>
 </div>

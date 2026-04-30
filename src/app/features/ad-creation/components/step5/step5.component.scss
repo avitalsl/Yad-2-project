@@ -1,84 +1,85 @@
 .step-container {
-    font-size: 0.8rem;
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  .step-title {
     display: flex;
-    flex-direction: column;
-    gap: 20px;
-    .step-title {
-        display: flex;
-        align-items: center;
-        font-size: 1.2rem;
-        margin-right: -20px;
+    align-items: center;
+    font-size: 1.2rem;
+    margin-right: -20px;
+  }
+  .circle {
+    margin-left: 1rem;
+    margin-top: 1rem;
+    margin: 1rem 0 1rem 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 0.15rem solid #d0cfcf;
+    border-radius: 50%;
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    font-size: 18px;
+    font-weight: bold;
+
+    &.green {
+      border-color: #07bc0c;
+      color: #07bc0c;
     }
-    .circle {
-        margin-left: 1rem;
-        margin-top: 1rem;
-        margin: 1rem 0 1rem 1rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        border: 0.15rem solid #d0cfcf;
-        border-radius: 50%;
-        width: 35px;
-        height: 35px;
-        border-radius: 50%;
-        font-size: 18px;
-        font-weight: bold;
-    
-        &.green {
-          border-color: #07bc0c;
-          color: #07bc0c;
-        }
+  }
+  .text {
+    font-size: 0.9rem;
+    margin: 0;
+    margin-left: 60px;
+    margin-top: -20px;
+  }
+  .form-buttons {
+    display: flex;
+    justify-content: space-between;
+    height: 40px;
+    margin-top: 20px;
+    margin-bottom: 10px;
+    margin-left: 15px;
+    .back-button {
+      width: 5rem;
+      border: 1px solid;
+      border-radius: 20px;
+      &:hover {
+        border-color: #999898;
+      }
     }
-    .text {
-        font-size: 0.9rem;
-        margin: 0;
-        margin-left: 60px;
-        margin-top: -20px;
-    }
-    .form-buttons {
+    .continue-button {
+      width: 8.5rem;
       display: flex;
-      justify-content: space-between;
-      height: 40px;
-      margin-top: 20px;
-      margin-bottom: 10px;
-      margin-left: 15px;
-      .back-button {
-        width: 5rem;
-        border: 1px solid;
-        border-radius: 20px;
-        &:hover {
-          border-color: #999898;
-        }
-      }
-      .continue-button {
-        width: 8.5rem;
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        color: #ff6600;
-        padding: 0.5rem 1rem;
-        border-radius: 20px;
-        border: 1px solid #ff6600;
-        font-size: 0.9rem;
-        font-weight: 900;
-        cursor: pointer;
-        transition: all 0.3s ease;  
-        &:hover {
-          background-color: #fff7f0;
-        }
+      justify-content: center;
+      align-items: center;
+      color: #ff6600;
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      border: 1px solid #ff6600;
+      font-size: 0.9rem;
+      font-weight: 900;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      &:hover {
+        background-color: #fff7f0;
       }
     }
+  }
 }
 
 .pics-and-vids {
   display: flex;
   flex-direction: row;
-  
+
   gap: 20px;
   margin-top: 1rem;
 }
 
-.vid-container, .pic-container {
+.vid-container,
+.pic-container {
   margin-top: 1rem;
   font-weight: bold;
   font-size: 1rem;
@@ -94,7 +95,7 @@
   align-items: center;
   justify-content: center;
   text-align: center;
-  font-family: "Roboto", sans-serif;
+  font-family: 'Roboto', sans-serif;
   font-weight: normal;
   font-size: 1rem;
   cursor: pointer;
@@ -117,7 +118,7 @@
 }
 
 .drag-over {
-  border-color: #0da70d; 
+  border-color: #0da70d;
   background-color: rgba(13, 167, 13, 0.05);
 }
 
@@ -147,7 +148,7 @@
   padding: 0;
   margin: 0;
   width: 100%;
-  
+
   li {
     display: flex;
     justify-content: space-between;
@@ -157,14 +158,14 @@
     font-size: 0.8rem;
     text-align: right;
     max-width: 100%;
-    
+
     .file-name {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       max-width: 80%;
     }
-    
+
     &:last-child {
       border-bottom: none;
     }
@@ -179,8 +180,8 @@
   font-size: 1rem;
   padding: 0 5px;
   font-weight: bold;
-  
+
   &:hover {
-    color: #E56000;
+    color: #e56000;
   }
 }

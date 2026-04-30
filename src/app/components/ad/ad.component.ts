@@ -7,12 +7,15 @@ import { Ad } from '../../models/ad.model';
 @Component({
   selector: 'app-ad',
   templateUrl: './ad.component.html',
-  styleUrls: ['./ad.component.scss']
+  styleUrls: ['./ad.component.scss'],
 })
 export class AdComponent implements OnInit {
-  @Input() rentAd!: Ad
+  @Input() rentAd!: Ad;
 
-  constructor(private router: Router, private adsService: AdsService) {}
+  constructor(
+    private router: Router,
+    private adsService: AdsService
+  ) {}
 
   ngOnInit(): void {
     // Debug: Check image data when displaying ads
@@ -21,7 +24,7 @@ export class AdComponent implements OnInit {
         images: this.rentAd.images,
         imageCount: this.rentAd.images?.length || 0,
         firstImage: this.rentAd.images?.[0]?.substring(0, 50) + '...' || 'No image',
-        hasValidImage: !!(this.rentAd.images?.[0])
+        hasValidImage: !!this.rentAd.images?.[0],
       });
     }
   }
@@ -31,7 +34,7 @@ export class AdComponent implements OnInit {
     console.log(`🖼️ ERROR: Failed to load image for ad ${this.rentAd?.id}:`, {
       src: img.src,
       adId: this.rentAd?.id,
-      imageData: this.rentAd?.images?.[0]?.substring(0, 100) + '...' || 'No image data'
+      imageData: this.rentAd?.images?.[0]?.substring(0, 100) + '...' || 'No image data',
     });
   }
 
@@ -41,7 +44,7 @@ export class AdComponent implements OnInit {
       src: img.src.substring(0, 50) + '...',
       adId: this.rentAd?.id,
       naturalWidth: img.naturalWidth,
-      naturalHeight: img.naturalHeight
+      naturalHeight: img.naturalHeight,
     });
   }
 
@@ -49,5 +52,4 @@ export class AdComponent implements OnInit {
     this.adsService.setSelectedAd(this.rentAd);
     this.router.navigate(['/ad-page']);
   }
-
 }

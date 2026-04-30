@@ -24,8 +24,8 @@
   overflow: hidden;
 }
 
-input[type="checkbox"] {
-    @include checkbox-base;
+input[type='checkbox'] {
+  @include checkbox-base;
 }
 
 .modal-header {
@@ -119,4 +119,3 @@ input[type="checkbox"] {
     padding: 0.5rem;
   }
 }
-

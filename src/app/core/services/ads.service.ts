@@ -3,7 +3,7 @@ import { Ad } from '../../models/ad.model';
 import { DataService } from './data.service';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class AdsService implements OnInit {
   private selectedAd: Ad | null = null;
@@ -42,15 +42,12 @@ export class AdsService implements OnInit {
     isFlexible: '',
     isLongTerm: '',
     images: [],
-    videos: []
+    videos: [],
   };
-  
-  constructor(private dataService: DataService){
-  }
 
-  ngOnInit(): void {
-  
-  }
+  constructor(private dataService: DataService) {}
+
+  ngOnInit(): void {}
 
   setSelectedAd(ad: Ad) {
     this.selectedAd = ad;
@@ -69,21 +66,26 @@ export class AdsService implements OnInit {
   }
 
   getNewAd(): Ad {
-    return {...this.newAd}
+    return { ...this.newAd };
   }
-  
+
   getAdsList(): Ad[] {
     return this.dataService.adsList;
   }
 
   getAdById(id: string): Ad {
-    return this.dataService.adsList.find(ad => ad.id === id) || this.newAd;
+    return this.dataService.adsList.find((ad) => ad.id === id) || this.newAd;
   }
 
-  addAd(newAd: Ad): void{
+  addAd(newAd: Ad): void {
     console.log('AdsService.addAd() - Before adding:', this.dataService.adsList.length, 'ads');
     this.dataService.adsList.push(newAd);
-    console.log('AdsService.addAd() - After adding:', this.dataService.adsList.length, 'ads, new ID:', newAd.id);
+    console.log(
+      'AdsService.addAd() - After adding:',
+      this.dataService.adsList.length,
+      'ads, new ID:',
+      newAd.id
+    );
   }
 
   adObjectToString(ad: Ad): string {
@@ -126,7 +128,7 @@ export class AdsService implements OnInit {
       isFlexible: '',
       isLongTerm: '',
       images: [],
-      videos: []
+      videos: [],
     };
   }
 
@@ -137,5 +139,4 @@ export class AdsService implements OnInit {
   getAdVideos(): string[] {
     return this.newAd.videos;
   }
-
 }

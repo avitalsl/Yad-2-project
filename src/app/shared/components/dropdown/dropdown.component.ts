@@ -1,4 +1,14 @@
-import { Component, Input, HostListener, Output, EventEmitter, forwardRef, OnInit, OnDestroy, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  Input,
+  HostListener,
+  Output,
+  EventEmitter,
+  forwardRef,
+  OnInit,
+  OnDestroy,
+  SimpleChanges,
+} from '@angular/core';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { DropdownService } from '../../services/dropdown.service';
 import { Subscription } from 'rxjs';
@@ -8,19 +18,19 @@ import { Subscription } from 'rxjs';
   templateUrl: './dropdown.component.html',
   styleUrl: './dropdown.component.scss',
   providers: [
-    {provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => DropdownComponent), multi: true}
-  ]
+    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => DropdownComponent), multi: true },
+  ],
 })
 export class DropdownComponent implements ControlValueAccessor, OnInit, OnDestroy {
-  @Input() options: { value: string; label: string }[] = []
-  @Input() placeholder: string = 'Select an option'
-  @Input() selectedOption: { value: string; label: string } | null = null
-  @Input() id: string = ''
+  @Input() options: { value: string; label: string }[] = [];
+  @Input() placeholder: string = 'Select an option';
+  @Input() selectedOption: { value: string; label: string } | null = null;
+  @Input() id: string = '';
   @Input() hasError?: boolean = false;
-  @Output() optionSelected = new EventEmitter<{ value: string; label: string }>()
+  @Output() optionSelected = new EventEmitter<{ value: string; label: string }>();
   @Output() selectedOptionChange = new EventEmitter<{ value: string; label: string }>();
 
-  isOpen = false
+  isOpen = false;
 
   private onChange = (value: any) => {};
   private onTouched = (value: any) => {};
@@ -29,11 +39,11 @@ export class DropdownComponent implements ControlValueAccessor, OnInit, OnDestro
   constructor(private dropdownService: DropdownService) {}
 
   ngOnInit(): void {
-    this.subscription = this.dropdownService.dropdownStateChange.subscribe(id => {
+    this.subscription = this.dropdownService.dropdownStateChange.subscribe((id) => {
       if (id !== this.id) {
         this.isOpen = false;
       }
-    })
+    });
   }
 
   ngOnDestroy(): void {
@@ -58,7 +68,7 @@ export class DropdownComponent implements ControlValueAccessor, OnInit, OnDestro
     if (!this.isOpen || this.isDropdownElement(target)) {
       return;
     }
-    this.isOpen = false
+    this.isOpen = false;
     this.onTouched(this.selectedOption?.value);
   }
 
@@ -75,7 +85,7 @@ export class DropdownComponent implements ControlValueAccessor, OnInit, OnDestro
   }
 
   writeValue(value: any): void {
-    const matchingOption = this.options.find(option => option.value === value);
+    const matchingOption = this.options.find((option) => option.value === value);
     this.selectedOption = matchingOption || null;
   }
 
@@ -86,5 +96,4 @@ export class DropdownComponent implements ControlValueAccessor, OnInit, OnDestro
   registerOnTouched(fn: any): void {
     this.onTouched = fn;
   }
-
 }

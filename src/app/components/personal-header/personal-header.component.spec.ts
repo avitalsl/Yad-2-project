@@ -8,10 +8,9 @@ describe('PersonalHeaderComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [PersonalHeaderComponent]
-    })
-    .compileComponents();
-    
+      declarations: [PersonalHeaderComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(PersonalHeaderComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

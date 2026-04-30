@@ -1,31 +1,27 @@
 <app-personal-header></app-personal-header>
 <div class="page-container">
-    <div class="title">אני רוצה לפרסם מודעה בלוח...</div>
-    <div class="types-container">
-        <div class="types-grid">
-            <div 
-                *ngFor="let adType of adTypes; let i = index; trackBy: trackByAdType" 
-                class="ad-type {{ adType.id }}" 
-                (mouseover)="showButton(i)" 
-                (mouseout)="hideButton()" 
-                [routerLink]="adType.route"
-            >
-                <img [src]="adType.icon" [alt]="adType.name">
-                <span>{{ adType.name }}</span>
-                <div class="button-container">
-                    <span *ngIf="hoveredIndex !== i">{{ adType.description }}</span>
-                    <button *ngIf="hoveredIndex === i">מתחילים</button>
-                </div>
-            </div>
-            <div class="last-five-ads" routerLink="/not-found">
-                <div 
-                    *ngFor="let ad of lastFiveAds; trackBy: trackByLastAd" 
-                    class="ad-type {{ ad.id }}"
-                >
-                    {{ ad.name }}
-                </div>
-            </div>
+  <div class="title">אני רוצה לפרסם מודעה בלוח...</div>
+  <div class="types-container">
+    <div class="types-grid">
+      <div
+        *ngFor="let adType of adTypes; let i = index; trackBy: trackByAdType"
+        class="ad-type {{ adType.id }}"
+        (mouseover)="showButton(i)"
+        (mouseout)="hideButton()"
+        [routerLink]="adType.route"
+      >
+        <img [src]="adType.icon" [alt]="adType.name" />
+        <span>{{ adType.name }}</span>
+        <div class="button-container">
+          <span *ngIf="hoveredIndex !== i">{{ adType.description }}</span>
+          <button *ngIf="hoveredIndex === i">מתחילים</button>
         </div>
+      </div>
+      <div class="last-five-ads" routerLink="/not-found">
+        <div *ngFor="let ad of lastFiveAds; trackBy: trackByLastAd" class="ad-type {{ ad.id }}">
+          {{ ad.name }}
+        </div>
+      </div>
     </div>
+  </div>
 </div>
-

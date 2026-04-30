@@ -1,4 +1,13 @@
-import { Component, ViewChildren, QueryList, OnDestroy, ViewChild, ElementRef, ChangeDetectorRef, NgZone } from '@angular/core';
+import {
+  Component,
+  ViewChildren,
+  QueryList,
+  OnDestroy,
+  ViewChild,
+  ElementRef,
+  ChangeDetectorRef,
+  NgZone,
+} from '@angular/core';
 import { Subscription } from 'rxjs';
 import { Step1Component } from '../../components/step1/step1.component';
 import { Step2Component } from '../../components/step2/step2.component';
@@ -12,7 +21,7 @@ import { CreateAddStepsService } from '../../services/create-add-steps.service';
 @Component({
   selector: 'app-create-new-add',
   templateUrl: './create-new-add.component.html',
-  styleUrls: ['./create-new-add.component.scss']
+  styleUrls: ['./create-new-add.component.scss'],
 })
 export class CreateNewAddComponent implements OnDestroy {
   steps = [
@@ -22,26 +31,26 @@ export class CreateNewAddComponent implements OnDestroy {
     { step: '4', component: Step4Component, header: 'תשלומים, תאריכים ועוד' },
     { step: '5', component: Step5Component, header: 'תמונות וסרטונים' },
     { step: '6', component: Step6Component, header: 'פרטי התקשרות' },
-    { step: '7', component: Step7Component, header: 'בחירת המסלול שלך' }
-  ]
-  @ViewChild('stepElement', { static: false}) stepElement!: ElementRef
-  whoRents: string | null = null
-  openedStep: number | null = 0
-  private subscription: Subscription | null = null
+    { step: '7', component: Step7Component, header: 'בחירת המסלול שלך' },
+  ];
+  @ViewChild('stepElement', { static: false }) stepElement!: ElementRef;
+  whoRents: string | null = null;
+  openedStep: number | null = 0;
+  private subscription: Subscription | null = null;
 
   constructor(
     private createAddStepsService: CreateAddStepsService,
     private cdr: ChangeDetectorRef,
     private ngZone: NgZone
   ) {
-    this.subscription = this.createAddStepsService.currentOpenedStep$.subscribe(step => {
+    this.subscription = this.createAddStepsService.currentOpenedStep$.subscribe((step) => {
       console.log(`Step changed from ${this.openedStep} to ${step}`);
-      
+
       // Use NgZone.run to ensure proper change detection cycle
       this.ngZone.run(() => {
         // Update current step
         this.openedStep = step;
-        
+
         // Schedule scroll action after view update
         setTimeout(() => {
           console.log('Scrolling to top');
@@ -52,13 +61,13 @@ export class CreateNewAddComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
-    this.subscription?.unsubscribe()
+    this.subscription?.unsubscribe();
   }
 
   scrollToElement(index: number): void {
     // Force change detection before scrolling
     this.cdr.detectChanges();
-    
+
     // Run scroll outside of Angular zone for better performance
     this.ngZone.runOutsideAngular(() => {
       setTimeout(() => {
@@ -67,7 +76,9 @@ export class CreateNewAddComponent implements OnDestroy {
           this.stepElement.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
           console.log('Step element not found, scrolling to top');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (typeof window !== 'undefined') {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
         }
       }, 200);
     });
@@ -81,6 +92,8 @@ export class CreateNewAddComponent implements OnDestroy {
   }
 
   scrollToTop(): void {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 }

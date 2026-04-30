@@ -15,26 +15,27 @@ import { PageNotFoundComponent } from './pages/page-not-found/page-not-found.com
 import { CreateNewAddComponent } from './features/ad-creation/pages/create-new-add/create-new-add.component';
 
 const routes: Routes = [
-{ path: 'header', component: HeaderComponent},
-{ path: 'search-bar', component: SearchBarComponent},
-{ path: 'search-results', component: SearchResultsComponent},
-{ path: 'login-page', component: LoginPageComponent},
-{ path: 'subscribe-page', component: SubscribePageComponent},
-{ path: 'personal-page', component: PersonalPageComponent, canActivate: [authGuard],
-  children: [
-    {path: '', component: NoMessagesComponent}
-  ],
-},
-{ path: 'personal-header', component: PersonalHeaderComponent},
-{ path: 'choose-ad', component: ChooseAdTypeComponent},
-{ path: 'create-ad', component: CreateNewAddComponent, canActivate: [authGuard]},
-{ path: 'ad-page', component: AdPageComponent},
-{ path: 'not-found', component: PageNotFoundComponent},
-{ path: '**', component: PageNotFoundComponent}
+  { path: 'header', component: HeaderComponent },
+  { path: 'search-bar', component: SearchBarComponent },
+  { path: 'search-results', component: SearchResultsComponent },
+  { path: 'login-page', component: LoginPageComponent },
+  { path: 'subscribe-page', component: SubscribePageComponent },
+  {
+    path: 'personal-page',
+    component: PersonalPageComponent,
+    canActivate: [authGuard],
+    children: [{ path: '', component: NoMessagesComponent }],
+  },
+  { path: 'personal-header', component: PersonalHeaderComponent },
+  { path: 'choose-ad', component: ChooseAdTypeComponent },
+  { path: 'create-ad', component: CreateNewAddComponent, canActivate: [authGuard] },
+  { path: 'ad-page', component: AdPageComponent },
+  { path: 'not-found', component: PageNotFoundComponent },
+  { path: '**', component: PageNotFoundComponent },
 ];
 
 @NgModule({
   imports: [RouterModule.forRoot(routes)],
-  exports: [RouterModule]
+  exports: [RouterModule],
 })
-export class AppRoutingModule { }
+export class AppRoutingModule {}

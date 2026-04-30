@@ -8,10 +8,9 @@ describe('SubscribePageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [SubscribePageComponent]
-    })
-    .compileComponents();
-    
+      declarations: [SubscribePageComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(SubscribePageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

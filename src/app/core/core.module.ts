@@ -10,27 +10,11 @@ import { DataService } from './services/data.service';
 import { UserService } from './services/user.service';
 import { CreateAddStepsService } from './services/create-add-steps.service';
 
-// Guards
-import { authGuard } from './guards/auth.guard';
-
 @NgModule({
   declarations: [],
-  imports: [
-    CommonModule,
-    HttpClientModule,
-    RouterModule
-  ],
-  providers: [
-    SearchService,
-    AdsService,
-    DataService,
-    UserService,
-    CreateAddStepsService
-  ],
-  exports: [
-    HttpClientModule,
-    RouterModule
-  ]
+  imports: [CommonModule, HttpClientModule, RouterModule],
+  providers: [SearchService, AdsService, DataService, UserService, CreateAddStepsService],
+  exports: [HttpClientModule, RouterModule],
 })
 export class CoreModule {
   constructor(@Optional() @SkipSelf() parentModule: CoreModule) {

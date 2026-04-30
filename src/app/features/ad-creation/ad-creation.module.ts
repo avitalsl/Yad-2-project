@@ -28,20 +28,10 @@ import { CreateAddStepsService } from './services/create-add-steps.service';
     Step5Component,
     Step6Component,
     Step7Component,
-    CreateNewAddComponent
+    CreateNewAddComponent,
   ],
-  imports: [
-    CommonModule,
-    RouterModule,
-    FormsModule,
-    ReactiveFormsModule,
-    SharedModule
-  ],
-  providers: [
-    CreateAddStepsService
-  ],
-  exports: [
-    CreateNewAddComponent
-  ]
+  imports: [CommonModule, RouterModule, FormsModule, ReactiveFormsModule, SharedModule],
+  providers: [CreateAddStepsService],
+  exports: [CreateNewAddComponent],
 })
-export class AdCreationModule { }
+export class AdCreationModule {}

@@ -1,71 +1,100 @@
 <div class="form-container">
-    <div class="step-title">
-        <div class="circle green">3</div>
-        <div>על הנכס</div>
+  <div class="step-title">
+    <div class="circle green">3</div>
+    <div>על הנכס</div>
+  </div>
+  <form [formGroup]="form" (ngSubmit)="handleSubmit($event)">
+    <div class="about-the-property">
+      <div class="num-of-rooms">
+        <label for="num-of-rooms">מספר חדרים*</label>
+        <app-dropdown
+          [id]="'dropdown-type'"
+          [options]="numOfRooms"
+          placeholder="בחירת מספר חדרים"
+          [(selectedOption)]="selectedRoomsOption"
+          formControlName="numOfRooms"
+          [hasError]="formService.hasFieldError(form, 'numOfRooms')"
+        >
+        </app-dropdown>
+      </div>
+      <div class="bathromms">
+        <label for="bathrooms">חדרי מקלחת</label>
+        <div class="bathroom-options">
+          <button
+            type="button"
+            *ngFor="let bathroom of bathrooms"
+            (click)="selectBathroomOptions(bathroom)"
+            [class.active]="bathroom === selectedBathroomOption"
+          >
+            {{ bathroom }}
+          </button>
+        </div>
+      </div>
+      <div class="parking">
+        <label for="parkings">חניה</label>
+        <div class="parking-options">
+          <button
+            type="button"
+            *ngFor="let parking of parkings"
+            (click)="selectParkingOptions(parking)"
+            [class.active]="parking === selectedParkingOption"
+          >
+            {{ parking }}
+          </button>
+        </div>
+      </div>
+      <div class="balcony">
+        <label for="balcony">מרפסת</label>
+        <div class="balcony-options">
+          <button
+            type="button"
+            *ngFor="let balcony of balconyOptions"
+            (click)="selectBalconyOptions(balcony)"
+            [class.active]="balcony === selectedBalconyOption"
+          >
+            {{ balcony }}
+          </button>
+        </div>
+      </div>
     </div>
-    <form [formGroup]="form" (ngSubmit)="handleSubmit($event)">
-        <div class="about-the-property">
-            <div class="num-of-rooms">
-                <label for="num-of-rooms">מספר חדרים*</label>
-                <app-dropdown [id]="'dropdown-type'" [options]="numOfRooms" placeholder="בחירת מספר חדרים"
-                [(selectedOption)]="selectedRoomsOption" formControlName="numOfRooms"
-                [hasError]="formService.hasFieldError(form, 'numOfRooms')">
-                </app-dropdown>
-            </div>
-            <div class="bathromms">
-                <label for="bathrooms">חדרי מקלחת</label>
-                <div class="bathroom-options">
-                    <button type="button" *ngFor="let bathroom of bathrooms" (click)="selectBathroomOptions(bathroom)"
-                    [class.active]="bathroom === selectedBathroomOption">
-                        {{bathroom}}
-                    </button>
-                </div>
-            </div>
-            <div class="parking">
-                <label for="parkings">חניה</label>
-                <div class="parking-options">
-                    <button type="button" *ngFor="let parking of parkings" (click)="selectParkingOptions(parking)"
-                    [class.active]="parking === selectedParkingOption">
-                        {{parking}}
-                    </button>
-                </div>
-            </div>
-            <div class="balcony">
-                <label for="balcony">מרפסת</label>
-                <div class="balcony-options">
-                    <button type="button" *ngFor="let balcony of balconyOptions" (click)="selectBalconyOptions(balcony)"
-                    [class.active]="balcony === selectedBalconyOption">
-                        {{balcony}}
-                    </button>
-                </div>
-            </div>
-        </div>
-        <app-devider [width]="'100%'"></app-devider>
-        <div class="property-features">
-            <h3>מאפייני הנכס</h3>
-            <div class="features-container">
-                <button type="button" *ngFor="let detail of properytDetails"
-                (click)="selectPropertyDetail(detail.name)" [class.active]="isPropertyDetailSelected(detail.name)">
-                    <div [innerHTML]="detail.icon" class="button-icon"></div>
-                    {{detail.name}}
-                </button>
-            </div>
-        </div>
-        <div class="property-details">
-            <h2>מה חשוב לך שידעו על הנכס?</h2>
-            <label for="description-textarea">פירוט הנכס</label>
-            <div class="did-you-know">
-                <div>הידעת: מודעה ללא תיאור, כמעט ולא מקבלת שיחות</div>
-                <div class="chars-counter">{{ textDetailsCounter.value?.length || 0 }}/400</div>
-            </div>
-            <textarea name="" id="description-textarea" placeholder=
-            "זה המקום לתאר את הפרטים הבולטים, למשל, האם נערך שיפוץ במבנה, מה שופץ, כיווני אויר האוירה ברחוב וכו׳"
-            [formControl]="textDetailsCounter" maxlength="100"></textarea>
-            <div>אין צורך להוסיף מספר טלפון כחלק מהתיאור, בהמשך התהליך יש אזור מסודר לזה</div>
-        </div>
-        <div class="form-buttons">
-            <button type="button" class="back-button" (click)="stepsService.getPreviousStep()">חזרה</button>
-            <button type="button" class="continue-button" (click)="handleSubmit($event)">המשך לשלב הבא</button>
-        </div>
-    </form>
+    <app-devider [width]="'100%'"></app-devider>
+    <div class="property-features">
+      <h3>מאפייני הנכס</h3>
+      <div class="features-container">
+        <button
+          type="button"
+          *ngFor="let detail of propertyDetails"
+          (click)="selectPropertyDetail(detail.name)"
+          [class.active]="isPropertyDetailSelected(detail.name)"
+        >
+          <div [innerHTML]="detail.icon" class="button-icon"></div>
+          {{ detail.name }}
+        </button>
+      </div>
+    </div>
+    <div class="property-details">
+      <h2>מה חשוב לך שידעו על הנכס?</h2>
+      <label for="description-textarea">פירוט הנכס</label>
+      <div class="did-you-know">
+        <div>הידעת: מודעה ללא תיאור, כמעט ולא מקבלת שיחות</div>
+        <div class="chars-counter">{{ textDetailsCounter.value?.length || 0 }}/400</div>
+      </div>
+      <textarea
+        name=""
+        id="description-textarea"
+        placeholder="זה המקום לתאר את הפרטים הבולטים, למשל, האם נערך שיפוץ במבנה, מה שופץ, כיווני אויר האוירה ברחוב וכו׳"
+        [formControl]="textDetailsCounter"
+        maxlength="100"
+      ></textarea>
+      <div>אין צורך להוסיף מספר טלפון כחלק מהתיאור, בהמשך התהליך יש אזור מסודר לזה</div>
+    </div>
+    <div class="form-buttons">
+      <button type="button" class="back-button" (click)="stepsService.getPreviousStep()">
+        חזרה
+      </button>
+      <button type="button" class="continue-button" (click)="handleSubmit($event)">
+        המשך לשלב הבא
+      </button>
+    </div>
+  </form>
 </div>

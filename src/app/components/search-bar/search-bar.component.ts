@@ -6,7 +6,7 @@ import { Subscription } from 'rxjs';
 @Component({
   selector: 'app-search-bar',
   templateUrl: './search-bar.component.html',
-  styleUrls: ['./search-bar.component.scss']
+  styleUrls: ['./search-bar.component.scss'],
 })
 export class SearchBarComponent implements OnInit, OnDestroy {
   selectedFeatures: string[] = [];
@@ -34,19 +34,22 @@ export class SearchBarComponent implements OnInit, OnDestroy {
   searchError: string | null = null;
   private subscriptions: Subscription[] = [];
 
-  constructor(private searchService: SearchService, private router: Router) {}
-  hiddenDisplayedClass: string = ''
-  minPrice: string = ''
-  maxPrice: string = ''
-  
+  constructor(
+    private searchService: SearchService,
+    private router: Router
+  ) {}
+  hiddenDisplayedClass: string = '';
+  minPrice: string = '';
+  maxPrice: string = '';
+
   // Price slider properties
-  sliderValue: number = 0
-  minPriceValue: number = 0
-  maxPriceValue: number = 20000
-  minPricePercent: number = 0
-  maxPricePercent: number = 100
-  
-  roomOptions: string[] = ['1', '1.5', '2', '2.5', '3', '3.5', '4', '4.5', '5', '5.5', '6+']
+  sliderValue: number = 0;
+  minPriceValue: number = 0;
+  maxPriceValue: number = 20000;
+  minPricePercent: number = 0;
+  maxPricePercent: number = 100;
+
+  roomOptions: string[] = ['1', '1.5', '2', '2.5', '3', '3.5', '4', '4.5', '5', '5.5', '6+'];
 
   // Property type options for houses section
   houseTypeOptions = [
@@ -54,7 +57,7 @@ export class SearchBarComponent implements OnInit, OnDestroy {
     { id: 'typeOption14', label: 'בית פרטי/קוטג׳' },
     { id: 'typeOption15', label: 'דו משפחתי' },
     { id: 'typeOption16', label: 'משק חקלאי/נחלה' },
-    { id: 'typeOption17', label: 'משק עזר' }
+    { id: 'typeOption17', label: 'משק עזר' },
   ];
 
   // Property type options for other section
@@ -65,9 +68,9 @@ export class SearchBarComponent implements OnInit, OnDestroy {
     { id: 'typeOption21', label: 'מחסן' },
     { id: 'typeOption22', label: 'חניה' },
     { id: 'typeOption23', label: 'קב׳ רכישה/זכות לנכס' },
-    { id: 'typeOption24', label: 'כללי' }
+    { id: 'typeOption24', label: 'כללי' },
   ];
-  
+
   // Apartment type options
   apartmentTypeOptions = [
     { id: 'typeOption1', name: 'הכל', class: 'select-all' },
@@ -81,9 +84,9 @@ export class SearchBarComponent implements OnInit, OnDestroy {
     { id: 'typeOption9', name: 'יחידת דיור', class: '' },
     { id: 'typeOption10', name: 'החלפת דירות', class: '' },
     { id: 'typeOption11', name: 'סאבלט', class: '' },
-    { id: 'typeOption12', name: 'סטודיו/לופט', class: '' }
-  ]
-  
+    { id: 'typeOption12', name: 'סטודיו/לופט', class: '' },
+  ];
+
   showAdditionalFiltersModal = false;
   // Dynamic header labels
   selectedRentLabel: string = 'השכרה';
@@ -115,13 +118,13 @@ export class SearchBarComponent implements OnInit, OnDestroy {
     typeOption21: 'מחסן',
     typeOption22: 'חניה',
     typeOption23: 'קב׳ רכישה/זכות לנכס',
-    typeOption24: 'כללי'
+    typeOption24: 'כללי',
   };
 
   // Computed header for property type dropdown
   get typeLabel(): string {
     return this.selectedOptions.length
-      ? (this.typeMap[this.selectedOptions[0]] || this.selectedOptions[0])
+      ? this.typeMap[this.selectedOptions[0]] || this.selectedOptions[0]
       : 'סוג הנכס';
   }
 
@@ -137,22 +140,28 @@ export class SearchBarComponent implements OnInit, OnDestroy {
     this.updateSelectedRoomsLabel();
 
     // Subscribe to search service state
-    const featuresSubscription = this.searchService.selectedPropertyFeatures$.subscribe((features: string[]) => {
-      this.selectedFeatures = features;
-      this.selectedFeaturesSet = new Set(features);
-    });
+    const featuresSubscription = this.searchService.selectedPropertyFeatures$.subscribe(
+      (features: string[]) => {
+        this.selectedFeatures = features;
+        this.selectedFeaturesSet = new Set(features);
+      }
+    );
     this.subscriptions.push(featuresSubscription);
 
-    const conditionsSubscription = this.searchService.selectedPropertyConditions$.subscribe((conditions: string[]) => {
-      this.selectedConditions = conditions;
-      this.selectedConditionsSet = new Set(conditions);
-    });
+    const conditionsSubscription = this.searchService.selectedPropertyConditions$.subscribe(
+      (conditions: string[]) => {
+        this.selectedConditions = conditions;
+        this.selectedConditionsSet = new Set(conditions);
+      }
+    );
     this.subscriptions.push(conditionsSubscription);
 
-    const typesSubscription = this.searchService.selectedPropertyTypes$.subscribe((types: string[]) => {
-      this.selectedOptions = types;
-      this.selectedOptionsSet = new Set(types);
-    });
+    const typesSubscription = this.searchService.selectedPropertyTypes$.subscribe(
+      (types: string[]) => {
+        this.selectedOptions = types;
+        this.selectedOptionsSet = new Set(types);
+      }
+    );
     this.subscriptions.push(typesSubscription);
 
     // Subscribe to search errors
@@ -164,7 +173,7 @@ export class SearchBarComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
     // Clean up all subscriptions
-    this.subscriptions.forEach(sub => sub.unsubscribe());
+    this.subscriptions.forEach((sub) => sub.unsubscribe());
   }
 
   toggleFeature(feature: string): void {
@@ -246,7 +255,7 @@ export class SearchBarComponent implements OnInit, OnDestroy {
   resetFilters() {
     // Reset service state
     this.searchService.resetAllFilters();
-    
+
     // Reset component local state with updated default values
     this.selectedFeatures = [];
     this.selectedFeaturesSet = new Set();
@@ -269,7 +278,7 @@ export class SearchBarComponent implements OnInit, OnDestroy {
     this.selectedRoomsLabel = 'חדרים';
     this.selectedOptions = [];
     this.selectedOptionsSet = new Set();
-    
+
     // Clear any errors
     this.searchError = null;
   }
@@ -344,15 +353,15 @@ export class SearchBarComponent implements OnInit, OnDestroy {
   private updateFilters() {
     const priceRange = {
       min: this.minPrice ? parseInt(this.minPrice) : undefined,
-      max: this.maxPrice ? parseInt(this.maxPrice) : undefined
+      max: this.maxPrice ? parseInt(this.maxPrice) : undefined,
     };
-    const types = this.selectedOptions.map(id => this.typeMap[id] || id);
+    const types = this.selectedOptions.map((id) => this.typeMap[id] || id);
     console.log('SearchBarComponent.updateFilters() called with filters:', {
       types,
       priceRange,
       selectedRooms: this.selectedRooms,
       selectedConditions: this.selectedConditions,
-      freeSearchText: this.freeSearchText
+      freeSearchText: this.freeSearchText,
     });
     this.searchService.filterApartmentsByCriteria(
       types,
@@ -363,19 +372,17 @@ export class SearchBarComponent implements OnInit, OnDestroy {
     );
   }
 
-  openHiddenElement(event: Event){
-    this.hiddenDisplayedClass = (event.currentTarget as HTMLElement).classList[1]
+  openHiddenElement(event: Event) {
+    this.hiddenDisplayedClass = (event.currentTarget as HTMLElement).classList[1];
     event.stopPropagation();
   }
 
   @HostListener('document:click', ['$event'])
   onDocumentClick(event: Event) {
-    if (this.hiddenDisplayedClass === '') return
+    if (this.hiddenDisplayedClass === '') return;
     const targetElement = event.target as HTMLElement;
-    if (targetElement.classList.length < 2) 
-      this.hiddenDisplayedClass = ''
-    if (!((targetElement.classList[1]) === this.hiddenDisplayedClass)) 
-      this.hiddenDisplayedClass = ''
+    if (targetElement.classList.length < 2) this.hiddenDisplayedClass = '';
+    if (!(targetElement.classList[1] === this.hiddenDisplayedClass)) this.hiddenDisplayedClass = '';
   }
 
   stopPropagation(event: Event) {
@@ -399,79 +406,79 @@ export class SearchBarComponent implements OnInit, OnDestroy {
   onPriceInput(type: 'min' | 'max') {
     if (type === 'min') {
       // Remove non-numeric characters
-      this.minPrice = this.minPrice.replace(/[^0-9]/g, '')
-      const minValue = parseInt(this.minPrice) || 0
-      
+      this.minPrice = this.minPrice.replace(/[^0-9]/g, '');
+      const minValue = parseInt(this.minPrice) || 0;
+
       // Update slider position
-      this.minPriceValue = minValue
-      this.minPricePercent = this.calculatePercent(minValue)
-      
+      this.minPriceValue = minValue;
+      this.minPricePercent = this.calculatePercent(minValue);
+
       // Ensure min doesn't exceed max
       if (minValue > this.maxPriceValue) {
-        this.maxPrice = minValue.toString()
-        this.maxPriceValue = minValue
-        this.maxPricePercent = this.minPricePercent
+        this.maxPrice = minValue.toString();
+        this.maxPriceValue = minValue;
+        this.maxPricePercent = this.minPricePercent;
       }
     } else {
       // Remove non-numeric characters
-      this.maxPrice = this.maxPrice.replace(/[^0-9]/g, '')
-      const maxValue = parseInt(this.maxPrice) || 20000
-      
+      this.maxPrice = this.maxPrice.replace(/[^0-9]/g, '');
+      const maxValue = parseInt(this.maxPrice) || 20000;
+
       // Update slider position
-      this.maxPriceValue = maxValue
-      this.maxPricePercent = this.calculatePercent(maxValue)
-      
+      this.maxPriceValue = maxValue;
+      this.maxPricePercent = this.calculatePercent(maxValue);
+
       // Ensure max isn't below min
       if (maxValue < this.minPriceValue) {
-        this.minPrice = maxValue.toString()
-        this.minPriceValue = maxValue
-        this.minPricePercent = this.maxPricePercent
+        this.minPrice = maxValue.toString();
+        this.minPriceValue = maxValue;
+        this.minPricePercent = this.maxPricePercent;
       }
     }
     this.updatePriceLabel();
   }
-  
+
   // Calculate percentage position for slider (0-100)
   private calculatePercent(value: number): number {
     return Math.min(100, Math.max(0, (value / 20000) * 100));
   }
-  
+
   // Handle minimum slider change
   onMinSliderChange() {
     // Update the text input
     this.minPrice = this.minPriceValue.toString();
-    
+
     // Update percent for visual slider range
     this.minPricePercent = this.calculatePercent(this.minPriceValue);
-    
+
     // Ensure min doesn't exceed max
     if (this.minPriceValue > this.maxPriceValue) {
       this.maxPriceValue = this.minPriceValue;
       this.maxPrice = this.minPriceValue.toString();
       this.maxPricePercent = this.minPricePercent;
     }
-    
+
     this.updatePriceLabel();
   }
-  
+
   // Handle maximum slider change
   onMaxSliderChange() {
     // Update the text input
     this.maxPrice = this.maxPriceValue.toString();
-    
+
     // Update percent for visual slider range
     this.maxPricePercent = this.calculatePercent(this.maxPriceValue);
-    
+
     // Ensure max isn't below min
     if (this.maxPriceValue < this.minPriceValue) {
       this.minPriceValue = this.maxPriceValue;
       this.minPrice = this.maxPriceValue.toString();
       this.minPricePercent = this.maxPricePercent;
     }
-    
+
     this.updatePriceLabel();
   }
-  
+
   // Legacy method - keep for compatibility
   onSliderChange() {
     // This method is no longer used but kept for backward compatibility
@@ -513,7 +520,7 @@ export class SearchBarComponent implements OnInit, OnDestroy {
       this.selectedPriceLabel = '';
     }
   }
-  
+
   // Reset price filter values
   resetPriceFilter(): void {
     this.minPrice = '';
@@ -558,7 +565,7 @@ export class SearchBarComponent implements OnInit, OnDestroy {
   private triggerSearch(): void {
     const selectedTypes = this.searchService.getSelectedPropertyTypes();
     const selectedConditions = this.searchService.getSelectedPropertyConditions();
-    
+
     this.searchService.filterApartmentsByCriteria(
       selectedTypes,
       undefined, // price range - handled separately

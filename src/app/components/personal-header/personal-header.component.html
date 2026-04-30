@@ -1,28 +1,38 @@
 <div class="personal-header-container">
-    <div class="personal-header-inner-container">
-        <div class="inner-left-container">
-            <div class="yad2-icon">
-                <app-logo routerLink="/search-results" cssClass="logo"></app-logo>
-            </div>
-            <div class="header-title" (click)="navigateToChooseAd()" style="cursor: pointer">
-                <div>פרסם מודעה חדשה</div>
-            </div>
-        </div>
-        <div class="inner-right-container">
-            <div class="personal-link" (click)="toggleOptions()">
-                <span>{{ userName }}</span>
-                <svg xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="rgb(255, 113, 0)" stroke-width="1" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="8" r="4"></circle>
-                    <path d="M12 14c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"></path>
-                </svg>
-                <div *ngIf="showOptions" class="options-box">
-                    <ul>
-                        <li (click)="logOutUser()">התחברות כמשתמש אחר</li>
-                        <li (click)="logOutUser()">התנתקות</li>
-                      </ul>
-                </div>
-            </div>
-            <div class="contact-us">צור קשר</div>
-        </div>
+  <div class="personal-header-inner-container">
+    <div class="inner-left-container">
+      <div class="yad2-icon">
+        <app-logo routerLink="/search-results" cssClass="logo"></app-logo>
+      </div>
+      <div class="header-title" (click)="navigateToChooseAd()" style="cursor: pointer">
+        <div>פרסם מודעה חדשה</div>
+      </div>
     </div>
+    <div class="inner-right-container">
+      <div class="personal-link" (click)="toggleOptions()">
+        <span>{{ userName }}</span>
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          width="25"
+          height="25"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="rgb(255, 113, 0)"
+          stroke-width="1"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        >
+          <circle cx="12" cy="8" r="4"></circle>
+          <path d="M12 14c-4.42 0-8 2.24-8 5v1h16v-1c0-2.76-3.58-5-8-5z"></path>
+        </svg>
+        <div *ngIf="showOptions" class="options-box">
+          <ul>
+            <li (click)="logOutUser()">התחברות כמשתמש אחר</li>
+            <li (click)="logOutUser()">התנתקות</li>
+          </ul>
+        </div>
+      </div>
+      <div class="contact-us">צור קשר</div>
+    </div>
+  </div>
 </div>

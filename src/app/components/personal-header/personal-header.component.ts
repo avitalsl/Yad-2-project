@@ -5,13 +5,16 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-personal-header',
   templateUrl: './personal-header.component.html',
-  styleUrl: './personal-header.component.scss'
+  styleUrl: './personal-header.component.scss',
 })
 export class PersonalHeaderComponent implements OnInit {
   userName = 'avital sloma';
-  showOptions: boolean = false
+  showOptions: boolean = false;
 
-  constructor(private userService: UserService, private router: Router) { }
+  constructor(
+    private userService: UserService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     /* if (this.userService.loggedInUser) {
@@ -24,11 +27,10 @@ export class PersonalHeaderComponent implements OnInit {
   }
 
   toggleOptions(): void {
-    this.showOptions = !this.showOptions
+    this.showOptions = !this.showOptions;
   }
 
   logOutUser() {
-    this.userService.logOutUser()
+    this.userService.logOutUser();
   }
-
 }

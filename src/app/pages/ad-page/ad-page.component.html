@@ -1,282 +1,1111 @@
 <div class="page-container">
-    <app-header></app-header>
-    <div class="main-content">
-        <div class="img-gallery-container">
-            <div class="img-gallery">
-                <img *ngFor="let image of ad?.images | slice:0:3" [src]="image" alt="תמונת נכס">
-            </div>
-           <div class="img-gallery-btns">
-                <button type="button" class="save-btn" routerLink="/not-found">
-                    <svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 24 24" width="24" height="24" preserveAspectRatio="xMidYMid meet" style="content-visibility: visible;"><defs><clipPath id="__lottie_element_2"><rect width="24" height="24" x="0" y="0"></rect></clipPath></defs><g clip-path="url(#__lottie_element_2)"><g transform="matrix(1,0,0,1,0,0)" opacity="1" style="display: block;"><g opacity="0" transform="matrix(1.0499999523162842,0,0,1.0499999523162842,3.0988564491271973,4.056392669677734)"><path fill="rgb(246,91,91)" fill-opacity="1" d=" M8.477259635925293,15.130680084228516 C8.178070068359375,15.130680084228516 7.918670177459717,15.044779777526855 7.679409980773926,14.899979591369629 C0.9973199963569641,10.799980163574219 2.220446049250313e-16,6.699999809265137 2.220446049250313e-16,4.5 C2.220446049250313e-16,2 2.0943799018859863,0 4.587699890136719,0 C6.2831501960754395,0 7.6209797859191895,1.0823800563812256 8.477259635925293,2 C9.256759643554688,1.1562600135803223 10.67136001586914,0 12.366860389709473,0 C14.860159873962402,0 16.954559326171875,2 16.954559326171875,4.5 C16.954559326171875,6.599999904632568 15.957260131835938,10.799980163574219 9.27515983581543,14.899979591369629 C8.942060470581055,15.087679862976074 8.789759635925293,15.126779556274414 8.477259635925293,15.130680084228516 C8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 C8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516"></path></g></g><g transform="matrix(1,0,0,1,0,0)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(0.20000000298023224,0,0,0.20000000298023224,10.304543495178223,10.486931800842285)"><path fill="rgb(246,91,91)" fill-opacity="0" d=" M8.477259635925293,15.130680084228516 C8.178070068359375,15.130680084228516 7.918670177459717,15.044779777526855 7.679409980773926,14.899979591369629 C0.9973199963569641,10.799980163574219 2.220446049250313e-16,6.699999809265137 2.220446049250313e-16,4.5 C2.220446049250313e-16,2 2.0943799018859863,0 4.587699890136719,0 C6.2831501960754395,0 7.6209797859191895,1.0823800563812256 8.477259635925293,2 C9.256759643554688,1.1562600135803223 10.67136001586914,0 12.366860389709473,0 C14.860159873962402,0 16.954559326171875,2 16.954559326171875,4.5 C16.954559326171875,6.599999904632568 15.957260131835938,10.799980163574219 9.27515983581543,14.899979591369629 C8.942060470581055,15.087679862976074 8.789759635925293,15.126779556274414 8.477259635925293,15.130680084228516 C8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 C8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516"></path></g></g><g transform="matrix(1,0,0,1,0,0)" opacity="1" style="display: block;"><g opacity="1" transform="matrix(1.0499999523162842,0,0,1.0499999523162842,3.0988569259643555,4.056393623352051)"><path fill="rgb(54,54,54)" fill-opacity="1" d=" M8.477259635925293,15.130680084228516 C8.178070068359375,15.130680084228516 7.918670177459717,15.044779777526855 7.679409980773926,14.899979591369629 C0.9973199963569641,10.799980163574219 2.220446049250313e-16,6.699999809265137 2.220446049250313e-16,4.5 C2.220446049250313e-16,2 2.0943799018859863,0 4.587699890136719,0 C6.2831501960754395,0 7.6209797859191895,1.0823800563812256 8.477259635925293,2 C9.256759643554688,1.1562600135803223 10.67136001586914,0 12.366860389709473,0 C14.860159873962402,0 16.954559326171875,2 16.954559326171875,4.5 C16.954559326171875,6.599999904632568 15.957260131835938,10.799980163574219 9.27515983581543,14.899979591369629 C8.942060470581055,15.087679862976074 8.789759635925293,15.126779556274414 8.477259635925293,15.130680084228516 C8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 C8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 M4.587699890136719,1.5 C2.892240047454834,1.5 1.4959800243377686,2.9000000953674316 1.4959800243377686,4.5 C1.4959800243377686,6.300000190734863 2.3935799598693848,9.899979591369629 8.477259635925293,13.599980354309082 C14.560959815979004,9.899979591369629 15.4585599899292,6.300000190734863 15.4585599899292,4.5 C15.4585599899292,2.799999952316284 14.062259674072266,1.5 12.366860389709473,1.5 C10.67136001586914,1.5 9.336660385131836,3.275209903717041 9.07565975189209,3.5 C8.87615966796875,3.700000047683716 8.676759719848633,3.799999952316284 8.477259635925293,3.799999952316284 C8.262419700622559,3.7947399616241455 8.012419700622559,3.6775600910186768 7.878870010375977,3.5 C7.878870010375977,3.5 6.2831501960754395,1.5 4.587699890136719,1.5 C4.587699890136719,1.5 4.587699890136719,1.5 4.587699890136719,1.5 C4.587699890136719,1.5 4.587699890136719,1.5 4.587699890136719,1.5"></path><g opacity="1" transform="matrix(1,0,0,1,0,0)"></g><g opacity="1" transform="matrix(1,0,0,1,0,0)"></g></g></g></g></svg>
-                    <span>שמירה</span>
-                </button>
-                <button type="button" class="share-btn" routerLink="/not-found">
-                    <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M15 5.734a2 2 0 104 0 2 2 0 00-4 0zm2 3.5a3.495 3.495 0 01-2.807-1.409c-.819.557-1.77 1.2-2.719 1.843L9.242 11.18a3.49 3.49 0 01.191 2.004l2.04 1.382h.001c.95.643 1.9 1.286 2.719 1.843a3.5 3.5 0 11-.623 1.39c-.864-.588-1.9-1.289-2.937-1.99v-.001l-1.816-1.23a3.5 3.5 0 11-.425-4.634l2.24-1.517.001-.001c1.037-.702 2.073-1.403 2.937-1.991a3.5 3.5 0 113.43 2.8zm0 7.266a2 2 0 100 4 2 2 0 000-4zm-13-4a2 2 0 114 0 2 2 0 01-4 0z" fill="currentColor"></path></svg>
-                    <span>שיתוף</span>
-                </button>
-            </div>
-        </div>
-        <div class="details-container">
-            <div class="main-column">
-                <div class="basic-details">
-                    <h2>{{ad?.street}} {{ad?.houseNumber}}</h2>
-                    <h3>{{ad?.type}}, {{ad?.neighborhood}}, <span *ngIf="ad?.area">, {{ad?.area}}</span> {{ad?.location}}</h3>
-                    <div class="property-summary-container">
-                        <div class="property-summary">
-                            <div class="property-summary-item">
-                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 20.67a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H4.75a.75.75 0 01-.75-.75z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M6.975 20.107V5.362c0-.698.56-1.264 1.25-1.264l7.55.007c.69 0 1.25.566 1.25 1.264v14.745h1.5V5.369c0-1.536-1.231-2.781-2.75-2.781l-7.55-.007c-1.52 0-2.75 1.245-2.75 2.78v14.746h1.5z" fill="currentColor"></path><path d="M15.75 13.448a1.184 1.184 0 11-2.367 0 1.184 1.184 0 012.367 0z" fill="currentColor"></path></svg>
-                                <span>{{ad?.numOfRooms}} חדרים</span>
-                            </div>
-                            <div class="property-summary-item">
-                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4.547 20.423h14.846a1 1 0 001-.987l.047-3.578a1 1 0 00-1-1.014h-3.635a1 1 0 01-1-1v-3.597a1 1 0 00-1-1h-3.608a1 1 0 01-1-1v-3.67a1 1 0 00-1-1h-3.65a1 1 0 00-1 1v14.846a1 1 0 001 1z" stroke="currentColor" stroke-width="1.5"></path></svg>
-                                <span>{{ad?.floor}} קומה</span>
-                            </div>
-                            <div class="property-summary-item">
-                                <svg width="1em" height="1em" viewBox="0 0 24 25" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M5 21.5h13a3 3 0 003-3v-13a3 3 0 00-3-3H5a3 3 0 00-3 3v13a3 3 0 003 3zM5 20a1.5 1.5 0 01-1.5-1.5v-13A1.5 1.5 0 015 4h13a1.5 1.5 0 011.5 1.5v13A1.5 1.5 0 0118 20H5z" fill="currentColor"></path><path d="M3.5 10h17v1.5h-17V10z" fill="currentColor"></path><path d="M8.5 21V11H10v10H8.5zM13.5 11V4H15v7h-1.5z" fill="currentColor"></path></svg>
-                                <span>{{ad?.totalSquareMeters}}</span>
-                            </div>
-                        </div>
-                    </div>
-                    <p>{{ad?.propertyDescription}}</p>
-                    <div class="link-to-map" routerLink="/not-found" style="cursor: pointer;">
-                        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.25 9a2.75 2.75 0 115.5 0 2.75 2.75 0 01-5.5 0zM12 7.75a1.25 1.25 0 100 2.5 1.25 1.25 0 000-2.5z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M12 20.25c-.485.572-.485.572-.486.571l-.001-.001-.005-.004-.016-.014a10.867 10.867 0 01-.266-.237 26.393 26.393 0 01-2.944-3.202C6.692 15.309 5 12.43 5 9.403c0-1.834.74-3.591 2.054-4.885A7.05 7.05 0 0112 2.5a7.05 7.05 0 014.946 2.018 6.856 6.856 0 012.055 4.886c0 3.026-1.693 5.905-3.282 7.959a26.404 26.404 0 01-2.944 3.202 14.758 14.758 0 01-.267.237l-.015.014-.005.004-.001.001L12 20.25zM12 4a5.55 5.55 0 00-3.893 1.587A5.356 5.356 0 006.5 9.404c0 2.512 1.433 5.056 2.968 7.04A24.884 24.884 0 0012 19.238a24.887 24.887 0 002.532-2.792c1.536-1.985 2.969-4.529 2.969-7.041 0-1.43-.577-2.803-1.607-3.817A5.55 5.55 0 0012 4z" fill="currentColor"></path><path d="M12 20.25l.486.572a.75.75 0 01-.972 0L12 20.25z" fill="currentColor"></path></svg>
-                        <span>מפה</span>
-                    </div>
-                </div>
-                <app-devider></app-devider>
-                <div class="more-details">
-                    <div class="aditional-details">
-                        <h2>פרטים נוספים</h2>
-                        <ul class="additional-details-list">
-                            <li>סוג העסקה<span>השכרה</span></li>
-                            <li>מצב הנכס <span>{{ad?.condition}}</span></li>
-                            <li>מ״ר בנוי <span>{{ad?.builtSquareMeters}}</span></li>
-                            <li>קומות בבניין <span>{{ad?.totalFloors}}</span></li>
-                            <li>ועד בית [לחודש] <span>{{ad?.houseCommitteeFee}}</span></li>
-                            <li>מספר תשלומים <span>{{ad?.numOfPayments}}</span></li>
-                            <li>חניות <span>{{ad?.parking}}</span></li>
-                            <li>תאריך כניסה <span>{{ad?.immediateEntry === 'כן' ? 'כניסה מידית' : ad?.entryDate}}</span></li>
-                          </ul>
-                    </div>
-                    <div class="includes-with-property">
-                        <h2>פרטים נוספים</h2>
-                        <ul class="includes-list">
-                            <li [ngStyle]="{'color': ad?.propertyCharacteristics?.includes('מעלית') ? '#333' : '#999'}">
-                              <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M8 6.98a2.75 2.75 0 00-2.75 2.75v11c0 .414.336.75.75.75h6a.75.75 0 00.75-.75v-13a.75.75 0 00-.75-.75H8zM6.75 9.73c0-.691.56-1.25 1.25-1.25h3.25v11.5h-4.5V9.73z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M12 6.98a.75.75 0 00-.75.75v13c0 .414.336.75.75.75h6a.75.75 0 00.75-.75v-11A2.75 2.75 0 0016 6.98h-4zm.75 1.5H16c.69 0 1.25.559 1.25 1.25v10.25h-4.5V8.48zM17.088 3.793l-.007-.009-.037-.038-1.802-1.613a.536.536 0 00-.65-.043l-.01.006-.041.032-1.78 1.615a.483.483 0 00.003.724.536.536 0 00.652.043l.008-.006.042-.033 1.425-1.293 1.438 1.286c.2.179.51.178.71-.002a.482.482 0 00.049-.67z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M17.158 3.72l.007.009a.582.582 0 01-.06.807.635.635 0 01-.843.003l-1.37-1.227-1.364 1.238-.048.037-.009.006a.636.636 0 01-.773-.052.583.583 0 01-.004-.872l1.785-1.62.047-.036.01-.006a.636.636 0 01.773.052l1.807 1.618.042.043zm-2.267-.542l1.438 1.286c.2.179.51.178.71-.002a.482.482 0 00.049-.67l-.007-.008-.037-.038-1.802-1.613a.536.536 0 00-.65-.043l-.01.006-.041.032-1.78 1.615a.483.483 0 00.003.724.536.536 0 00.652.043l.008-.006.042-.033 1.425-1.293zM10.488 2.807l-.007.009-.037.038-1.802 1.613a.536.536 0 01-.65.043l-.01-.006-.041-.033-1.78-1.614a.483.483 0 01.003-.724.536.536 0 01.651-.043l.01.006.04.033 1.426 1.293L9.73 2.136c.2-.18.51-.178.71.002a.482.482 0 01.049.67z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M10.558 2.88l.007-.009a.582.582 0 00-.06-.807.635.635 0 00-.843-.003l-1.37 1.227L6.928 2.05l-.048-.037-.009-.006a.636.636 0 00-.773.052.583.583 0 00-.004.872L7.88 4.55l.047.036.01.006a.636.636 0 00.773-.052l1.807-1.618.042-.043zm-2.267.542L9.73 2.136c.2-.18.51-.178.71.002a.482.482 0 01.049.67l-.007.008-.037.038-1.802 1.613a.536.536 0 01-.65.043l-.01-.006-.041-.033-1.78-1.614a.483.483 0 01.003-.724.536.536 0 01.651-.043l.01.006.04.033 1.426 1.293z" fill="currentColor"></path></svg>
-                              מעלית
-                            </li>
-                            <li [ngStyle]="{'color': ad?.propertyCharacteristics?.includes('גישה לנכים') ? '#333' : '#999'}">
-                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.473 5.818a.884.884 0 100-1.769.884.884 0 000 1.77zm0 1.684a2.569 2.569 0 100-5.137 2.569 2.569 0 000 5.137zM11.777 10.092c0-.465.377-.842.843-.842h3.282a.842.842 0 110 1.684H12.62a.842.842 0 01-.843-.842z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M9.51 14.346l-.914-6.957 1.67-.22.814 6.193 5.403-.229a.842.842 0 01.837.584l1.282 3.988h1.276a.842.842 0 110 1.684h-1.89a.842.842 0 01-.801-.584l-1.274-3.962-5.532.234a.842.842 0 01-.87-.731z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M8.048 10.606A.842.842 0 017.6 11.71c-.447.188-.636.302-.795.425-.122.094-.22.184-.368.32-.1.092-.223.206-.392.355a4.293 4.293 0 106.584 5.504c.471-.599.556-.863.824-1.703l.006-.017a.842.842 0 111.604.513l-.006.02c-.285.892-.444 1.39-1.104 2.228a5.977 5.977 0 11-9.127-7.708l.031-.035.036-.03c.113-.101.222-.2.326-.296.2-.184.386-.353.56-.486.315-.243.646-.423 1.166-.642a.842.842 0 011.103.448z" fill="currentColor"></path></svg>
-                              גישה לנכים
-                            </li>
-                            <li [ngStyle]="{'color': ad?.propertyCharacteristics?.includes('מזגן טורנדו') ? '#333' : '#999'}">
-                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M7.5 9a.5.5 0 000 1h9a.5.5 0 000-1h-9z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M3.25 3A.75.75 0 014 2.25h16a.75.75 0 01.75.75v9a.75.75 0 01-.75.75H4a.75.75 0 01-.75-.75V3zm16 .75H4.75v7.5h14.5v-7.5z" fill="currentColor"></path><path d="M17.915 15.28a.75.75 0 01.511.93c-.078.27-.094.689.078 1.04.147.3.493.675 1.41.805a.75.75 0 01-.21 1.485c-1.322-.187-2.144-.81-2.547-1.63-.377-.769-.325-1.59-.171-2.12a.75.75 0 01.93-.51zM14.223 15.98a.75.75 0 00-1.44-.419c-.31 1.068-.138 2.434.407 3.697.552 1.28 1.521 2.543 2.924 3.385a.75.75 0 00.772-1.286c-1.097-.658-1.873-1.659-2.319-2.693-.453-1.05-.528-2.05-.344-2.685zM9.866 15.05a.75.75 0 00-.511.93c.184.635.109 1.633-.344 2.684-.446 1.034-1.222 2.035-2.32 2.693a.75.75 0 10.772 1.286c1.404-.842 2.373-2.105 2.925-3.385.544-1.263.717-2.63.407-3.697a.75.75 0 00-.929-.511zM4.002 18.046a.75.75 0 00-.004 1.5c.552 0 1.355-.176 1.99-.752.675-.613 1.047-1.576.86-2.899a.75.75 0 00-1.485.21c.13.917-.136 1.354-.383 1.578-.29.263-.696.363-.978.363z" fill="currentColor"></path></svg>
-                              מזגן טורנדו
-                            </li>
-                            <li [ngStyle]="{'color': ad?.propertyCharacteristics?.includes('דלתות רב-בריח') ? '#333' : '#999'}">
-                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M4 20.67a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H4.75a.75.75 0 01-.75-.75z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M6.975 20.107V5.362c0-.698.56-1.264 1.25-1.264l7.55.007c.69 0 1.25.566 1.25 1.264v14.745h1.5V5.369c0-1.536-1.231-2.781-2.75-2.781l-7.55-.007c-1.52 0-2.75 1.245-2.75 2.78v14.746h1.5z" fill="currentColor"></path><path d="M15.75 13.448a1.184 1.184 0 11-2.367 0 1.184 1.184 0 012.367 0z" fill="currentColor"></path></svg>
-                              דלתות רב-בריח
-                            </li>
-                            <li [ngStyle]="{'color': ad?.propertyCharacteristics?.includes('מיזוג') ? '#333' : '#999'}">
-                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M13.108 3.736a.736.736 0 00-1.472 0v1.023l-.685-.685-.068-.06a.67.67 0 00-.88 1.008l1.633 1.632v2.94a.736.736 0 001.473 0v-2.94l1.632-1.632.06-.069a.67.67 0 00-.06-.879l-.069-.06a.67.67 0 00-.879.06l-.684.685V3.735zm6.977 4.736a.735.735 0 10-.736-1.274l-.805.464.19-.824a.67.67 0 00-.415-.777l-.087-.026a.67.67 0 00-.777.415l-.026.087-.471 2.04-2.688 1.55a.735.735 0 10.736 1.274l2.458-1.418 2.475.572a.67.67 0 00.389-1.28l-.088-.026-1.073-.248.918-.53zm-5.079 3.995l2.077 1.197 2.245-.601a.67.67 0 01.433 1.264l-.086.03-.95.254 1.36.785a.735.735 0 11-.736 1.274l-1.343-.775.247.924a.67.67 0 01-.387.79l-.086.03a.67.67 0 01-.791-.387l-.03-.086-.593-2.217-2.096-1.208a.735.735 0 11.736-1.274zm-1.898 1.806a.736.736 0 00-1.472 0v3.084L9.94 19.053a.67.67 0 00.879 1.008l.069-.06.748-.748v.879a.736.736 0 001.473 0v-.752l.62.621c.24.24.617.26.88.06l.068-.06a.67.67 0 00.06-.879l-.06-.069-1.569-1.568v-3.212zm-2.364-1.537a.735.735 0 01-.27 1.005l-2.353 1.357-.355 2.01a.67.67 0 01-1.329-.142l.01-.09.159-.904-1.21.698a.737.737 0 01-.737-1.274l1.164-.671-1.006-.178a.67.67 0 01-.554-.685l.01-.091a.67.67 0 01.686-.553l.09.01 2.58.455 2.11-1.216a.737.737 0 011.005.269zm-4.59-5.1l-.758-.438a.737.737 0 00-.737 1.274l.824.474-.986.265-.087.03a.67.67 0 00.433 1.265l2.283-.612 2.612 1.507a.737.737 0 00.737-1.274l-2.68-1.545-.583-2.18-.03-.086a.67.67 0 00-.79-.387l-.087.03a.67.67 0 00-.387.79l.237.886z" fill="currentColor"></path></svg>
-                              מיזוג
-                            </li>
-                            <li [ngStyle]="{'color': ad?.propertyCharacteristics?.includes('סורגים') ? '#333' : '#999'}">
-                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M3.75 6.643A2.893 2.893 0 016.643 3.75h10.714a2.893 2.893 0 012.893 2.893v10.714a2.893 2.893 0 01-2.893 2.893H6.643a2.893 2.893 0 01-2.893-2.893V6.643zM6.643 5.25c-.77 0-1.393.624-1.393 1.393v10.714c0 .77.624 1.393 1.393 1.393h10.714c.77 0 1.393-.624 1.393-1.393V6.643c0-.77-.624-1.393-1.393-1.393H6.643z" fill="currentColor"></path><path d="M11.25 4.813h1.5v14.374h-1.5V4.813z" fill="currentColor"></path><path d="M19.147 11.25v1.5H4.853v-1.5h14.294z" fill="currentColor"></path></svg>
-                              סורגים
-                            </li>
-                            <li [ngStyle]="{'color': ad?.propertyCharacteristics?.includes('מחסן') ? '#333' : '#999'}">
-                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.821 8.786a.75.75 0 01.75-.75H18.43a.75.75 0 01.75.75v8.571a2.893 2.893 0 01-2.893 2.893H7.714a2.893 2.893 0 01-2.893-2.893V8.786zm1.5.75v7.821c0 .77.624 1.393 1.393 1.393h8.572c.769 0 1.393-.624 1.393-1.393V9.536H6.32z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M9.107 12a.75.75 0 01.75-.75h4.286a.75.75 0 010 1.5H9.857a.75.75 0 01-.75-.75zM3.75 5.571c0-1.006.815-1.821 1.821-1.821H18.43c1.006 0 1.821.815 1.821 1.821v2.143a1.821 1.821 0 01-1.821 1.822H5.57A1.821 1.821 0 013.75 7.714V5.571zm1.821-.321a.321.321 0 00-.321.321v2.143c0 .178.144.322.321.322H18.43a.321.321 0 00.321-.322V5.571a.321.321 0 00-.321-.321H5.57z" fill="currentColor"></path></svg>
-                              מחסן
-                            </li>
-                            <li [ngStyle]="{'color': ad?.propertyCharacteristics?.includes('דוד שמש') ? '#333' : '#999'}">
-                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.642 1.981a.75.75 0 01.654.739l-.006.101-.1.775a.75.75 0 01-1.495-.09l.007-.102.1-.775a.75.75 0 01.738-.654l.102.006zm4.307 2.283a.75.75 0 00-1.06.006l-.422.427-.072.084a.75.75 0 001.138.97l.422-.426.072-.085a.75.75 0 00-.078-.976zm-7.688 1.7c2.025-1.523 5.205-.845 6.08 1.247a.75.75 0 11-1.384.579c-.48-1.15-2.52-1.585-3.794-.627-1.1.827-1.243 2.22-.648 3.127l.082.115a.75.75 0 11-1.192.911c-1.17-1.53-.993-3.96.856-5.351zm13.905 4.716A2 2 0 0018.192 9H9.778a2 2 0 00-1.975 1.685l-1.434 9A2 2 0 008.344 22H19.65a2 2 0 001.974-2.32l-1.458-9zm-5.416-.18h3.442l.09.008a.5.5 0 01.403.412l.54 3.33H14.75V10.5zm-1.5 0H9.778a.5.5 0 00-.472.334l-.022.087-.53 3.33h4.496V10.5zm0 5.25H8.515l-.665 4.171a.5.5 0 00.404.571l.09.008h4.906v-4.75zm1.5 4.75h4.9a.499.499 0 00.5-.49l-.007-.09-.675-4.17H14.75v4.75zM4.455 2.954a.75.75 0 011.037.223l.392.607.054.098a.75.75 0 01-1.314.716l-.392-.607-.054-.098a.75.75 0 01.277-.94zM2.659 7.983a.75.75 0 01-.102-1.493l.102-.007h.707a.75.75 0 01.102 1.493l-.102.007h-.707zm-.34 3.646a.75.75 0 00.98.407l.6-.248.09-.045a.75.75 0 00-.664-1.34l-.599.247-.091.045a.75.75 0 00-.316.934z" fill="currentColor"></path></svg>
-                              דוד שמש
-                            </li>
-                            <li [ngStyle]="{'color': ad?.propertyCharacteristics?.includes('משופצת') ? '#333' : '#999'}">
-                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M4.125 3.658c0-.966.783-1.75 1.75-1.75h10.027c.967 0 1.75.784 1.75 1.75v1.29h.973c.69 0 1.25.56 1.25 1.25v4.857c0 .69-.56 1.25-1.25 1.25h-5.75v1.643h.75a.75.75 0 01.75.75v6c0 .23-.104.437-.267.575-.31.492-.858.819-1.482.819h-1a1.749 1.749 0 01-1.482-.819.748.748 0 01-.269-.575v-6a.75.75 0 01.75-.75h.75v-1.893c0-.69.56-1.25 1.25-1.25h5.75V6.449h-.723v1.29a1.75 1.75 0 01-1.75 1.75H5.875a1.75 1.75 0 01-1.75-1.75v-4.08zm1.75-.25a.25.25 0 00-.25.25v4.08c0 .138.112.25.25.25h10.027a.25.25 0 00.25-.25v-4.08a.25.25 0 00-.25-.25H5.875zm5.5 12.29v4.25h1.5v-4.265a.25.25 0 00-.25-.235h-1a.25.25 0 00-.25.25z" fill="currentColor"></path></svg>
-                              משופצת
-                            </li>
-                            <li [ngStyle]="{'color': ad?.propertyCharacteristics?.includes('ממ״ד') ? '#333' : '#999'}">
-                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M17.265 3.712l-5.012-1.671a.8.8 0 00-.506 0L6.735 3.712A3.994 3.994 0 004 7.507V11.6c0 6.05 7.36 9.392 7.675 9.531a.799.799 0 00.65 0c.315-.139 7.675-3.48 7.675-9.53V7.506a3.994 3.994 0 00-2.735-3.795zM18.4 11.6c0 4.364-5.055 7.227-6.4 7.912-1.346-.683-6.4-3.537-6.4-7.912V7.507A2.4 2.4 0 017.242 5.23L12 3.643l4.758 1.587A2.4 2.4 0 0118.4 7.507V11.6z" fill="currentColor"></path><path d="M14.64 8.64L11.29 12l-1.796-1.872a.801.801 0 10-1.152 1.11l1.844 1.92a1.498 1.498 0 001.076.48h.027a1.498 1.498 0 001.068-.443l3.417-3.418a.801.801 0 00-.259-1.31.803.803 0 00-.875.173z" fill="currentColor"></path></svg>
-                              ממ"ד
-                            </li>
-                            <li [ngStyle]="{'color': ad?.propertyCharacteristics?.includes('מרפסת') ? '#333' : '#999'}">
-                                <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M6.25 6.75A2.75 2.75 0 019 4h6a2.75 2.75 0 012.75 2.75v4.5H20a.75.75 0 010 1.5h-1.25v5.5H20a.75.75 0 010 1.5H4a.75.75 0 010-1.5h1.25v-5.5H4a.75.75 0 010-1.5h2.25v-4.5zm.5 6v5.5h2.5v-5.5h-2.5zm4 0v5.5h2.5v-5.5h-2.5zm4 0v5.5h2.5v-5.5h-2.5zM9 5.5c-.69 0-1.25.56-1.25 1.25V11h8.5V6.75c0-.69-.56-1.25-1.25-1.25H9z" fill="currentColor"></path></svg>
-                              מרפסת
-                            </li>
-                          </ul>
-                    </div>
-                </div>
-                <app-devider></app-devider>
-                <div class="electric-providers">
-                    <h4>
-                        ספקי חשמל ביתי
-                        <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M11.9 8a.75.75 0 100-1.5.75.75 0 000 1.5zM11.95 16.75a.75.75 0 00.743-.648L12.7 16v-6a.75.75 0 00-1.493-.102L11.2 10v6c0 .414.336.75.75.75z" fill="currentColor"></path><path fill-rule="evenodd" clip-rule="evenodd" d="M12 21.75c5.523 0 10-4.477 10-10s-4.477-10-10-10-10 4.477-10 10 4.477 10 10 10zm0-1.5a8.5 8.5 0 110-17 8.5 8.5 0 010 17z" fill="currentColor"></path></svg>
-                    </h4>
-                    <button type="button">
-                        <div class="hot-icon">
-                            <img alt="לוגו הוט אנרג׳י" loading="lazy" width="36" height="36" decoding="async" data-nimg="1" style="color:transparent" src="https://assets.yad2.co.il/y2_frontend/apps/realestate/item/hot-energy.svg">
-                        </div>
-                        <p>הוט אנרג׳י</p>
-                        <div class="arrow-icon">
-                            <svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="smart-power-suppliers_chevronIcon___aoEH"><path d="M15.014 17.884a.75.75 0 01-.98 1.13l-.084-.073-6.137-6.18a.75.75 0 01-.069-.977l.073-.083 6.145-6.103a.75.75 0 011.13.98l-.073.085-5.613 5.573 5.608 5.648z" fill="currentColor"></path></svg>
-                        </div>
-                    </button>
-                </div>
-                <app-devider></app-devider>
-                <div class="neighborhood-info">
-                    <h2>מידע על השכונה</h2>
-                    <h3>מבוסס על 851 מדרגים</h3>
-                    <ul class="charactarictics">
-                        <li>
-                            <div>
-                                <div>בילוי ופנאי</div>
-                                <div class="score">6.1</div>
-                            </div>
-                            <meter value="6.1" min="0" max="10"></meter>
-                        </li>
-                        <li>
-                            <div>
-                                <div>גני ילדים</div>
-                                <div class="score">7.1</div>
-                            </div>
-                            <meter value="7.1" min="0" max="10"></meter>
-                        </li>
-                        <li>
-                            <div>
-                                <div>צביון דתי</div>
-                                <div class="score">5.7</div>
-                            </div>
-                            <meter value="5.7" min="0" max="10"></meter>
-                        </li>
-                        <li>
-                            <div>
-                                <div>גינות ופארקים</div>
-                                <div class="score">7.8</div>
-                            </div>
-                            <meter value="7.8" min="0" max="10"></meter>
-                        </li>
-                        <li>
-                            <div>
-                                <div>ניקיון ותחזוקה</div>
-                                <div class="score">7.8</div>
-                            </div>
-                            <meter value="7.8" min="0" max="10"></meter>
-                        </li>
-                        <li>
-                            <div>
-                                <div>התניידות ותחבורה</div>
-                                <div class="score">7.4</div>
-                            </div>
-                            <meter value="7.4" min="0" max="10"></meter>
-                        </li>
-                        <li>
-                            <div>
-                                <div>רעש / שקט</div>
-                                <div class="score">7.7</div>
-                            </div>
-                            <meter value="7.7" min="0" max="10"></meter>
-                        </li>
-                        <li>
-                            <div>
-                                <div>ביטחון אישי</div>
-                                <div class="score">7.8</div>
-                            </div>
-                            <meter value="7.8" min="0" max="10"></meter>
-                        </li>
-                        <li>
-                            <div>
-                                <div>קהילתיות</div>
-                                <div class="score">5.9</div>
-                            </div>
-                            <meter value="5.9" min="0" max="10"></meter>
-                        </li>
-                        <li>
-                            <div>
-                                <div>קניות וסידורים</div>
-                                <div class="score">4.6</div>
-                            </div>
-                            <meter value="4.6" min="0" max="10"></meter>
-                        </li>
-                    </ul>
-                </div>
-                <div class="add-opinion">
-                    <div class="right-container">
-                        <div class="building-icon">
-                            <img alt="נדל&quot;ן" loading="lazy" width="52" height="52" decoding="async" data-nimg="1" src="https://assets.yad2.co.il/mango/illustrations/minispot/realestate.svg" style="color: transparent;">
-                        </div>
-                        <h3>הוסיפו חוות דעת על השכונה</h3>
-                        <p>מה מאפיין את השכונה? האם זאת שכונה שטוב לגור בה?</p>
-                    </div>
-                    <div class="left-container">
-                        <button type="button">למענה על השאלון</button>
-                    </div>
-                </div>
-                <app-devider></app-devider>
-                <div class="value-history">
-                    <h2>היסטוריית שווי הנכס</h2>
-                    <div class="graph">
-                        <svg class="recharts-surface" width="736" height="330" viewBox="0 0 736 330" style="width: 100%; height: 100%;"><title></title><desc></desc><defs><clipPath id="recharts1-clip"><rect x="60" y="20" height="260" width="676"></rect></clipPath></defs><g class="recharts-cartesian-grid"><g class="recharts-cartesian-grid-horizontal"><line stroke-dasharray="6 6" stroke="#ccc" fill="none" x="60" y="20" width="676" height="260" x1="60" y1="280" x2="736" y2="280"></line><line stroke-dasharray="6 6" stroke="#ccc" fill="none" x="60" y="20" width="676" height="260" x1="60" y1="210.66666666666669" x2="736" y2="210.66666666666669"></line><line stroke-dasharray="6 6" stroke="#ccc" fill="none" x="60" y="20" width="676" height="260" x1="60" y1="141.33333333333331" x2="736" y2="141.33333333333331"></line><line stroke-dasharray="6 6" stroke="#ccc" fill="none" x="60" y="20" width="676" height="260" x1="60" y1="20" x2="736" y2="20"></line></g></g><g class="recharts-layer recharts-cartesian-axis recharts-xAxis xAxis"><g class="recharts-cartesian-axis-ticks"><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="bottom" width="676" height="30" stroke="none" font-size="12" x="60" y="301" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" fill="rgb(54, 54, 54)"><tspan x="60" dy="0.71em">2023-1</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="bottom" width="676" height="30" stroke="none" font-size="12" x="114.08" y="301" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" fill="rgb(54, 54, 54)"><tspan x="114.08" dy="0.71em">2023-3</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="bottom" width="676" height="30" stroke="none" font-size="12" x="168.16" y="301" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" fill="rgb(54, 54, 54)"><tspan x="168.16" dy="0.71em">2023-5</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="bottom" width="676" height="30" stroke="none" font-size="12" x="222.24" y="301" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" fill="rgb(54, 54, 54)"><tspan x="222.24" dy="0.71em">2023-7</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="bottom" width="676" height="30" stroke="none" font-size="12" x="276.32" y="301" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" fill="rgb(54, 54, 54)"><tspan x="276.32" dy="0.71em">2023-9</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="bottom" width="676" height="30" stroke="none" font-size="12" x="330.4" y="301" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" fill="rgb(54, 54, 54)"><tspan x="330.4" dy="0.71em">2023-11</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="bottom" width="676" height="30" stroke="none" font-size="12" x="384.48" y="301" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" fill="rgb(54, 54, 54)"><tspan x="384.48" dy="0.71em">2024-1</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="bottom" width="676" height="30" stroke="none" font-size="12" x="438.56" y="301" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" fill="rgb(54, 54, 54)"><tspan x="438.56" dy="0.71em">2024-3</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="bottom" width="676" height="30" stroke="none" font-size="12" x="492.64" y="301" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" fill="rgb(54, 54, 54)"><tspan x="492.64" dy="0.71em">2024-5</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="bottom" width="676" height="30" stroke="none" font-size="12" x="546.72" y="301" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" fill="rgb(54, 54, 54)"><tspan x="546.72" dy="0.71em">2024-7</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="bottom" width="676" height="30" stroke="none" font-size="12" x="600.8" y="301" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" fill="rgb(54, 54, 54)"><tspan x="600.8" dy="0.71em">2024-9</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="bottom" width="676" height="30" stroke="none" font-size="12" x="654.88" y="301" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" fill="rgb(54, 54, 54)"><tspan x="654.88" dy="0.71em">2024-11</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="bottom" width="676" height="30" stroke="none" font-size="12" x="708.96" y="301" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="middle" fill="rgb(54, 54, 54)"><tspan x="708.96" dy="0.71em">2025-1</tspan></text></g></g></g><g class="recharts-layer recharts-cartesian-axis recharts-yAxis yAxis"><g class="recharts-cartesian-axis-ticks"><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="left" width="60" height="260" stroke="none" font-size="12" x="17" y="280" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="end" fill="rgb(54, 54, 54)"><tspan x="17" dy="0.355em">1.7K</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="left" width="60" height="260" stroke="none" font-size="12" x="17" y="210.66666666666669" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="end" fill="rgb(54, 54, 54)"><tspan x="17" dy="0.355em">2.1K</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="left" width="60" height="260" stroke="none" font-size="12" x="17" y="141.33333333333331" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="end" fill="rgb(54, 54, 54)"><tspan x="17" dy="0.355em">2.5K</tspan></text></g><g class="recharts-layer recharts-cartesian-axis-tick"><text orientation="left" width="60" height="260" stroke="none" font-size="12" x="17" y="20" class="recharts-text recharts-cartesian-axis-tick-value" text-anchor="end" fill="rgb(54, 54, 54)"><tspan x="17" dy="0.355em">3.2K</tspan></text></g></g></g><g class="recharts-layer recharts-line"><path stroke="#FF7100" fill="none" stroke-width="3" width="676" height="260" class="recharts-curve recharts-line-curve" d="M60,150L87.04,158.667L114.08,150L141.12,150L168.16,150L195.2,150L222.24,141.333L249.28,141.333L276.32,141.333L303.36,150L330.4,158.667L357.44,167.333L384.48,176L411.52,184.667L438.56,176L465.6,176L492.64,176L519.68,176L546.72,176L573.76,176L600.8,167.333L627.84,167.333L654.88,167.333L681.92,176L708.96,167.333L736,176"></path><g class="recharts-layer"></g></g></svg>
-                    </div>
-                </div>
-                <app-devider></app-devider>
-                <div class="education">
-                    <h2>מוסדות חינוך באזור</h2>
-                    <div class="education-types">
-                        <button routerLink="/not-found">יסודי</button>
-                        <button routerLink="/not-found">על יסודי</button>
-                    </div>
-                    <div class="gallery-container">
-                        <div class="gallery-container">
-                            <button class="arrow left-arrow" (click)="scrollLeft('gallery_1')"> > </button>
-                            <div class="gallery" #gallery_1>
-                                <div class="gallery-item" *ngFor="let item of galleryItems">
-                                    <h3>{{ item.title }}</h3>
-                                    <p>{{ item.description }}</p>
-                                </div>
-                            </div>
-                            <button class="arrow right-arrow" (click)="scrollRight('gallery_1')"> &lt; </button>
-                        </div>
-                    </div>
-                </div>
-                <app-devider></app-devider>
-                <div class="similar-ads">
-                    <h3>נכסים דומים למה שחיפשת</h3>
-                    <div class="gallery-container">
-                        <button class="arrow left-arrow" (click)="scrollLeft('gallery_2')"> > </button>
-                        <div class="gallery" #gallery_2>
-                            <div class="gallery-item" *ngFor="let item of similarAds">
-                                <app-small-ad [ad]="item"></app-small-ad>
-                            </div>
-                        </div>
-                        <button class="arrow right-arrow" (click)="scrollRight('gallery_2')"> &lt; </button>
-                    </div>
-                </div>
-            </div>
-            <div class="side-column">
-                <div class="price-and-contact">
-                    <div class="top-container">
-                        <div>3,000 ₪</div>
-                        <a href="">שמורת מגורים פרטית, מול הים ></a>
-                    </div>
-                    <app-devider></app-devider>
-                    <div class="bottom-container">
-                        <button routerLink="/not-found">
-                            <span><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" class="base_icon__O1Ckw desktop-only"><path d="M7.593 15.288c2.83 3.255 5.719 5.086 9.026 5.276a.75.75 0 00.277-.036c1.61-.529 2.387-1.206 3.133-2.726a.75.75 0 00.012-.635 7.747 7.747 0 00-4.098-3.999.75.75 0 00-.854.205l-.14.163c-.26.297-.394.432-.629.6l-.191.13-.06-.02c-1.402-.557-4.186-3.76-4.544-5.228l-.011-.059.052-.06a2.83 2.83 0 01.548-.492l.256-.172.162-.104a.75.75 0 00.322-.817 7.758 7.758 0 00-3.389-4.616.75.75 0 00-.632-.077c-1.609.53-2.385 1.205-3.134 2.724a.75.75 0 00-.075.27c-.272 3.301 1.14 6.418 3.969 9.673zm.869-1.291C6.137 11.237 4.978 8.659 5.1 6.03l.01-.151.047-.093c.447-.849.862-1.245 1.692-1.578l.113-.042.195.142a6.282 6.282 0 012.069 2.815l.02.061-.09.062a4.213 4.213 0 00-.706.65l-.283.323a.75.75 0 00-.18.474c-.041 2.131 4.074 6.865 6.19 7.12a.75.75 0 00.492-.112l.216-.14c.4-.26.62-.43.884-.702l.078-.082.056.028a6.274 6.274 0 012.499 2.44l.114.214-.058.106c-.444.775-.894 1.131-1.796 1.456l-.098.035.14.01c-2.833-.163-5.391-1.784-7.98-4.763l-.263-.307z" fill="currentColor"></path></svg></span>
-                            <p>הצגת מספר טלפון</p>
-                        </button>
-                        <button routerLink="/not-found">
-                            <span><svg width="1em" height="1em" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path fill-rule="evenodd" clip-rule="evenodd" d="M8.81 17.093V19.95a.02.02 0 00.036.012l.01-.012.931-1.134.524-.637 1.389-1.692a1 1 0 01.773-.365h3.018a4 4 0 004-4V8.956a4 4 0 00-4-4H7.956a4 4 0 00-4 4v3.282a3.884 3.884 0 003.884 3.884.97.97 0 01.97.97zm6.68-13.637H7.957a5.5 5.5 0 00-5.5 5.5v3.282a5.384 5.384 0 004.855 5.358v2.354c0 1.427 1.789 2.067 2.694.964l2.704-3.292h2.782a5.5 5.5 0 005.5-5.5V8.956a5.5 5.5 0 00-5.5-5.5zM6.605 9.093a.75.75 0 01.75-.75h7.865a.75.75 0 010 1.5H7.354a.75.75 0 01-.75-.75zm0 3.277a.75.75 0 01.75-.75h4.806a.75.75 0 010 1.5H7.354a.75.75 0 01-.75-.75z" fill="currentColor"></path></svg></span>
-                            <p>שליחת הודעה</p>
-                        </button>
-                    </div>
-                </div>
-                <div class="report-details"></div>
-                <div class="commercial-ad"></div>
-            </div>
-        </div>
+  <app-header></app-header>
+  <div class="main-content">
+    <div class="img-gallery-container">
+      <div class="img-gallery">
+        <img *ngFor="let image of ad?.images | slice: 0 : 3" [src]="image" alt="תמונת נכס" />
+      </div>
+      <div class="img-gallery-btns">
+        <button type="button" class="save-btn" routerLink="/not-found">
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            xmlns:xlink="http://www.w3.org/1999/xlink"
+            viewBox="0 0 24 24"
+            width="24"
+            height="24"
+            preserveAspectRatio="xMidYMid meet"
+            style="content-visibility: visible"
+          >
+            <defs>
+              <clipPath id="__lottie_element_2">
+                <rect width="24" height="24" x="0" y="0"></rect>
+              </clipPath>
+            </defs>
+            <g clip-path="url(#__lottie_element_2)">
+              <g transform="matrix(1,0,0,1,0,0)" opacity="1" style="display: block">
+                <g
+                  opacity="0"
+                  transform="matrix(1.0499999523162842,0,0,1.0499999523162842,3.0988564491271973,4.056392669677734)"
+                >
+                  <path
+                    fill="rgb(246,91,91)"
+                    fill-opacity="1"
+                    d=" M8.477259635925293,15.130680084228516 C8.178070068359375,15.130680084228516 7.918670177459717,15.044779777526855 7.679409980773926,14.899979591369629 C0.9973199963569641,10.799980163574219 2.220446049250313e-16,6.699999809265137 2.220446049250313e-16,4.5 C2.220446049250313e-16,2 2.0943799018859863,0 4.587699890136719,0 C6.2831501960754395,0 7.6209797859191895,1.0823800563812256 8.477259635925293,2 C9.256759643554688,1.1562600135803223 10.67136001586914,0 12.366860389709473,0 C14.860159873962402,0 16.954559326171875,2 16.954559326171875,4.5 C16.954559326171875,6.599999904632568 15.957260131835938,10.799980163574219 9.27515983581543,14.899979591369629 C8.942060470581055,15.087679862976074 8.789759635925293,15.126779556274414 8.477259635925293,15.130680084228516 C8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 C8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516"
+                  ></path>
+                </g>
+              </g>
+              <g transform="matrix(1,0,0,1,0,0)" opacity="1" style="display: block">
+                <g
+                  opacity="1"
+                  transform="matrix(0.20000000298023224,0,0,0.20000000298023224,10.304543495178223,10.486931800842285)"
+                >
+                  <path
+                    fill="rgb(246,91,91)"
+                    fill-opacity="0"
+                    d=" M8.477259635925293,15.130680084228516 C8.178070068359375,15.130680084228516 7.918670177459717,15.044779777526855 7.679409980773926,14.899979591369629 C0.9973199963569641,10.799980163574219 2.220446049250313e-16,6.699999809265137 2.220446049250313e-16,4.5 C2.220446049250313e-16,2 2.0943799018859863,0 4.587699890136719,0 C6.2831501960754395,0 7.6209797859191895,1.0823800563812256 8.477259635925293,2 C9.256759643554688,1.1562600135803223 10.67136001586914,0 12.366860389709473,0 C14.860159873962402,0 16.954559326171875,2 16.954559326171875,4.5 C16.954559326171875,6.599999904632568 15.957260131835938,10.799980163574219 9.27515983581543,14.899979591369629 C8.942060470581055,15.087679862976074 8.789759635925293,15.126779556274414 8.477259635925293,15.130680084228516 C8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 C8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516"
+                  ></path>
+                </g>
+              </g>
+              <g transform="matrix(1,0,0,1,0,0)" opacity="1" style="display: block">
+                <g
+                  opacity="1"
+                  transform="matrix(1.0499999523162842,0,0,1.0499999523162842,3.0988569259643555,4.056393623352051)"
+                >
+                  <path
+                    fill="rgb(54,54,54)"
+                    fill-opacity="1"
+                    d=" M8.477259635925293,15.130680084228516 C8.178070068359375,15.130680084228516 7.918670177459717,15.044779777526855 7.679409980773926,14.899979591369629 C0.9973199963569641,10.799980163574219 2.220446049250313e-16,6.699999809265137 2.220446049250313e-16,4.5 C2.220446049250313e-16,2 2.0943799018859863,0 4.587699890136719,0 C6.2831501960754395,0 7.6209797859191895,1.0823800563812256 8.477259635925293,2 C9.256759643554688,1.1562600135803223 10.67136001586914,0 12.366860389709473,0 C14.860159873962402,0 16.954559326171875,2 16.954559326171875,4.5 C16.954559326171875,6.599999904632568 15.957260131835938,10.799980163574219 9.27515983581543,14.899979591369629 C8.942060470581055,15.087679862976074 8.789759635925293,15.126779556274414 8.477259635925293,15.130680084228516 C8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 C8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 8.477259635925293,15.130680084228516 M4.587699890136719,1.5 C2.892240047454834,1.5 1.4959800243377686,2.9000000953674316 1.4959800243377686,4.5 C1.4959800243377686,6.300000190734863 2.3935799598693848,9.899979591369629 8.477259635925293,13.599980354309082 C14.560959815979004,9.899979591369629 15.4585599899292,6.300000190734863 15.4585599899292,4.5 C15.4585599899292,2.799999952316284 14.062259674072266,1.5 12.366860389709473,1.5 C10.67136001586914,1.5 9.336660385131836,3.275209903717041 9.07565975189209,3.5 C8.87615966796875,3.700000047683716 8.676759719848633,3.799999952316284 8.477259635925293,3.799999952316284 C8.262419700622559,3.7947399616241455 8.012419700622559,3.6775600910186768 7.878870010375977,3.5 C7.878870010375977,3.5 6.2831501960754395,1.5 4.587699890136719,1.5 C4.587699890136719,1.5 4.587699890136719,1.5 4.587699890136719,1.5 C4.587699890136719,1.5 4.587699890136719,1.5 4.587699890136719,1.5"
+                  ></path>
+                  <g opacity="1" transform="matrix(1,0,0,1,0,0)"></g>
+                  <g opacity="1" transform="matrix(1,0,0,1,0,0)"></g>
+                </g>
+              </g>
+            </g>
+          </svg>
+          <span>שמירה</span>
+        </button>
+        <button type="button" class="share-btn" routerLink="/not-found">
+          <svg
+            width="1em"
+            height="1em"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              fill-rule="evenodd"
+              clip-rule="evenodd"
+              d="M15 5.734a2 2 0 104 0 2 2 0 00-4 0zm2 3.5a3.495 3.495 0 01-2.807-1.409c-.819.557-1.77 1.2-2.719 1.843L9.242 11.18a3.49 3.49 0 01.191 2.004l2.04 1.382h.001c.95.643 1.9 1.286 2.719 1.843a3.5 3.5 0 11-.623 1.39c-.864-.588-1.9-1.289-2.937-1.99v-.001l-1.816-1.23a3.5 3.5 0 11-.425-4.634l2.24-1.517.001-.001c1.037-.702 2.073-1.403 2.937-1.991a3.5 3.5 0 113.43 2.8zm0 7.266a2 2 0 100 4 2 2 0 000-4zm-13-4a2 2 0 114 0 2 2 0 01-4 0z"
+              fill="currentColor"
+            ></path>
+          </svg>
+          <span>שיתוף</span>
+        </button>
+      </div>
     </div>
-    <div class="commercial-ads"></div>
-    <div class="footer"></div>
+    <div class="details-container">
+      <div class="main-column">
+        <div class="basic-details">
+          <h2>{{ ad?.street }} {{ ad?.houseNumber }}</h2>
+          <h3>
+            {{ ad?.type }}, {{ ad?.neighborhood }}, <span *ngIf="ad?.area">, {{ ad?.area }}</span>
+            {{ ad?.location }}
+          </h3>
+          <div class="property-summary-container">
+            <div class="property-summary">
+              <div class="property-summary-item">
+                <svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M4 20.67a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H4.75a.75.75 0 01-.75-.75z"
+                    fill="currentColor"
+                  ></path>
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M6.975 20.107V5.362c0-.698.56-1.264 1.25-1.264l7.55.007c.69 0 1.25.566 1.25 1.264v14.745h1.5V5.369c0-1.536-1.231-2.781-2.75-2.781l-7.55-.007c-1.52 0-2.75 1.245-2.75 2.78v14.746h1.5z"
+                    fill="currentColor"
+                  ></path>
+                  <path
+                    d="M15.75 13.448a1.184 1.184 0 11-2.367 0 1.184 1.184 0 012.367 0z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+                <span>{{ ad?.numOfRooms }} חדרים</span>
+              </div>
+              <div class="property-summary-item">
+                <svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M4.547 20.423h14.846a1 1 0 001-.987l.047-3.578a1 1 0 00-1-1.014h-3.635a1 1 0 01-1-1v-3.597a1 1 0 00-1-1h-3.608a1 1 0 01-1-1v-3.67a1 1 0 00-1-1h-3.65a1 1 0 00-1 1v14.846a1 1 0 001 1z"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  ></path>
+                </svg>
+                <span>{{ ad?.floor }} קומה</span>
+              </div>
+              <div class="property-summary-item">
+                <svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 25"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M5 21.5h13a3 3 0 003-3v-13a3 3 0 00-3-3H5a3 3 0 00-3 3v13a3 3 0 003 3zM5 20a1.5 1.5 0 01-1.5-1.5v-13A1.5 1.5 0 015 4h13a1.5 1.5 0 011.5 1.5v13A1.5 1.5 0 0118 20H5z"
+                    fill="currentColor"
+                  ></path>
+                  <path d="M3.5 10h17v1.5h-17V10z" fill="currentColor"></path>
+                  <path d="M8.5 21V11H10v10H8.5zM13.5 11V4H15v7h-1.5z" fill="currentColor"></path>
+                </svg>
+                <span>{{ ad?.totalSquareMeters }}</span>
+              </div>
+            </div>
+          </div>
+          <p>{{ ad?.propertyDescription }}</p>
+          <div class="link-to-map" routerLink="/not-found" style="cursor: pointer">
+            <svg
+              width="1em"
+              height="1em"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M9.25 9a2.75 2.75 0 115.5 0 2.75 2.75 0 01-5.5 0zM12 7.75a1.25 1.25 0 100 2.5 1.25 1.25 0 000-2.5z"
+                fill="currentColor"
+              ></path>
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M12 20.25c-.485.572-.485.572-.486.571l-.001-.001-.005-.004-.016-.014a10.867 10.867 0 01-.266-.237 26.393 26.393 0 01-2.944-3.202C6.692 15.309 5 12.43 5 9.403c0-1.834.74-3.591 2.054-4.885A7.05 7.05 0 0112 2.5a7.05 7.05 0 014.946 2.018 6.856 6.856 0 012.055 4.886c0 3.026-1.693 5.905-3.282 7.959a26.404 26.404 0 01-2.944 3.202 14.758 14.758 0 01-.267.237l-.015.014-.005.004-.001.001L12 20.25zM12 4a5.55 5.55 0 00-3.893 1.587A5.356 5.356 0 006.5 9.404c0 2.512 1.433 5.056 2.968 7.04A24.884 24.884 0 0012 19.238a24.887 24.887 0 002.532-2.792c1.536-1.985 2.969-4.529 2.969-7.041 0-1.43-.577-2.803-1.607-3.817A5.55 5.55 0 0012 4z"
+                fill="currentColor"
+              ></path>
+              <path d="M12 20.25l.486.572a.75.75 0 01-.972 0L12 20.25z" fill="currentColor"></path>
+            </svg>
+            <span>מפה</span>
+          </div>
+        </div>
+        <app-devider></app-devider>
+        <div class="more-details">
+          <div class="aditional-details">
+            <h2>פרטים נוספים</h2>
+            <ul class="additional-details-list">
+              <li>סוג העסקה<span>השכרה</span></li>
+              <li>
+                מצב הנכס <span>{{ ad?.condition }}</span>
+              </li>
+              <li>
+                מ״ר בנוי <span>{{ ad?.builtSquareMeters }}</span>
+              </li>
+              <li>
+                קומות בבניין <span>{{ ad?.totalFloors }}</span>
+              </li>
+              <li>
+                ועד בית [לחודש] <span>{{ ad?.houseCommitteeFee }}</span>
+              </li>
+              <li>
+                מספר תשלומים <span>{{ ad?.numOfPayments }}</span>
+              </li>
+              <li>
+                חניות <span>{{ ad?.parking }}</span>
+              </li>
+              <li>
+                תאריך כניסה
+                <span>{{ ad?.immediateEntry === 'כן' ? 'כניסה מידית' : ad?.entryDate }}</span>
+              </li>
+            </ul>
+          </div>
+          <div class="includes-with-property">
+            <h2>פרטים נוספים</h2>
+            <ul class="includes-list">
+              <li
+                [ngStyle]="{
+                  color: ad?.propertyCharacteristics?.includes('מעלית') ? '#333' : '#999',
+                }"
+              >
+                <svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M8 6.98a2.75 2.75 0 00-2.75 2.75v11c0 .414.336.75.75.75h6a.75.75 0 00.75-.75v-13a.75.75 0 00-.75-.75H8zM6.75 9.73c0-.691.56-1.25 1.25-1.25h3.25v11.5h-4.5V9.73z"
+                    fill="currentColor"
+                  ></path>
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M12 6.98a.75.75 0 00-.75.75v13c0 .414.336.75.75.75h6a.75.75 0 00.75-.75v-11A2.75 2.75 0 0016 6.98h-4zm.75 1.5H16c.69 0 1.25.559 1.25 1.25v10.25h-4.5V8.48zM17.088 3.793l-.007-.009-.037-.038-1.802-1.613a.536.536 0 00-.65-.043l-.01.006-.041.032-1.78 1.615a.483.483 0 00.003.724.536.536 0 00.652.043l.008-.006.042-.033 1.425-1.293 1.438 1.286c.2.179.51.178.71-.002a.482.482 0 00.049-.67z"
+                    fill="currentColor"
+                  ></path>
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M17.158 3.72l.007.009a.582.582 0 01-.06.807.635.635 0 01-.843.003l-1.37-1.227-1.364 1.238-.048.037-.009.006a.636.636 0 01-.773-.052.583.583 0 01-.004-.872l1.785-1.62.047-.036.01-.006a.636.636 0 01.773.052l1.807 1.618.042.043zm-2.267-.542l1.438 1.286c.2.179.51.178.71-.002a.482.482 0 00.049-.67l-.007-.008-.037-.038-1.802-1.613a.536.536 0 00-.65-.043l-.01.006-.041.032-1.78 1.615a.483.483 0 00.003.724.536.536 0 00.652.043l.008-.006.042-.033 1.425-1.293zM10.488 2.807l-.007.009-.037.038-1.802 1.613a.536.536 0 01-.65.043l-.01-.006-.041-.033-1.78-1.614a.483.483 0 01.003-.724.536.536 0 01.651-.043l.01.006.04.033 1.426 1.293L9.73 2.136c.2-.18.51-.178.71.002a.482.482 0 01.049.67z"
+                    fill="currentColor"
+                  ></path>
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M10.558 2.88l.007-.009a.582.582 0 00-.06-.807.635.635 0 00-.843-.003l-1.37 1.227L6.928 2.05l-.048-.037-.009-.006a.636.636 0 00-.773.052.583.583 0 00-.004.872L7.88 4.55l.047.036.01.006a.636.636 0 00.773-.052l1.807-1.618.042-.043zm-2.267.542L9.73 2.136c.2-.18.51-.178.71.002a.482.482 0 01.049.67l-.007.008-.037.038-1.802 1.613a.536.536 0 01-.65.043l-.01-.006-.041-.033-1.78-1.614a.483.483 0 01.003-.724.536.536 0 01.651-.043l.01.006.04.033 1.426 1.293z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+                מעלית
+              </li>
+              <li
+                [ngStyle]="{
+                  color: ad?.propertyCharacteristics?.includes('גישה לנכים') ? '#333' : '#999',
+                }"
+              >
+                <svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M9.473 5.818a.884.884 0 100-1.769.884.884 0 000 1.77zm0 1.684a2.569 2.569 0 100-5.137 2.569 2.569 0 000 5.137zM11.777 10.092c0-.465.377-.842.843-.842h3.282a.842.842 0 110 1.684H12.62a.842.842 0 01-.843-.842z"
+                    fill="currentColor"
+                  ></path>
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M9.51 14.346l-.914-6.957 1.67-.22.814 6.193 5.403-.229a.842.842 0 01.837.584l1.282 3.988h1.276a.842.842 0 110 1.684h-1.89a.842.842 0 01-.801-.584l-1.274-3.962-5.532.234a.842.842 0 01-.87-.731z"
+                    fill="currentColor"
+                  ></path>
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M8.048 10.606A.842.842 0 017.6 11.71c-.447.188-.636.302-.795.425-.122.094-.22.184-.368.32-.1.092-.223.206-.392.355a4.293 4.293 0 106.584 5.504c.471-.599.556-.863.824-1.703l.006-.017a.842.842 0 111.604.513l-.006.02c-.285.892-.444 1.39-1.104 2.228a5.977 5.977 0 11-9.127-7.708l.031-.035.036-.03c.113-.101.222-.2.326-.296.2-.184.386-.353.56-.486.315-.243.646-.423 1.166-.642a.842.842 0 011.103.448z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+                גישה לנכים
+              </li>
+              <li
+                [ngStyle]="{
+                  color: ad?.propertyCharacteristics?.includes('מזגן טורנדו') ? '#333' : '#999',
+                }"
+              >
+                <svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path d="M7.5 9a.5.5 0 000 1h9a.5.5 0 000-1h-9z" fill="currentColor"></path>
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M3.25 3A.75.75 0 014 2.25h16a.75.75 0 01.75.75v9a.75.75 0 01-.75.75H4a.75.75 0 01-.75-.75V3zm16 .75H4.75v7.5h14.5v-7.5z"
+                    fill="currentColor"
+                  ></path>
+                  <path
+                    d="M17.915 15.28a.75.75 0 01.511.93c-.078.27-.094.689.078 1.04.147.3.493.675 1.41.805a.75.75 0 01-.21 1.485c-1.322-.187-2.144-.81-2.547-1.63-.377-.769-.325-1.59-.171-2.12a.75.75 0 01.93-.51zM14.223 15.98a.75.75 0 00-1.44-.419c-.31 1.068-.138 2.434.407 3.697.552 1.28 1.521 2.543 2.924 3.385a.75.75 0 00.772-1.286c-1.097-.658-1.873-1.659-2.319-2.693-.453-1.05-.528-2.05-.344-2.685zM9.866 15.05a.75.75 0 00-.511.93c.184.635.109 1.633-.344 2.684-.446 1.034-1.222 2.035-2.32 2.693a.75.75 0 10.772 1.286c1.404-.842 2.373-2.105 2.925-3.385.544-1.263.717-2.63.407-3.697a.75.75 0 00-.929-.511zM4.002 18.046a.75.75 0 00-.004 1.5c.552 0 1.355-.176 1.99-.752.675-.613 1.047-1.576.86-2.899a.75.75 0 00-1.485.21c.13.917-.136 1.354-.383 1.578-.29.263-.696.363-.978.363z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+                מזגן טורנדו
+              </li>
+              <li
+                [ngStyle]="{
+                  color: ad?.propertyCharacteristics?.includes('דלתות רב-בריח') ? '#333' : '#999',
+                }"
+              >
+                <svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M4 20.67a.75.75 0 01.75-.75h14.5a.75.75 0 010 1.5H4.75a.75.75 0 01-.75-.75z"
+                    fill="currentColor"
+                  ></path>
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M6.975 20.107V5.362c0-.698.56-1.264 1.25-1.264l7.55.007c.69 0 1.25.566 1.25 1.264v14.745h1.5V5.369c0-1.536-1.231-2.781-2.75-2.781l-7.55-.007c-1.52 0-2.75 1.245-2.75 2.78v14.746h1.5z"
+                    fill="currentColor"
+                  ></path>
+                  <path
+                    d="M15.75 13.448a1.184 1.184 0 11-2.367 0 1.184 1.184 0 012.367 0z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+                דלתות רב-בריח
+              </li>
+              <li
+                [ngStyle]="{
+                  color: ad?.propertyCharacteristics?.includes('מיזוג') ? '#333' : '#999',
+                }"
+              >
+                <svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M13.108 3.736a.736.736 0 00-1.472 0v1.023l-.685-.685-.068-.06a.67.67 0 00-.88 1.008l1.633 1.632v2.94a.736.736 0 001.473 0v-2.94l1.632-1.632.06-.069a.67.67 0 00-.06-.879l-.069-.06a.67.67 0 00-.879.06l-.684.685V3.735zm6.977 4.736a.735.735 0 10-.736-1.274l-.805.464.19-.824a.67.67 0 00-.415-.777l-.087-.026a.67.67 0 00-.777.415l-.026.087-.471 2.04-2.688 1.55a.735.735 0 10.736 1.274l2.458-1.418 2.475.572a.67.67 0 00.389-1.28l-.088-.026-1.073-.248.918-.53zm-5.079 3.995l2.077 1.197 2.245-.601a.67.67 0 01.433 1.264l-.086.03-.95.254 1.36.785a.735.735 0 11-.736 1.274l-1.343-.775.247.924a.67.67 0 01-.387.79l-.086.03a.67.67 0 01-.791-.387l-.03-.086-.593-2.217-2.096-1.208a.735.735 0 11.736-1.274zm-1.898 1.806a.736.736 0 00-1.472 0v3.084L9.94 19.053a.67.67 0 00.879 1.008l.069-.06.748-.748v.879a.736.736 0 001.473 0v-.752l.62.621c.24.24.617.26.88.06l.068-.06a.67.67 0 00.06-.879l-.06-.069-1.569-1.568v-3.212zm-2.364-1.537a.735.735 0 01-.27 1.005l-2.353 1.357-.355 2.01a.67.67 0 01-1.329-.142l.01-.09.159-.904-1.21.698a.737.737 0 01-.737-1.274l1.164-.671-1.006-.178a.67.67 0 01-.554-.685l.01-.091a.67.67 0 01.686-.553l.09.01 2.58.455 2.11-1.216a.737.737 0 011.005.269zm-4.59-5.1l-.758-.438a.737.737 0 00-.737 1.274l.824.474-.986.265-.087.03a.67.67 0 00.433 1.265l2.283-.612 2.612 1.507a.737.737 0 00.737-1.274l-2.68-1.545-.583-2.18-.03-.086a.67.67 0 00-.79-.387l-.087.03a.67.67 0 00-.387.79l.237.886z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+                מיזוג
+              </li>
+              <li
+                [ngStyle]="{
+                  color: ad?.propertyCharacteristics?.includes('סורגים') ? '#333' : '#999',
+                }"
+              >
+                <svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M3.75 6.643A2.893 2.893 0 016.643 3.75h10.714a2.893 2.893 0 012.893 2.893v10.714a2.893 2.893 0 01-2.893 2.893H6.643a2.893 2.893 0 01-2.893-2.893V6.643zM6.643 5.25c-.77 0-1.393.624-1.393 1.393v10.714c0 .77.624 1.393 1.393 1.393h10.714c.77 0 1.393-.624 1.393-1.393V6.643c0-.77-.624-1.393-1.393-1.393H6.643z"
+                    fill="currentColor"
+                  ></path>
+                  <path d="M11.25 4.813h1.5v14.374h-1.5V4.813z" fill="currentColor"></path>
+                  <path d="M19.147 11.25v1.5H4.853v-1.5h14.294z" fill="currentColor"></path>
+                </svg>
+                סורגים
+              </li>
+              <li
+                [ngStyle]="{
+                  color: ad?.propertyCharacteristics?.includes('מחסן') ? '#333' : '#999',
+                }"
+              >
+                <svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M4.821 8.786a.75.75 0 01.75-.75H18.43a.75.75 0 01.75.75v8.571a2.893 2.893 0 01-2.893 2.893H7.714a2.893 2.893 0 01-2.893-2.893V8.786zm1.5.75v7.821c0 .77.624 1.393 1.393 1.393h8.572c.769 0 1.393-.624 1.393-1.393V9.536H6.32z"
+                    fill="currentColor"
+                  ></path>
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M9.107 12a.75.75 0 01.75-.75h4.286a.75.75 0 010 1.5H9.857a.75.75 0 01-.75-.75zM3.75 5.571c0-1.006.815-1.821 1.821-1.821H18.43c1.006 0 1.821.815 1.821 1.821v2.143a1.821 1.821 0 01-1.821 1.822H5.57A1.821 1.821 0 013.75 7.714V5.571zm1.821-.321a.321.321 0 00-.321.321v2.143c0 .178.144.322.321.322H18.43a.321.321 0 00.321-.322V5.571a.321.321 0 00-.321-.321H5.57z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+                מחסן
+              </li>
+              <li
+                [ngStyle]="{
+                  color: ad?.propertyCharacteristics?.includes('דוד שמש') ? '#333' : '#999',
+                }"
+              >
+                <svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M9.642 1.981a.75.75 0 01.654.739l-.006.101-.1.775a.75.75 0 01-1.495-.09l.007-.102.1-.775a.75.75 0 01.738-.654l.102.006zm4.307 2.283a.75.75 0 00-1.06.006l-.422.427-.072.084a.75.75 0 001.138.97l.422-.426.072-.085a.75.75 0 00-.078-.976zm-7.688 1.7c2.025-1.523 5.205-.845 6.08 1.247a.75.75 0 11-1.384.579c-.48-1.15-2.52-1.585-3.794-.627-1.1.827-1.243 2.22-.648 3.127l.082.115a.75.75 0 11-1.192.911c-1.17-1.53-.993-3.96.856-5.351zm13.905 4.716A2 2 0 0018.192 9H9.778a2 2 0 00-1.975 1.685l-1.434 9A2 2 0 008.344 22H19.65a2 2 0 001.974-2.32l-1.458-9zm-5.416-.18h3.442l.09.008a.5.5 0 01.403.412l.54 3.33H14.75V10.5zm-1.5 0H9.778a.5.5 0 00-.472.334l-.022.087-.53 3.33h4.496V10.5zm0 5.25H8.515l-.665 4.171a.5.5 0 00.404.571l.09.008h4.906v-4.75zm1.5 4.75h4.9a.499.499 0 00.5-.49l-.007-.09-.675-4.17H14.75v4.75zM4.455 2.954a.75.75 0 011.037.223l.392.607.054.098a.75.75 0 01-1.314.716l-.392-.607-.054-.098a.75.75 0 01.277-.94zM2.659 7.983a.75.75 0 01-.102-1.493l.102-.007h.707a.75.75 0 01.102 1.493l-.102.007h-.707zm-.34 3.646a.75.75 0 00.98.407l.6-.248.09-.045a.75.75 0 00-.664-1.34l-.599.247-.091.045a.75.75 0 00-.316.934z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+                דוד שמש
+              </li>
+              <li
+                [ngStyle]="{
+                  color: ad?.propertyCharacteristics?.includes('משופצת') ? '#333' : '#999',
+                }"
+              >
+                <svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M4.125 3.658c0-.966.783-1.75 1.75-1.75h10.027c.967 0 1.75.784 1.75 1.75v1.29h.973c.69 0 1.25.56 1.25 1.25v4.857c0 .69-.56 1.25-1.25 1.25h-5.75v1.643h.75a.75.75 0 01.75.75v6c0 .23-.104.437-.267.575-.31.492-.858.819-1.482.819h-1a1.749 1.749 0 01-1.482-.819.748.748 0 01-.269-.575v-6a.75.75 0 01.75-.75h.75v-1.893c0-.69.56-1.25 1.25-1.25h5.75V6.449h-.723v1.29a1.75 1.75 0 01-1.75 1.75H5.875a1.75 1.75 0 01-1.75-1.75v-4.08zm1.75-.25a.25.25 0 00-.25.25v4.08c0 .138.112.25.25.25h10.027a.25.25 0 00.25-.25v-4.08a.25.25 0 00-.25-.25H5.875zm5.5 12.29v4.25h1.5v-4.265a.25.25 0 00-.25-.235h-1a.25.25 0 00-.25.25z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+                משופצת
+              </li>
+              <li
+                [ngStyle]="{
+                  color: ad?.propertyCharacteristics?.includes('ממ״ד') ? '#333' : '#999',
+                }"
+              >
+                <svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    d="M17.265 3.712l-5.012-1.671a.8.8 0 00-.506 0L6.735 3.712A3.994 3.994 0 004 7.507V11.6c0 6.05 7.36 9.392 7.675 9.531a.799.799 0 00.65 0c.315-.139 7.675-3.48 7.675-9.53V7.506a3.994 3.994 0 00-2.735-3.795zM18.4 11.6c0 4.364-5.055 7.227-6.4 7.912-1.346-.683-6.4-3.537-6.4-7.912V7.507A2.4 2.4 0 017.242 5.23L12 3.643l4.758 1.587A2.4 2.4 0 0118.4 7.507V11.6z"
+                    fill="currentColor"
+                  ></path>
+                  <path
+                    d="M14.64 8.64L11.29 12l-1.796-1.872a.801.801 0 10-1.152 1.11l1.844 1.92a1.498 1.498 0 001.076.48h.027a1.498 1.498 0 001.068-.443l3.417-3.418a.801.801 0 00-.259-1.31.803.803 0 00-.875.173z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+                ממ"ד
+              </li>
+              <li
+                [ngStyle]="{
+                  color: ad?.propertyCharacteristics?.includes('מרפסת') ? '#333' : '#999',
+                }"
+              >
+                <svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M6.25 6.75A2.75 2.75 0 019 4h6a2.75 2.75 0 012.75 2.75v4.5H20a.75.75 0 010 1.5h-1.25v5.5H20a.75.75 0 010 1.5H4a.75.75 0 010-1.5h1.25v-5.5H4a.75.75 0 010-1.5h2.25v-4.5zm.5 6v5.5h2.5v-5.5h-2.5zm4 0v5.5h2.5v-5.5h-2.5zm4 0v5.5h2.5v-5.5h-2.5zM9 5.5c-.69 0-1.25.56-1.25 1.25V11h8.5V6.75c0-.69-.56-1.25-1.25-1.25H9z"
+                    fill="currentColor"
+                  ></path>
+                </svg>
+                מרפסת
+              </li>
+            </ul>
+          </div>
+        </div>
+        <app-devider></app-devider>
+        <div class="electric-providers">
+          <h4>
+            ספקי חשמל ביתי
+            <svg
+              width="1em"
+              height="1em"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M11.9 8a.75.75 0 100-1.5.75.75 0 000 1.5zM11.95 16.75a.75.75 0 00.743-.648L12.7 16v-6a.75.75 0 00-1.493-.102L11.2 10v6c0 .414.336.75.75.75z"
+                fill="currentColor"
+              ></path>
+              <path
+                fill-rule="evenodd"
+                clip-rule="evenodd"
+                d="M12 21.75c5.523 0 10-4.477 10-10s-4.477-10-10-10-10 4.477-10 10 4.477 10 10 10zm0-1.5a8.5 8.5 0 110-17 8.5 8.5 0 010 17z"
+                fill="currentColor"
+              ></path>
+            </svg>
+          </h4>
+          <button type="button">
+            <div class="hot-icon">
+              <img
+                alt="לוגו הוט אנרג׳י"
+                loading="lazy"
+                width="36"
+                height="36"
+                decoding="async"
+                data-nimg="1"
+                style="color: transparent"
+                src="https://assets.yad2.co.il/y2_frontend/apps/realestate/item/hot-energy.svg"
+              />
+            </div>
+            <p>הוט אנרג׳י</p>
+            <div class="arrow-icon">
+              <svg
+                width="1em"
+                height="1em"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+                class="smart-power-suppliers_chevronIcon___aoEH"
+              >
+                <path
+                  d="M15.014 17.884a.75.75 0 01-.98 1.13l-.084-.073-6.137-6.18a.75.75 0 01-.069-.977l.073-.083 6.145-6.103a.75.75 0 011.13.98l-.073.085-5.613 5.573 5.608 5.648z"
+                  fill="currentColor"
+                ></path>
+              </svg>
+            </div>
+          </button>
+        </div>
+        <app-devider></app-devider>
+        <div class="neighborhood-info">
+          <h2>מידע על השכונה</h2>
+          <h3>מבוסס על 851 מדרגים</h3>
+          <ul class="charactarictics">
+            <li>
+              <div>
+                <div>בילוי ופנאי</div>
+                <div class="score">6.1</div>
+              </div>
+              <meter value="6.1" min="0" max="10"></meter>
+            </li>
+            <li>
+              <div>
+                <div>גני ילדים</div>
+                <div class="score">7.1</div>
+              </div>
+              <meter value="7.1" min="0" max="10"></meter>
+            </li>
+            <li>
+              <div>
+                <div>צביון דתי</div>
+                <div class="score">5.7</div>
+              </div>
+              <meter value="5.7" min="0" max="10"></meter>
+            </li>
+            <li>
+              <div>
+                <div>גינות ופארקים</div>
+                <div class="score">7.8</div>
+              </div>
+              <meter value="7.8" min="0" max="10"></meter>
+            </li>
+            <li>
+              <div>
+                <div>ניקיון ותחזוקה</div>
+                <div class="score">7.8</div>
+              </div>
+              <meter value="7.8" min="0" max="10"></meter>
+            </li>
+            <li>
+              <div>
+                <div>התניידות ותחבורה</div>
+                <div class="score">7.4</div>
+              </div>
+              <meter value="7.4" min="0" max="10"></meter>
+            </li>
+            <li>
+              <div>
+                <div>רעש / שקט</div>
+                <div class="score">7.7</div>
+              </div>
+              <meter value="7.7" min="0" max="10"></meter>
+            </li>
+            <li>
+              <div>
+                <div>ביטחון אישי</div>
+                <div class="score">7.8</div>
+              </div>
+              <meter value="7.8" min="0" max="10"></meter>
+            </li>
+            <li>
+              <div>
+                <div>קהילתיות</div>
+                <div class="score">5.9</div>
+              </div>
+              <meter value="5.9" min="0" max="10"></meter>
+            </li>
+            <li>
+              <div>
+                <div>קניות וסידורים</div>
+                <div class="score">4.6</div>
+              </div>
+              <meter value="4.6" min="0" max="10"></meter>
+            </li>
+          </ul>
+        </div>
+        <div class="add-opinion">
+          <div class="right-container">
+            <div class="building-icon">
+              <img
+                alt='נדל"ן'
+                loading="lazy"
+                width="52"
+                height="52"
+                decoding="async"
+                data-nimg="1"
+                src="https://assets.yad2.co.il/mango/illustrations/minispot/realestate.svg"
+                style="color: transparent"
+              />
+            </div>
+            <h3>הוסיפו חוות דעת על השכונה</h3>
+            <p>מה מאפיין את השכונה? האם זאת שכונה שטוב לגור בה?</p>
+          </div>
+          <div class="left-container">
+            <button type="button">למענה על השאלון</button>
+          </div>
+        </div>
+        <app-devider></app-devider>
+        <div class="value-history">
+          <h2>היסטוריית שווי הנכס</h2>
+          <div class="graph">
+            <svg
+              class="recharts-surface"
+              width="736"
+              height="330"
+              viewBox="0 0 736 330"
+              style="width: 100%; height: 100%"
+            >
+              <title></title>
+              <desc></desc>
+              <defs>
+                <clipPath id="recharts1-clip">
+                  <rect x="60" y="20" height="260" width="676"></rect>
+                </clipPath>
+              </defs>
+              <g class="recharts-cartesian-grid">
+                <g class="recharts-cartesian-grid-horizontal">
+                  <line
+                    stroke-dasharray="6 6"
+                    stroke="#ccc"
+                    fill="none"
+                    x="60"
+                    y="20"
+                    width="676"
+                    height="260"
+                    x1="60"
+                    y1="280"
+                    x2="736"
+                    y2="280"
+                  ></line>
+                  <line
+                    stroke-dasharray="6 6"
+                    stroke="#ccc"
+                    fill="none"
+                    x="60"
+                    y="20"
+                    width="676"
+                    height="260"
+                    x1="60"
+                    y1="210.66666666666669"
+                    x2="736"
+                    y2="210.66666666666669"
+                  ></line>
+                  <line
+                    stroke-dasharray="6 6"
+                    stroke="#ccc"
+                    fill="none"
+                    x="60"
+                    y="20"
+                    width="676"
+                    height="260"
+                    x1="60"
+                    y1="141.33333333333331"
+                    x2="736"
+                    y2="141.33333333333331"
+                  ></line>
+                  <line
+                    stroke-dasharray="6 6"
+                    stroke="#ccc"
+                    fill="none"
+                    x="60"
+                    y="20"
+                    width="676"
+                    height="260"
+                    x1="60"
+                    y1="20"
+                    x2="736"
+                    y2="20"
+                  ></line>
+                </g>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis recharts-xAxis xAxis">
+                <g class="recharts-cartesian-axis-ticks">
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="bottom"
+                      width="676"
+                      height="30"
+                      stroke="none"
+                      font-size="12"
+                      x="60"
+                      y="301"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="60" dy="0.71em">2023-1</tspan>
+                    </text>
+                  </g>
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="bottom"
+                      width="676"
+                      height="30"
+                      stroke="none"
+                      font-size="12"
+                      x="114.08"
+                      y="301"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="114.08" dy="0.71em">2023-3</tspan>
+                    </text>
+                  </g>
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="bottom"
+                      width="676"
+                      height="30"
+                      stroke="none"
+                      font-size="12"
+                      x="168.16"
+                      y="301"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="168.16" dy="0.71em">2023-5</tspan>
+                    </text>
+                  </g>
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="bottom"
+                      width="676"
+                      height="30"
+                      stroke="none"
+                      font-size="12"
+                      x="222.24"
+                      y="301"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="222.24" dy="0.71em">2023-7</tspan>
+                    </text>
+                  </g>
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="bottom"
+                      width="676"
+                      height="30"
+                      stroke="none"
+                      font-size="12"
+                      x="276.32"
+                      y="301"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="276.32" dy="0.71em">2023-9</tspan>
+                    </text>
+                  </g>
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="bottom"
+                      width="676"
+                      height="30"
+                      stroke="none"
+                      font-size="12"
+                      x="330.4"
+                      y="301"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="330.4" dy="0.71em">2023-11</tspan>
+                    </text>
+                  </g>
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="bottom"
+                      width="676"
+                      height="30"
+                      stroke="none"
+                      font-size="12"
+                      x="384.48"
+                      y="301"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="384.48" dy="0.71em">2024-1</tspan>
+                    </text>
+                  </g>
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="bottom"
+                      width="676"
+                      height="30"
+                      stroke="none"
+                      font-size="12"
+                      x="438.56"
+                      y="301"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="438.56" dy="0.71em">2024-3</tspan>
+                    </text>
+                  </g>
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="bottom"
+                      width="676"
+                      height="30"
+                      stroke="none"
+                      font-size="12"
+                      x="492.64"
+                      y="301"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="492.64" dy="0.71em">2024-5</tspan>
+                    </text>
+                  </g>
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="bottom"
+                      width="676"
+                      height="30"
+                      stroke="none"
+                      font-size="12"
+                      x="546.72"
+                      y="301"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="546.72" dy="0.71em">2024-7</tspan>
+                    </text>
+                  </g>
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="bottom"
+                      width="676"
+                      height="30"
+                      stroke="none"
+                      font-size="12"
+                      x="600.8"
+                      y="301"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="600.8" dy="0.71em">2024-9</tspan>
+                    </text>
+                  </g>
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="bottom"
+                      width="676"
+                      height="30"
+                      stroke="none"
+                      font-size="12"
+                      x="654.88"
+                      y="301"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="654.88" dy="0.71em">2024-11</tspan>
+                    </text>
+                  </g>
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="bottom"
+                      width="676"
+                      height="30"
+                      stroke="none"
+                      font-size="12"
+                      x="708.96"
+                      y="301"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="middle"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="708.96" dy="0.71em">2025-1</tspan>
+                    </text>
+                  </g>
+                </g>
+              </g>
+              <g class="recharts-layer recharts-cartesian-axis recharts-yAxis yAxis">
+                <g class="recharts-cartesian-axis-ticks">
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="left"
+                      width="60"
+                      height="260"
+                      stroke="none"
+                      font-size="12"
+                      x="17"
+                      y="280"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="17" dy="0.355em">1.7K</tspan>
+                    </text>
+                  </g>
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="left"
+                      width="60"
+                      height="260"
+                      stroke="none"
+                      font-size="12"
+                      x="17"
+                      y="210.66666666666669"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="17" dy="0.355em">2.1K</tspan>
+                    </text>
+                  </g>
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="left"
+                      width="60"
+                      height="260"
+                      stroke="none"
+                      font-size="12"
+                      x="17"
+                      y="141.33333333333331"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="17" dy="0.355em">2.5K</tspan>
+                    </text>
+                  </g>
+                  <g class="recharts-layer recharts-cartesian-axis-tick">
+                    <text
+                      orientation="left"
+                      width="60"
+                      height="260"
+                      stroke="none"
+                      font-size="12"
+                      x="17"
+                      y="20"
+                      class="recharts-text recharts-cartesian-axis-tick-value"
+                      text-anchor="end"
+                      fill="rgb(54, 54, 54)"
+                    >
+                      <tspan x="17" dy="0.355em">3.2K</tspan>
+                    </text>
+                  </g>
+                </g>
+              </g>
+              <g class="recharts-layer recharts-line">
+                <path
+                  stroke="#FF7100"
+                  fill="none"
+                  stroke-width="3"
+                  width="676"
+                  height="260"
+                  class="recharts-curve recharts-line-curve"
+                  d="M60,150L87.04,158.667L114.08,150L141.12,150L168.16,150L195.2,150L222.24,141.333L249.28,141.333L276.32,141.333L303.36,150L330.4,158.667L357.44,167.333L384.48,176L411.52,184.667L438.56,176L465.6,176L492.64,176L519.68,176L546.72,176L573.76,176L600.8,167.333L627.84,167.333L654.88,167.333L681.92,176L708.96,167.333L736,176"
+                ></path>
+                <g class="recharts-layer"></g>
+              </g>
+            </svg>
+          </div>
+        </div>
+        <app-devider></app-devider>
+        <div class="education">
+          <h2>מוסדות חינוך באזור</h2>
+          <div class="education-types">
+            <button routerLink="/not-found">יסודי</button>
+            <button routerLink="/not-found">על יסודי</button>
+          </div>
+          <div class="gallery-container">
+            <div class="gallery-container">
+              <button class="arrow left-arrow" (click)="scrollLeft('gallery_1')">></button>
+              <div class="gallery" #gallery_1>
+                <div class="gallery-item" *ngFor="let item of galleryItems">
+                  <h3>{{ item.title }}</h3>
+                  <p>{{ item.description }}</p>
+                </div>
+              </div>
+              <button class="arrow right-arrow" (click)="scrollRight('gallery_1')">&lt;</button>
+            </div>
+          </div>
+        </div>
+        <app-devider></app-devider>
+        <div class="similar-ads">
+          <h3>נכסים דומים למה שחיפשת</h3>
+          <div class="gallery-container">
+            <button class="arrow left-arrow" (click)="scrollLeft('gallery_2')">></button>
+            <div class="gallery" #gallery_2>
+              <div class="gallery-item" *ngFor="let item of similarAds">
+                <app-small-ad [ad]="item"></app-small-ad>
+              </div>
+            </div>
+            <button class="arrow right-arrow" (click)="scrollRight('gallery_2')">&lt;</button>
+          </div>
+        </div>
+      </div>
+      <div class="side-column">
+        <div class="price-and-contact">
+          <div class="top-container">
+            <div>3,000 ₪</div>
+            <a href="">שמורת מגורים פרטית, מול הים ></a>
+          </div>
+          <app-devider></app-devider>
+          <div class="bottom-container">
+            <button routerLink="/not-found">
+              <span
+                ><svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  class="base_icon__O1Ckw desktop-only"
+                >
+                  <path
+                    d="M7.593 15.288c2.83 3.255 5.719 5.086 9.026 5.276a.75.75 0 00.277-.036c1.61-.529 2.387-1.206 3.133-2.726a.75.75 0 00.012-.635 7.747 7.747 0 00-4.098-3.999.75.75 0 00-.854.205l-.14.163c-.26.297-.394.432-.629.6l-.191.13-.06-.02c-1.402-.557-4.186-3.76-4.544-5.228l-.011-.059.052-.06a2.83 2.83 0 01.548-.492l.256-.172.162-.104a.75.75 0 00.322-.817 7.758 7.758 0 00-3.389-4.616.75.75 0 00-.632-.077c-1.609.53-2.385 1.205-3.134 2.724a.75.75 0 00-.075.27c-.272 3.301 1.14 6.418 3.969 9.673zm.869-1.291C6.137 11.237 4.978 8.659 5.1 6.03l.01-.151.047-.093c.447-.849.862-1.245 1.692-1.578l.113-.042.195.142a6.282 6.282 0 012.069 2.815l.02.061-.09.062a4.213 4.213 0 00-.706.65l-.283.323a.75.75 0 00-.18.474c-.041 2.131 4.074 6.865 6.19 7.12a.75.75 0 00.492-.112l.216-.14c.4-.26.62-.43.884-.702l.078-.082.056.028a6.274 6.274 0 012.499 2.44l.114.214-.058.106c-.444.775-.894 1.131-1.796 1.456l-.098.035.14.01c-2.833-.163-5.391-1.784-7.98-4.763l-.263-.307z"
+                    fill="currentColor"
+                  ></path></svg
+              ></span>
+              <p>הצגת מספר טלפון</p>
+            </button>
+            <button routerLink="/not-found">
+              <span
+                ><svg
+                  width="1em"
+                  height="1em"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <path
+                    fill-rule="evenodd"
+                    clip-rule="evenodd"
+                    d="M8.81 17.093V19.95a.02.02 0 00.036.012l.01-.012.931-1.134.524-.637 1.389-1.692a1 1 0 01.773-.365h3.018a4 4 0 004-4V8.956a4 4 0 00-4-4H7.956a4 4 0 00-4 4v3.282a3.884 3.884 0 003.884 3.884.97.97 0 01.97.97zm6.68-13.637H7.957a5.5 5.5 0 00-5.5 5.5v3.282a5.384 5.384 0 004.855 5.358v2.354c0 1.427 1.789 2.067 2.694.964l2.704-3.292h2.782a5.5 5.5 0 005.5-5.5V8.956a5.5 5.5 0 00-5.5-5.5zM6.605 9.093a.75.75 0 01.75-.75h7.865a.75.75 0 010 1.5H7.354a.75.75 0 01-.75-.75zm0 3.277a.75.75 0 01.75-.75h4.806a.75.75 0 010 1.5H7.354a.75.75 0 01-.75-.75z"
+                    fill="currentColor"
+                  ></path></svg
+              ></span>
+              <p>שליחת הודעה</p>
+            </button>
+          </div>
+        </div>
+        <div class="report-details"></div>
+        <div class="commercial-ad"></div>
+      </div>
+    </div>
+  </div>
+  <div class="commercial-ads"></div>
+  <div class="footer"></div>
 </div>

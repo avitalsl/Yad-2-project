@@ -5,41 +5,45 @@ import { User } from '../../models/user.model';
 import { Router } from '@angular/router';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class UserService {
-  isLoggedInSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(true); 
+  isLoggedInSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(true);
   isLoggedIn = this.isLoggedInSubject.asObservable();
-  loggedInUser: User | any = {}
+  loggedInUser: User | null = null;
 
-  constructor(private dataService: DataService, private router: Router) { }
-  
+  constructor(
+    private dataService: DataService,
+    private router: Router
+  ) {}
+
   setLoggedIn(value: boolean) {
-    this.isLoggedInSubject.next(value)
+    this.isLoggedInSubject.next(value);
   }
 
   getSubscribedUsers(): Observable<User[]> {
-    return this.dataService.getSubscribedUsers()
+    return this.dataService.getSubscribedUsers();
   }
 
   addSubscribedUser(user: User): void {
-    const currentUsers = this.dataService.subscribedUsersSubject.getValue()
-    this.dataService.updateSubscribedUsers([...currentUsers, user])
+    const currentUsers = this.dataService.subscribedUsersSubject.getValue();
+    this.dataService.updateSubscribedUsers([...currentUsers, user]);
   }
 
   isUserSubscribed(user: User): boolean {
-    const currentUsers = this.dataService.subscribedUsersSubject.getValue()
-    return currentUsers.some(u => u.mail === user.mail && u.password === user.password)
+    const currentUsers = this.dataService.subscribedUsersSubject.getValue();
+    return currentUsers.some((u) => u.mail === user.mail && u.password === user.password);
   }
 
   logInUser(user: User): void {
-    this.loggedInUser = user
-    this.setLoggedIn(true)
-    this.router.navigate(['/personal-page'])
+    this.loggedInUser = user;
+    this.setLoggedIn(true);
+    this.router.navigate(['/personal-page']);
   }
 
   logOutUser(): void {
-    this.loggedInUser = {}
-    this.setLoggedIn(false)
-    this.router.navigate(['/login-page'])
-  }}
+    this.loggedInUser = null;
+    this.setLoggedIn(false);
+    this.router.navigate(['/login-page']);
+  }
+}

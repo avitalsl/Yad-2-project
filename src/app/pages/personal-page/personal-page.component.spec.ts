@@ -8,10 +8,9 @@ describe('PersonalPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [PersonalPageComponent]
-    })
-    .compileComponents();
-    
+      declarations: [PersonalPageComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(PersonalPageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

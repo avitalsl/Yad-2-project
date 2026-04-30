@@ -27,32 +27,24 @@ import { LogoComponent } from './components/logo/logo.component';
     DeviderComponent,
     ModalComponent,
     SmallAdComponent,
-    LogoComponent
+    LogoComponent,
   ],
-  imports: [
-    CommonModule,
-    ReactiveFormsModule,
-    FormsModule,
-    RouterModule
-  ],
+  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterModule],
   exports: [
     // Modules
     CommonModule,
     ReactiveFormsModule,
     FormsModule,
     RouterModule,
-    
+
     // Components
     ButtonComponent,
     DropdownComponent,
     DeviderComponent,
     ModalComponent,
     SmallAdComponent,
-    LogoComponent
+    LogoComponent,
   ],
-  providers: [
-    DropdownService,
-    FormsService
-  ]
+  providers: [DropdownService, FormsService],
 })
-export class SharedModule { }
+export class SharedModule {}

@@ -1,61 +1,61 @@
 .main-content {
-    display: grid;
-    grid-template-columns: 800px auto;
-    height: calc(100vh - var(--header-height, 120px) - var(--search-bar-height, 80px));
-    overflow: hidden;
+  display: grid;
+  grid-template-columns: 800px auto;
+  height: calc(100vh - var(--header-height, 120px) - var(--search-bar-height, 80px));
+  overflow: hidden;
 }
 
 // Mobile responsive design - hide map and center search results
 @media (max-width: 880px) {
-    .main-content {
-        grid-template-columns: 1fr;
-        justify-content: center;
-    }
-    
-    .left-container {
-        display: none;
-    }
-    
-    .right-container { 
-        width: 100%;
-        max-width: 100%;
-        padding: 0 10px;
-    }
-    
-    // Completely hide the map on mobile devices
-    .map {
-        display: none !important;
-    }
+  .main-content {
+    grid-template-columns: 1fr;
+    justify-content: center;
+  }
+
+  .left-container {
+    display: none;
+  }
+
+  .right-container {
+    width: 100%;
+    max-width: 100%;
+    padding: 0 10px;
+  }
+
+  // Completely hide the map on mobile devices
+  .map {
+    display: none !important;
+  }
 }
 
 .right-container {
-    overflow-y: auto;
-    height: 100%;
-    padding-right: 8px; // Add some padding for scrollbar
+  overflow-y: auto;
+  height: 100%;
+  padding-right: 8px; // Add some padding for scrollbar
 }
 
 .left-container {
-    position: sticky;
-    top: 0;
-    height: 100%;
+  position: sticky;
+  top: 0;
+  height: 100%;
 }
 
 .right-container-title {
-    margin-top: 0;
-    padding: 1rem;
-    font-size: 1.5rem;
-    font-weight: bold;
-    padding-top: 2.5rem;
+  margin-top: 0;
+  padding: 1rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  padding-top: 2.5rem;
 }
 
 .new-projects {
-    display: grid;
-    grid-template-rows: 1fr 7fr;
+  display: grid;
+  grid-template-rows: 1fr 7fr;
 }
 
 .new-project-ads {
-    display: flex;
-    justify-content: space-evenly;
+  display: flex;
+  justify-content: space-evenly;
 
   .project-ad {
     display: flex;
@@ -67,7 +67,7 @@
 
       img {
         display: block;
-        width: 13rem; 
+        width: 13rem;
         height: 9rem;
         object-fit: cover;
       }
@@ -86,102 +86,101 @@
 }
 
 .new-projects-title {
-    display: grid;
-    grid-template-columns: 0.4fr 1fr 3fr 0.8fr 0.1fr;
-    padding-right: 2rem;
-    padding-left: 2rem;
-    font-size: 1rem;
+  display: grid;
+  grid-template-columns: 0.4fr 1fr 3fr 0.8fr 0.1fr;
+  padding-right: 2rem;
+  padding-left: 2rem;
+  font-size: 1rem;
 }
 
 .small-arrow {
-    padding-top: 0.1rem;
+  padding-top: 0.1rem;
 }
 
 .empty-cell {
-    background-color: transparent;
-    border: none;
+  background-color: transparent;
+  border: none;
 }
 
 .project-ads {
-    display: flex;
+  display: flex;
 }
 
 /* Project card styles have been moved to the new-project-card component */
 
 .sort-options {
-    display: grid;
-    grid-template-columns: 1fr 4fr 0.5fr auto 0.1fr;
-    padding-right: 2rem;
-    padding-left: 2rem;
-    font-size: 1rem;
-    margin-top: 1.5rem;
-    margin-bottom: 1rem;
-    color: rgb(163, 162, 162);
-    position: relative;
+  display: grid;
+  grid-template-columns: 1fr 4fr 0.5fr auto 0.1fr;
+  padding-right: 2rem;
+  padding-left: 2rem;
+  font-size: 1rem;
+  margin-top: 1.5rem;
+  margin-bottom: 1rem;
+  color: rgb(163, 162, 162);
+  position: relative;
 }
 
 .sort-by {
-    padding-top: 0.09rem;
+  padding-top: 0.09rem;
 }
 
 .dropdown-sort {
-    cursor: pointer;
-    padding: 0.09rem;
-    background-color: white;
-    text-align: center;
-    border: none;
-    color: black;
+  cursor: pointer;
+  padding: 0.09rem;
+  background-color: white;
+  text-align: center;
+  border: none;
+  color: black;
 }
 
-
 .dropdown-options {
-    background-color: white;
-    position: absolute;
-    left: 0;
-    top: 1.5rem;
-    z-index: 1000;
-    width: 13rem;
-    color: black;
-    box-shadow: 0 2px 8px rgba(54, 54, 54, 0.2);
-    border-radius: 10%;
-    display: flex;
-    flex-direction: column;
+  background-color: white;
+  position: absolute;
+  left: 0;
+  top: 1.5rem;
+  z-index: 1000;
+  width: 13rem;
+  color: black;
+  box-shadow: 0 2px 8px rgba(54, 54, 54, 0.2);
+  border-radius: 10%;
+  display: flex;
+  flex-direction: column;
 }
 
 .option-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 10px;
-    cursor: pointer;
-    height: 3rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  cursor: pointer;
+  height: 3rem;
 }
 
 .option-item:hover {
-    background-color: #f0f0f0;
+  background-color: #f0f0f0;
 }
 
 .checked {
-    color: green;
+  color: green;
 }
 
 .left-container {
-    display: grid;
+  display: grid;
 }
 
 .ad-container {
-    display: flex;
+  display: flex;
 }
 
 .ad-details {
-    box-shadow: 0 2px 8px rgba(54, 54, 54, 0.2);
-    border-bottom-left-radius: 10px;
-    border-bottom-right-radius: 10px;
-    width: 13rem;
-    display: flex;
-    flex-direction: column;
-    padding: 0.5rem;
-    flex-grow: 1;
+  box-shadow: 0 2px 8px rgba(54, 54, 54, 0.2);
+  border-bottom-left-radius: 10px;
+  border-bottom-right-radius: 10px;
+  width: 13rem;
+  display: flex;
+  flex-direction: column;
+  padding: 0.5rem;
+  flex-grow: 1;
 }
 
 .map {

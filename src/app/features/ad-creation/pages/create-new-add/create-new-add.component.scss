@@ -1,65 +1,64 @@
 .page-container {
-    // height: 95%;
-    width: 100%;
-    margin: 0 auto;
-    padding: 20px;
-    overflow-y: auto;
-    background-color: rgb(248, 248, 248);
+  // height: 95%;
+  width: 100%;
+  margin: 0 auto;
+  padding: 20px;
+  overflow-y: auto;
+  background-color: rgb(248, 248, 248);
 }
 
 .steps-container {
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10px;
-    padding: 20px;
-    background-color: rgb(248, 248, 248);
-    overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 20px;
+  background-color: rgb(248, 248, 248);
+  overflow-y: auto;
 }
 
 .step {
-    width: 900px;
-    background-color: #f9f9f9;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    cursor: pointer;
-    padding: 5px 0;
-    transition: all 0.3s ease;
+  width: 900px;
+  background-color: #f9f9f9;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  cursor: pointer;
+  padding: 5px 0;
+  transition: all 0.3s ease;
 }
 
 .step.opened {
-    padding: 0;
-    border: none;
+  padding: 0;
+  border: none;
 }
 
 .circle {
-    width: 1.7rem;
-    border: 0.15rem solid #d0cfcf;
-    border-radius: 50%;
-    font-size: 1.2rem;
-    margin: 0.5rem;
-    display: flex;
-    justify-content: center;
-    align-items: center;
+  width: 1.7rem;
+  border: 0.15rem solid #d0cfcf;
+  border-radius: 50%;
+  font-size: 1.2rem;
+  margin: 0.5rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .step-header {
-    display: flex;
-    justify-content: right;
-    align-items: center;
-    color: rgb(153, 153, 153);
-}   
+  display: flex;
+  justify-content: right;
+  align-items: center;
+  color: rgb(153, 153, 153);
+}
 
 .step-title {
-    font-size: 18px;
-    font-weight: bold;
+  font-size: 18px;
+  font-weight: bold;
 }
 
 .step-content {
-    width: 900px;
-    background-color: #ffffff;
-    border: 1px solid #ddd;
-    padding:  10px 40px 20px 30px;
-    border-radius: 5px;
+  width: 900px;
+  background-color: #ffffff;
+  border: 1px solid #ddd;
+  padding: 10px 40px 20px 30px;
+  border-radius: 5px;
 }
