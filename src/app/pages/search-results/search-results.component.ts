@@ -1,7 +1,7 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { SearchService } from '../../core/services/search.service';
 import { Ad } from '../../models/ad.model';
-import { Subscription } from 'rxjs';
 
 // הוספת ממשק למסמן מפה
 interface MapMarker {
@@ -20,7 +20,8 @@ interface MapMarker {
   templateUrl: './search-results.component.html',
   styleUrls: ['./search-results.component.scss'],
 })
-export class SearchResultsComponent implements OnInit, OnDestroy {
+export class SearchResultsComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
   filteredAds: Ad[] = [];
   favoritedProjectTitles = new Set<string>();
   isDropdownVisible = false;
@@ -29,7 +30,6 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
 
   // Error handling
   searchError: string | null = null;
-  private subscriptions: Subscription[] = [];
 
   // הוספת מאפייני מפה
   mapCenter: google.maps.LatLngLiteral = { lat: 32.0853, lng: 34.7818 }; // תל אביב כמרכז ברירת מחדל
@@ -68,28 +68,20 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
   constructor(private searchService: SearchService) {}
 
   ngOnInit(): void {
-    // Subscribe to filtered ads
-    const adsSubscription = this.searchService.filteredAds$.subscribe((ads) => {
+    this.searchService.filteredAds$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((ads) => {
       console.log('SearchResultsComponent received', ads.length, 'ads from filteredAds$');
       this.filteredAds = ads;
-      // עדכון מסמני המפה כאשר המודעות משתנות
       this.updateMapMarkers(ads);
     });
-    this.subscriptions.push(adsSubscription);
 
-    // Subscribe to search errors
-    const errorSubscription = this.searchService.searchError$.subscribe((error) => {
-      this.searchError = error;
-      if (error) {
-        console.warn('Search error in results:', error);
-      }
-    });
-    this.subscriptions.push(errorSubscription);
-  }
-
-  ngOnDestroy(): void {
-    // Clean up all subscriptions
-    this.subscriptions.forEach((sub) => sub.unsubscribe());
+    this.searchService.searchError$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((error) => {
+        this.searchError = error;
+        if (error) {
+          console.warn('Search error in results:', error);
+        }
+      });
   }
 
   toggleHeart(projectTitle: string): void {

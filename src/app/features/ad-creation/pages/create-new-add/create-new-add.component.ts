@@ -1,8 +1,5 @@
 import {
   Component,
-  ViewChildren,
-  QueryList,
-  OnDestroy,
   ViewChild,
   ElementRef,
   ChangeDetectorRef,
@@ -10,8 +7,8 @@ import {
   Inject,
   PLATFORM_ID,
 } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { isPlatformBrowser } from '@angular/common';
-import { Subscription } from 'rxjs';
 import { Step1Component } from '../../components/step1/step1.component';
 import { Step2Component } from '../../components/step2/step2.component';
 import { Step3Component } from '../../components/step3/step3.component';
@@ -26,7 +23,7 @@ import { CreateAddStepsService } from '../../services/create-add-steps.service';
   templateUrl: './create-new-add.component.html',
   styleUrls: ['./create-new-add.component.scss'],
 })
-export class CreateNewAddComponent implements OnDestroy {
+export class CreateNewAddComponent {
   steps = [
     { step: '1', component: Step1Component, header: 'אני רוצה למכור נכס' },
     { step: '2', component: Step2Component, header: 'כתובת הנכס' },
@@ -39,7 +36,6 @@ export class CreateNewAddComponent implements OnDestroy {
   @ViewChild('stepElement', { static: false }) stepElement!: ElementRef;
   whoRents: string | null = null;
   openedStep: number | null = 0;
-  private subscription: Subscription | null = null;
 
   constructor(
     private createAddStepsService: CreateAddStepsService,
@@ -47,25 +43,20 @@ export class CreateNewAddComponent implements OnDestroy {
     private ngZone: NgZone,
     @Inject(PLATFORM_ID) private platformId: Object
   ) {
-    this.subscription = this.createAddStepsService.currentOpenedStep$.subscribe((step) => {
-      console.log(`Step changed from ${this.openedStep} to ${step}`);
+    this.createAddStepsService.currentOpenedStep$
+      .pipe(takeUntilDestroyed())
+      .subscribe((step) => {
+        console.log(`Step changed from ${this.openedStep} to ${step}`);
 
-      // Use NgZone.run to ensure proper change detection cycle
-      this.ngZone.run(() => {
-        // Update current step
-        this.openedStep = step;
+        this.ngZone.run(() => {
+          this.openedStep = step;
 
-        // Schedule scroll action after view update
-        setTimeout(() => {
-          console.log('Scrolling to top');
-          this.scrollToTop();
-        }, 100);
+          setTimeout(() => {
+            console.log('Scrolling to top');
+            this.scrollToTop();
+          }, 100);
+        });
       });
-    });
-  }
-
-  ngOnDestroy(): void {
-    this.subscription?.unsubscribe();
   }
 
   scrollToElement(index: number): void {

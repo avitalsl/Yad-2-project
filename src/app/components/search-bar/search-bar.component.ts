@@ -1,14 +1,15 @@
-import { Component, HostListener, OnInit, OnDestroy } from '@angular/core';
+import { Component, DestroyRef, HostListener, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Router } from '@angular/router';
 import { SearchService } from '../../core/services/search.service';
-import { Subscription } from 'rxjs';
 
 @Component({
   selector: 'app-search-bar',
   templateUrl: './search-bar.component.html',
   styleUrls: ['./search-bar.component.scss'],
 })
-export class SearchBarComponent implements OnInit, OnDestroy {
+export class SearchBarComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
   selectedFeatures: string[] = [];
   selectedFeaturesSet: Set<string> = new Set();
   selectedConditions: string[] = [];
@@ -32,7 +33,6 @@ export class SearchBarComponent implements OnInit, OnDestroy {
 
   // Error handling
   searchError: string | null = null;
-  private subscriptions: Subscription[] = [];
 
   constructor(
     private searchService: SearchService,
@@ -139,41 +139,32 @@ export class SearchBarComponent implements OnInit, OnDestroy {
     this.selectedRoomsSet = new Set();
     this.updateSelectedRoomsLabel();
 
-    // Subscribe to search service state
-    const featuresSubscription = this.searchService.selectedPropertyFeatures$.subscribe(
-      (features: string[]) => {
+    this.searchService.selectedPropertyFeatures$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((features: string[]) => {
         this.selectedFeatures = features;
         this.selectedFeaturesSet = new Set(features);
-      }
-    );
-    this.subscriptions.push(featuresSubscription);
+      });
 
-    const conditionsSubscription = this.searchService.selectedPropertyConditions$.subscribe(
-      (conditions: string[]) => {
+    this.searchService.selectedPropertyConditions$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((conditions: string[]) => {
         this.selectedConditions = conditions;
         this.selectedConditionsSet = new Set(conditions);
-      }
-    );
-    this.subscriptions.push(conditionsSubscription);
+      });
 
-    const typesSubscription = this.searchService.selectedPropertyTypes$.subscribe(
-      (types: string[]) => {
+    this.searchService.selectedPropertyTypes$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((types: string[]) => {
         this.selectedOptions = types;
         this.selectedOptionsSet = new Set(types);
-      }
-    );
-    this.subscriptions.push(typesSubscription);
+      });
 
-    // Subscribe to search errors
-    const errorSubscription = this.searchService.searchError$.subscribe((error: string | null) => {
-      this.searchError = error;
-    });
-    this.subscriptions.push(errorSubscription);
-  }
-
-  ngOnDestroy() {
-    // Clean up all subscriptions
-    this.subscriptions.forEach((sub) => sub.unsubscribe());
+    this.searchService.searchError$
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((error: string | null) => {
+        this.searchError = error;
+      });
   }
 
   toggleFeature(feature: string): void {

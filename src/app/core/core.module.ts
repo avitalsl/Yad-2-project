@@ -8,12 +8,11 @@ import { SearchService } from './services/search.service';
 import { AdsService } from './services/ads.service';
 import { DataService } from './services/data.service';
 import { UserService } from './services/user.service';
-import { CreateAddStepsService } from './services/create-add-steps.service';
 
 @NgModule({
   declarations: [],
   imports: [CommonModule, HttpClientModule, RouterModule],
-  providers: [SearchService, AdsService, DataService, UserService, CreateAddStepsService],
+  providers: [SearchService, AdsService, DataService, UserService],
   exports: [HttpClientModule, RouterModule],
 })
 export class CoreModule {
