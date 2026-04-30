@@ -19,7 +19,7 @@ export class AdComponent implements OnInit {
 
   ngOnInit(): void {
     // Debug: Check image data when displaying ads
-    if (this.rentAd?.id?.includes('ad-')) {
+    if (this.rentAd.id?.includes('ad-')) {
       console.log(`🖼️ DEBUG: Ad component displaying ad ${this.rentAd.id}:`, {
         images: this.rentAd.images,
         imageCount: this.rentAd.images?.length || 0,
@@ -31,18 +31,18 @@ export class AdComponent implements OnInit {
 
   onImageError(event: Event): void {
     const img = event.target as HTMLImageElement;
-    console.log(`🖼️ ERROR: Failed to load image for ad ${this.rentAd?.id}:`, {
+    console.log(`🖼️ ERROR: Failed to load image for ad ${this.rentAd.id}:`, {
       src: img.src,
-      adId: this.rentAd?.id,
-      imageData: this.rentAd?.images?.[0]?.substring(0, 100) + '...' || 'No image data',
+      adId: this.rentAd.id,
+      imageData: this.rentAd.images?.[0]?.substring(0, 100) + '...' || 'No image data',
     });
   }
 
   onImageLoad(event: Event): void {
     const img = event.target as HTMLImageElement;
-    console.log(`🖼️ SUCCESS: Image loaded for ad ${this.rentAd?.id}:`, {
+    console.log(`🖼️ SUCCESS: Image loaded for ad ${this.rentAd.id}:`, {
       src: img.src.substring(0, 50) + '...',
-      adId: this.rentAd?.id,
+      adId: this.rentAd.id,
       naturalWidth: img.naturalWidth,
       naturalHeight: img.naturalHeight,
     });

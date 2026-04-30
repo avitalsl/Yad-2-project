@@ -2,8 +2,8 @@
   <div class="ad-container">
     <div class="pic-container">
       <img
-        [src]="rentAd?.images?.[0] || '/assets/image.webp'"
-        [alt]="'Property image for ' + rentAd?.id"
+        [src]="rentAd.images[0] || '/assets/image.webp'"
+        [alt]="'Property image for ' + rentAd.id"
         (error)="onImageError($event)"
         (load)="onImageLoad($event)"
       />
