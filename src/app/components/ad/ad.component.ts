@@ -1,7 +1,6 @@
 import { Component, Input, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 import { AdsService } from '../../core/services/ads.service';
-import { DataService } from '../../core/services/data.service';
 import { Ad } from '../../models/ad.model';
 
 @Component({

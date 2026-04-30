@@ -171,7 +171,7 @@ export class SearchResultsComponent implements OnInit {
   // פונקציה להמרת כתובת לקואורדינטות (דוגמה בסיסית)
   private getCoordinatesForAddress(
     city: string,
-    neighborhood: string
+    _neighborhood: string
   ): google.maps.LatLngLiteral | null {
     // מפת קואורדינטות בסיסית לערים מרכזיות
     const cityCoordinates: { [key: string]: google.maps.LatLngLiteral } = {

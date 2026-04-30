@@ -1,5 +1,6 @@
 import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
+import { DropdownOption } from '../../models/dropdown-option.model';
 
 @Injectable({
   providedIn: 'root',
@@ -7,11 +8,9 @@ import { Subject } from 'rxjs';
 export class DropdownService {
   private currentOpenedDroptown: string = '';
   dropdownStateChange = new Subject<string>();
-  numOfPayments: any[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+  numOfPayments: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-  constructor() {}
-
-  getPropertyTypeOptions() {
+  getPropertyTypeOptions(): DropdownOption[] {
     return [
       { value: 'apartment', label: 'דירה' },
       { value: 'garden-apartment', label: 'דירת גן' },
@@ -38,7 +37,7 @@ export class DropdownService {
     ];
   }
 
-  getConditionOptions() {
+  getConditionOptions(): DropdownOption[] {
     return [
       { value: 'new', label: 'חדש מקבלן (לא גרו בו בכלל)' },
       { value: 'like-new', label: 'חדש (נכס בן עד 10 שנים)' },
@@ -48,7 +47,7 @@ export class DropdownService {
     ];
   }
 
-  getNumberOfRoomsOptions() {
+  getNumberOfRoomsOptions(): DropdownOption[] {
     return [
       { value: '0', label: '0' },
       { value: '1', label: '1' },
@@ -78,7 +77,7 @@ export class DropdownService {
     ];
   }
 
-  getNumOfPaymentsOptions() {
+  getNumOfPaymentsOptions(): DropdownOption[] {
     return [
       { value: '1', label: 'חודשי' },
       { value: '2', label: 'חודשיים' },

@@ -534,19 +534,19 @@ export class SearchBarComponent implements OnInit {
     return room;
   }
 
-  trackByApartmentType(index: number, option: any): string {
+  trackByApartmentType(_index: number, option: { id: string }): string {
     return option.id;
   }
 
-  trackByHouseType(index: number, option: any): string {
+  trackByHouseType(_index: number, option: { id: string }): string {
     return option.id;
   }
 
-  trackByOtherType(index: number, option: any): string {
+  trackByOtherType(_index: number, option: { id: string }): string {
     return option.id;
   }
 
-  trackByIndex(index: number, item: any): number {
+  trackByIndex(index: number, _item: unknown): number {
     return index;
   }
 

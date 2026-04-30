@@ -6,6 +6,7 @@ import { FormsService } from '../../../../shared/services/forms.service';
 import { CreateAddStepsService } from '../../services/create-add-steps.service';
 import { Ad } from '../../../../models/ad.model';
 import { AdsService } from '../../../../core/services/ads.service';
+import { DropdownOption } from '../../../../models/dropdown-option.model';
 
 @Component({
   selector: 'app-step2',
@@ -16,10 +17,10 @@ export class Step2Component implements OnInit {
   currentStep: number = 1;
   form!: FormGroup;
   isModalOpen: boolean = false;
-  propertyTypeOptions: { value: string; label: string }[] = [];
-  selectedType: { value: string; label: string } | null = null;
-  conditionOptions: { value: string; label: string }[] = [];
-  selectedCondition: { value: string; label: string } | null = null;
+  propertyTypeOptions: DropdownOption[] = [];
+  selectedType: DropdownOption | null = null;
+  conditionOptions: DropdownOption[] = [];
+  selectedCondition: DropdownOption | null = null;
   directions: number[] = [4, 3, 2, 1];
   activeDirection: number = 1;
   views: number[] = [4, 3, 2, 1];
@@ -202,15 +203,15 @@ export class Step2Component implements OnInit {
   }
 
   // TrackBy functions for performance optimization
-  trackByModalField(_index: number, field: any): string {
+  trackByModalField(_index: number, field: { id: string }): string {
     return field.id;
   }
 
-  trackByFormField(_index: number, field: any): string {
+  trackByFormField(_index: number, field: { id: string }): string {
     return field.id;
   }
 
-  trackByCheckboxField(_index: number, field: any): string {
+  trackByCheckboxField(_index: number, field: { id: string }): string {
     return field.id;
   }
 }

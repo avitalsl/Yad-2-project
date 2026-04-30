@@ -10,10 +10,10 @@ import { Router } from '@angular/router';
   styleUrl: './subscribe-page.component.scss',
 })
 export class SubscribePageComponent implements OnInit {
-  subscribeForm: FormGroup | any;
-  mail: AbstractControl | any;
-  password: AbstractControl | any;
-  confirmPassword: AbstractControl | any;
+  subscribeForm!: FormGroup;
+  mail!: AbstractControl;
+  password!: AbstractControl;
+  confirmPassword!: AbstractControl;
   invalidMessageDisplayed: boolean = false;
   errorMessage: string = '';
   isLoading: boolean = false;
@@ -29,9 +29,9 @@ export class SubscribePageComponent implements OnInit {
       password: new FormControl('', [Validators.required, Validators.minLength(6)]),
       confirmPassword: new FormControl('', Validators.required),
     });
-    this.mail = this.subscribeForm.get('mail');
-    this.password = this.subscribeForm.get('password');
-    this.confirmPassword = this.subscribeForm.get('confirmPassword');
+    this.mail = this.subscribeForm.get('mail')!;
+    this.password = this.subscribeForm.get('password')!;
+    this.confirmPassword = this.subscribeForm.get('confirmPassword')!;
   }
 
   displayInvalidMessage(): void {

@@ -1,4 +1,4 @@
-import { Component, EventEmitter, Input, Output } from '@angular/core';
+import { Component, EventEmitter, Output } from '@angular/core';
 import { CreateAddStepsService } from '../../services/create-add-steps.service';
 
 @Component({

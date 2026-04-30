@@ -1,22 +1,24 @@
-import { Injectable, OnInit } from '@angular/core';
-import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { Injectable } from '@angular/core';
+import { FormControl, FormGroup, ValidatorFn, Validators } from '@angular/forms';
 import { Ad } from '../../models/ad.model';
+
+interface FormFieldConfig<T> {
+  name: keyof T;
+  value: T[keyof T];
+  validators?: ValidatorFn[];
+}
 
 @Injectable({
   providedIn: 'root',
 })
-export class FormsService implements OnInit {
-  createForm<T>(fields: { name: keyof T; value: T[keyof T]; validators?: any[] }[]): FormGroup {
+export class FormsService {
+  createForm<T>(fields: FormFieldConfig<T>[]): FormGroup {
     const formGroup: { [key: string]: FormControl } = {};
     fields.forEach((field) => {
       formGroup[field.name as string] = new FormControl(field.value, field.validators);
     });
     return new FormGroup(formGroup);
   }
-
-  ngOnInit(): void {}
-
-  constructor() {}
 
   /**
    * Check if a form field has validation errors and has been touched

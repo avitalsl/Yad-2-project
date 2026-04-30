@@ -1,11 +1,14 @@
-import { Component, Input, Output, EventEmitter, OnInit } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { Ad } from '../../../../models/ad.model';
 import { AdsService } from '../../../../core/services/ads.service';
 import { FormControl, FormGroup } from '@angular/forms';
 import { FormsService } from '../../../../shared/services/forms.service';
-import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
+import { SafeHtml } from '@angular/platform-browser';
 import { DropdownService } from '../../../../shared/services/dropdown.service';
 import { CreateAddStepsService } from '../../services/create-add-steps.service';
+import { DropdownOption } from '../../../../models/dropdown-option.model';
+
+type CountOption = number | string;
 
 @Component({
   selector: 'app-step3',
@@ -14,16 +17,16 @@ import { CreateAddStepsService } from '../../services/create-add-steps.service';
 })
 export class Step3Component implements OnInit {
   form!: FormGroup;
-  bathrooms: any[] = [1, 2, 3, '4+'];
-  parkings: any[] = [1, 2, 3, 'ללא'];
-  balconyOptions: any[] = [1, 2, 3, 4, 'ללא'];
+  bathrooms: CountOption[] = [1, 2, 3, '4+'];
+  parkings: CountOption[] = [1, 2, 3, 'ללא'];
+  balconyOptions: CountOption[] = [1, 2, 3, 4, 'ללא'];
   propertyDetails: { name: string; icon: SafeHtml }[] = [];
   textDetailsCounter = new FormControl('');
-  numOfRooms: { value: string; label: string }[] = [];
-  selectedRoomsOption: { value: string; label: string } | null = null;
-  selectedBathroomOption: any | null = 1;
-  selectedParkingOption: any | null = 1;
-  selectedBalconyOption: any | null = 1;
+  numOfRooms: DropdownOption[] = [];
+  selectedRoomsOption: DropdownOption | null = null;
+  selectedBathroomOption: CountOption | null = 1;
+  selectedParkingOption: CountOption | null = 1;
+  selectedBalconyOption: CountOption | null = 1;
   selectedPropertyDetails: string[] | null = null;
 
   constructor(
@@ -81,15 +84,15 @@ export class Step3Component implements OnInit {
     }
   }
 
-  selectBathroomOptions(option: any) {
+  selectBathroomOptions(option: CountOption) {
     this.selectedBathroomOption = option;
   }
 
-  selectBalconyOptions(option: any) {
+  selectBalconyOptions(option: CountOption) {
     this.selectedBalconyOption = option;
   }
 
-  selectParkingOptions(option: any) {
+  selectParkingOptions(option: CountOption) {
     this.selectedParkingOption = option;
   }
 
@@ -131,9 +134,9 @@ export class Step3Component implements OnInit {
     console.log('Selected property details:', this.selectedPropertyDetails);
     const adData: Partial<Ad> = {
       numOfRooms: formValues.numOfRooms,
-      bathrooms: this.selectedBathroomOption,
-      parking: this.selectedParkingOption,
-      balcony: this.selectedBalconyOption,
+      bathrooms: this.selectedBathroomOption?.toString() ?? '',
+      parking: this.selectedParkingOption?.toString() ?? '',
+      balcony: this.selectedBalconyOption?.toString() ?? '',
       propertyCharacteristics: this.selectedPropertyDetails ?? [],
       propertyDescription: this.textDetailsCounter.value || '',
     };

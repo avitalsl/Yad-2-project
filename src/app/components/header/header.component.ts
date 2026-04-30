@@ -200,7 +200,7 @@ export class HeaderComponent implements OnInit {
     this.currentHoverIndex = index;
   }
 
-  hideHiddenList(index: number): void {
+  hideHiddenList(_index: number): void {
     this.currentHoverIndex = -1;
   }
 

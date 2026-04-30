@@ -1,23 +1,23 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup } from '@angular/forms';
 import { CreateAddStepsService } from '../../services/create-add-steps.service';
 import { DropdownService } from '../../../../shared/services/dropdown.service';
 import { FormsService } from '../../../../shared/services/forms.service';
 import { Ad } from '../../../../models/ad.model';
 import { AdsService } from '../../../../core/services/ads.service';
-import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { DropdownOption } from '../../../../models/dropdown-option.model';
 
 @Component({
   selector: 'app-step4',
   templateUrl: './step4.component.html',
   styleUrls: ['./step4.component.scss'],
 })
-export class Step4Component implements OnInit, OnDestroy {
+export class Step4Component implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
   form!: FormGroup;
-  numOfPayments: any[] = [];
-  selectedPaymentOption: any | null = '';
-  private destroy$ = new Subject<void>();
+  numOfPayments: DropdownOption[] = [];
+  selectedPaymentOption: DropdownOption | null = null;
 
   constructor(
     private formService: FormsService,
@@ -28,6 +28,8 @@ export class Step4Component implements OnInit, OnDestroy {
 
   ngOnInit(): void {
     this.form = this.formService.getFormFields(4);
+    this.numOfPayments = this.dropdownService.getNumOfPaymentsOptions();
+
     const savedAd = this.adsService.getNewAd();
     if (savedAd) {
       Object.keys(this.form.controls).forEach((key) => {
@@ -37,22 +39,16 @@ export class Step4Component implements OnInit, OnDestroy {
       });
 
       if (savedAd.numOfPayments) {
-        this.selectedPaymentOption = savedAd.numOfPayments;
+        this.selectedPaymentOption =
+          this.numOfPayments.find((option) => option.value === savedAd.numOfPayments) ?? null;
       }
     }
 
-    this.numOfPayments = this.dropdownService.getNumOfPaymentsOptions();
-
-    this.form?.valueChanges.pipe(takeUntil(this.destroy$)).subscribe(() => {
+    this.form?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
       this.calculatePricePerMeter();
     });
 
     this.calculatePricePerMeter();
-  }
-
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
   }
 
   calculatePricePerMeter(): void {
