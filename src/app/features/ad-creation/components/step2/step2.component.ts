@@ -1,4 +1,5 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, Inject, OnInit, PLATFORM_ID } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { FormGroup } from '@angular/forms';
 import { DropdownService } from '../../../../shared/services/dropdown.service';
 import { FormsService } from '../../../../shared/services/forms.service';
@@ -91,7 +92,8 @@ export class Step2Component implements OnInit {
     private dropdownService: DropdownService,
     public formService: FormsService,
     public stepsService: CreateAddStepsService,
-    private adsService: AdsService
+    private adsService: AdsService,
+    @Inject(PLATFORM_ID) private platformId: Object
   ) {}
 
   ngOnInit(): void {
@@ -166,7 +168,7 @@ export class Step2Component implements OnInit {
     console.log('Set step to 3 (index 2)');
 
     // Scroll to top of page
-    if (typeof window !== 'undefined') {
+    if (isPlatformBrowser(this.platformId)) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }

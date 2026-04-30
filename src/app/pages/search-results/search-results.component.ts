@@ -100,10 +100,6 @@ export class SearchResultsComponent implements OnInit, OnDestroy {
     }
   }
 
-  isFavorited(projectTitle: string): boolean {
-    return this.favoritedProjectTitles.has(projectTitle);
-  }
-
   get filteredAdsCount(): number {
     return this.filteredAds.length;
   }

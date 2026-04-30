@@ -42,7 +42,7 @@
             <img [src]="ad.imageUrl" [alt]="ad.title" />
             <svg
               class="heart-icon"
-              [class.active]="isFavorited(ad.title)"
+              [class.active]="favoritedProjectTitles.has(ad.title)"
               (click)="toggleHeart(ad.title)"
               width="20"
               height="20"

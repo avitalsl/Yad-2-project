@@ -7,7 +7,10 @@ import {
   ElementRef,
   ChangeDetectorRef,
   NgZone,
+  Inject,
+  PLATFORM_ID,
 } from '@angular/core';
+import { isPlatformBrowser } from '@angular/common';
 import { Subscription } from 'rxjs';
 import { Step1Component } from '../../components/step1/step1.component';
 import { Step2Component } from '../../components/step2/step2.component';
@@ -41,7 +44,8 @@ export class CreateNewAddComponent implements OnDestroy {
   constructor(
     private createAddStepsService: CreateAddStepsService,
     private cdr: ChangeDetectorRef,
-    private ngZone: NgZone
+    private ngZone: NgZone,
+    @Inject(PLATFORM_ID) private platformId: Object
   ) {
     this.subscription = this.createAddStepsService.currentOpenedStep$.subscribe((step) => {
       console.log(`Step changed from ${this.openedStep} to ${step}`);
@@ -76,7 +80,7 @@ export class CreateNewAddComponent implements OnDestroy {
           this.stepElement.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
           console.log('Step element not found, scrolling to top');
-          if (typeof window !== 'undefined') {
+          if (isPlatformBrowser(this.platformId)) {
             window.scrollTo({ top: 0, behavior: 'smooth' });
           }
         }
@@ -92,7 +96,7 @@ export class CreateNewAddComponent implements OnDestroy {
   }
 
   scrollToTop(): void {
-    if (typeof window !== 'undefined') {
+    if (isPlatformBrowser(this.platformId)) {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
   }
