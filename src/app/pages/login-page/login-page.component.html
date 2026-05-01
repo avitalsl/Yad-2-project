@@ -11,33 +11,39 @@
           <div
             class="input-container"
             [ngClass]="{ 'has-error': invalidMessageDisplayed && mail.invalid }"
-          >
+            >
             <label for="mail">מייל</label>
             <input
               type="text"
               id="mail"
               placeholder="yourmail@email.co.il"
               formControlName="mail"
-            />
-            <div class="invalid-message" *ngIf="invalidMessageDisplayed && mail.invalid">
-              לא לשכוח את המייל
-            </div>
+              />
+            @if (invalidMessageDisplayed && mail.invalid) {
+              <div class="invalid-message">
+                לא לשכוח את המייל
+              </div>
+            }
           </div>
           <div
             class="input-container"
             [ngClass]="{ 'has-error': invalidMessageDisplayed && password.invalid }"
-          >
+            >
             <label for="password">סיסמה</label>
             <input type="text" id="password" placeholder="הקלד סיסמה" formControlName="password" />
-            <div class="invalid-message" *ngIf="invalidMessageDisplayed && password.invalid">
-              לא לשכוח להזין סיסמה
-            </div>
+            @if (invalidMessageDisplayed && password.invalid) {
+              <div class="invalid-message">
+                לא לשכוח להזין סיסמה
+              </div>
+            }
           </div>
           <a href="" class="forgot-password">שכחתי סיסמה</a>
           <button type="button" class="login-button" (click)="onSubmitLoginForm()">התחברות</button>
-          <div class="invalid-message" *ngIf="invalidMessageDisplayed">
-            שם המשתמש או הסיסמה שהזנת אינם נכונים
-          </div>
+          @if (invalidMessageDisplayed) {
+            <div class="invalid-message">
+              שם המשתמש או הסיסמה שהזנת אינם נכונים
+            </div>
+          }
         </form>
         <div class="seperator">
           <div class="line"></div>
@@ -53,14 +59,14 @@
                 viewBox="0 0 26 26"
                 version="1.1"
                 xmlns="http://www.w3.org/2000/svg"
-              >
+                >
                 <title>google</title>
                 <g id="google" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
                   <g
                     id="icons8-google"
                     transform="translate(4.000000, 4.000000)"
                     fill-rule="nonzero"
-                  >
+                    >
                     <path
                       d="M17.82495,7.23735 L17.1,7.23735 L17.1,7.2 L9,7.2 L9,10.8 L14.08635,10.8 C13.3443,12.89565 11.35035,14.4 9,14.4 C6.01785,14.4 3.6,11.98215 3.6,9 C3.6,6.01785 6.01785,3.6 9,3.6 C10.37655,3.6 11.6289,4.1193 12.58245,4.96755 L15.1281,2.4219 C13.5207,0.92385 11.3706,0 9,0 C4.02975,0 0,4.02975 0,9 C0,13.97025 4.02975,18 9,18 C13.97025,18 18,13.97025 18,9 C18,8.39655 17.9379,7.8075 17.82495,7.23735 Z"
                       id="Path"
@@ -94,7 +100,7 @@
                 height="26px"
                 viewBox="0 0 842 1220"
                 xmlns="http://www.w3.org/2000/svg"
-              >
+                >
                 <path
                   d="M702 960c-54.2 52.6-114 44.4-171 19.6-60.6-25.3-116-26.9-180 0-79.7 34.4-122 24.4-170-19.6-271-279-231-704 77-720 74.7 4 127 41.3 171 44.4 65.4-13.3 128-51.4 198-46.4 84.1 6.8 147 40 189 99.7-173 104-132 332 26.9 396-31.8 83.5-72.6 166-141 227zM423 237C414.9 113 515.4 11 631 1c15.9 143-130 250-208 236z"
                 ></path>
@@ -120,7 +126,7 @@
             class="login-features-image"
             src="https://assets.yad2.co.il/login/icon_alert.svg"
             alt=""
-          />
+            />
           <div class="text">התראות</div>
         </div>
         <div class="feature-image">
@@ -128,7 +134,7 @@
             class="login-features-image"
             src="https://assets.yad2.co.il/login/icon_chat.svg"
             alt=""
-          />
+            />
           <div class="text">צ׳אט</div>
         </div>
         <div class="feature-image">
@@ -136,7 +142,7 @@
             class="login-features-image"
             src="https://assets.yad2.co.il/login/icon_publish.svg"
             alt=""
-          />
+            />
           <div class="text">פרסום מודעה</div>
         </div>
         <div class="feature-image">
@@ -144,7 +150,7 @@
             class="login-features-image"
             src="https://assets.yad2.co.il/login/icon_profile.svg"
             alt=""
-          />
+            />
           <div class="text">אזור אישי</div>
         </div>
       </div>

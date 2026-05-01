@@ -4,31 +4,37 @@
     <div class="right-container">
       <div class="test-wraper">
         <ul class="link-items">
-          <li
-            class="link-item"
-            *ngFor="let menuItem of menuItems; let i = index"
-            (mouseover)="showHiddenList(i)"
-          >
-            <div class="title">{{ menuItem.title }}</div>
-            <ul
-              class="hidden-list"
+          @for (menuItem of menuItems; track menuItem; let i = $index) {
+            <li
+              class="link-item"
+              (mouseover)="showHiddenList(i)"
+              >
+              <div class="title">{{ menuItem.title }}</div>
+              <ul
+                class="hidden-list"
               [ngClass]="[
                 menuItem.cssClass || '',
                 currentHoverIndex === i ? 'show-hidden-list' : '',
               ]"
-              (mouseout)="hideHiddenList(i)"
-            >
-              <li
-                class="hidden-list-item"
-                *ngFor="let item of menuItem.items"
-                [routerLink]="item.route"
-                [style.cursor]="item.route ? 'pointer' : 'default'"
-              >
-                <span *ngIf="item.icon" [innerHTML]="getSafeHtml(item.icon)"></span>
-                <span *ngIf="!item.isEmpty">{{ item.title }}</span>
-              </li>
-            </ul>
-          </li>
+                (mouseout)="hideHiddenList(i)"
+                >
+                @for (item of menuItem.items; track item) {
+                  <li
+                    class="hidden-list-item"
+                    [routerLink]="item.route"
+                    [style.cursor]="item.route ? 'pointer' : 'default'"
+                    >
+                    @if (item.icon) {
+                      <span [innerHTML]="getSafeHtml(item.icon)"></span>
+                    }
+                    @if (!item.isEmpty) {
+                      <span>{{ item.title }}</span>
+                    }
+                  </li>
+                }
+              </ul>
+            </li>
+          }
         </ul>
       </div>
     </div>
@@ -41,7 +47,7 @@
               fill="none"
               stroke="black"
               stroke-width="1.5"
-            />
+              />
           </svg>
         </div>
       </div>
@@ -76,7 +82,7 @@
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
           class="inline-chat-button_icon__yfOBF"
-        >
+          >
           <path
             fill-rule="evenodd"
             clip-rule="evenodd"
@@ -105,14 +111,14 @@
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-          >
+            >
             <path
               d="M18 6L6 18M6 6l12 12"
               stroke="currentColor"
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
-            />
+              />
           </svg>
         </button>
       </div>
@@ -126,7 +132,7 @@
             [(ngModel)]="searchLocation"
             placeholder="אזור, עיר, שכונה או רחוב"
             class="search-input"
-          />
+            />
         </div>
 
         <!-- Rent/Sale Selection -->
@@ -137,14 +143,14 @@
               [class.active]="selectedRentType === 'השכרה'"
               (click)="selectRentType('השכרה')"
               class="toggle-btn"
-            >
+              >
               השכרה
             </button>
             <button
               [class.active]="selectedRentType === 'מכירה'"
               (click)="selectRentType('מכירה')"
               class="toggle-btn"
-            >
+              >
               מכירה
             </button>
           </div>
@@ -154,7 +160,9 @@
         <div class="search-field">
           <label>סוג נכס</label>
           <select [(ngModel)]="selectedPropertyType" class="search-select">
-            <option *ngFor="let type of propertyTypes" [value]="type">{{ type }}</option>
+            @for (type of propertyTypes; track type) {
+              <option [value]="type">{{ type }}</option>
+            }
           </select>
         </div>
 
@@ -167,14 +175,14 @@
               [(ngModel)]="priceFrom"
               placeholder="מחיר מינימום"
               class="price-input"
-            />
+              />
             <span class="price-separator">עד</span>
             <input
               type="number"
               [(ngModel)]="priceTo"
               placeholder="מחיר מקסימום"
               class="price-input"
-            />
+              />
           </div>
         </div>
 
@@ -186,14 +194,14 @@
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-          >
+            >
             <path
               d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"
               stroke="currentColor"
               stroke-width="2"
               stroke-linecap="round"
               stroke-linejoin="round"
-            />
+              />
           </svg>
           חפש
         </button>

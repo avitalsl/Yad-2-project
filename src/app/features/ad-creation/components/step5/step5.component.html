@@ -21,7 +21,7 @@
           (dragover)="onDragOver($event)"
           (drop)="onDrop($event)"
           (dragleave)="onDragLeave($event)"
-        >
+          >
           <div class="icon-and-text-container">
             <div class="drop-zone-icon" (click)="videoInput.click()">
               <img
@@ -29,7 +29,7 @@
                 height="48"
                 src="assets/icons/icons8-add-video-24.png"
                 alt="external-Add-Video-video-actions-and-files-those-icons-flat-those-icons"
-              />
+                />
             </div>
             <div class="drop-zone-text">גרור ושחרר או העלה את הקובץ שלך</div>
           </div>
@@ -40,16 +40,20 @@
             accept="video/*"
             (change)="onFileChange($event, 'video')"
             hidden
-          />
+            />
         </div>
-        <div *ngIf="videosList.length > 0" class="file-list-container">
-          <ul class="file-list">
-            <li *ngFor="let video of videosList; let i = index">
-              <span class="file-name">{{ video.name }}</span>
-              <button class="remove-btn" (click)="removeFile(i, 'video')">✖</button>
-            </li>
-          </ul>
-        </div>
+        @if (videosList.length > 0) {
+          <div class="file-list-container">
+            <ul class="file-list">
+              @for (video of videosList; track video; let i = $index) {
+                <li>
+                  <span class="file-name">{{ video.name }}</span>
+                  <button class="remove-btn" (click)="removeFile(i, 'video')">✖</button>
+                </li>
+              }
+            </ul>
+          </div>
+        }
       </div>
     </div>
     <div class="pic-container">
@@ -61,7 +65,7 @@
           (dragover)="onDragOver($event)"
           (drop)="onDrop($event)"
           (dragleave)="onDragLeave($event)"
-        >
+          >
           <div class="icon-and-text-container">
             <div class="drop-zone-icon" (click)="picInput.click()">
               <img
@@ -69,7 +73,7 @@
                 height="54"
                 src="assets/icons/icons8-add-picture-64.png"
                 alt="external-Add-Video-video-actions-and-files-those-icons-flat-those-icons"
-              />
+                />
             </div>
             <div class="drop-zone-text">גרור ושחרר או העלה את הקובץ שלך</div>
           </div>
@@ -80,16 +84,20 @@
             accept="image/*"
             (change)="onFileChange($event, 'pic')"
             hidden
-          />
+            />
         </div>
-        <div *ngIf="picsList.length > 0" class="file-list-container">
-          <ul class="file-list">
-            <li *ngFor="let pic of picsList; let i = index">
-              <span class="file-name">{{ pic.name }}</span>
-              <button class="remove-btn" (click)="removeFile(i, 'pic')">✖</button>
-            </li>
-          </ul>
-        </div>
+        @if (picsList.length > 0) {
+          <div class="file-list-container">
+            <ul class="file-list">
+              @for (pic of picsList; track pic; let i = $index) {
+                <li>
+                  <span class="file-name">{{ pic.name }}</span>
+                  <button class="remove-btn" (click)="removeFile(i, 'pic')">✖</button>
+                </li>
+              }
+            </ul>
+          </div>
+        }
       </div>
     </div>
   </div>

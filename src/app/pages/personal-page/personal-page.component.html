@@ -29,12 +29,13 @@
       </div>
     </div>
     <div class="options">
-      <div
-        *ngFor="let option of panelOptions; trackBy: trackByPanelOption"
-        [class]="option.cssClass"
-      >
-        {{ option.title }}
-      </div>
+      @for (option of panelOptions; track trackByPanelOption($index, option)) {
+        <div
+          [class]="option.cssClass"
+          >
+          {{ option.title }}
+        </div>
+      }
     </div>
     <div class="empty-cell"></div>
     <div class="footer">
@@ -47,7 +48,7 @@
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-            >
+              >
               <path
                 fill-rule="evenodd"
                 clip-rule="evenodd"
@@ -65,7 +66,7 @@
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-            >
+              >
               <path
                 fill-rule="evenodd"
                 clip-rule="evenodd"

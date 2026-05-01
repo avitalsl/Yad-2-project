@@ -5,48 +5,56 @@
       <div>כתובת הנכס</div>
     </div>
     <div class="form-helper-text">סימנו עבורך את שדות החובה, שלא נפספס פרט חשוב</div>
-    <div
-      [class]="field.cssClass + ' form-field'"
-      *ngFor="let field of formFields; trackBy: trackByFormField"
-    >
-      <label [for]="field.id">{{ field.label }}</label>
-      <input
-        [id]="field.id"
-        type="text"
-        [placeholder]="field.placeholder"
-        [formControlName]="field.controlName"
-        [class.error]="formService.hasFieldError(form, field.controlName)"
-      />
-      <p *ngIf="field.note" [class]="field.id === 'street' ? 'field-street-note' : ''">
-        {{ field.note }}
-      </p>
-      <div *ngIf="formService.hasFieldError(form, field.controlName)" class="error-message">
-        שדה חובה
-      </div>
-    </div>
-    <div class="field-street-question" (click)="openModal()">לא מצאת את הרחוב?</div>
-    <div class="modal-backdrop" *ngIf="isModalOpen">
-      <div class="modal-box">
-        <button class="close-button" (click)="closeModal()">×</button>
-        <div class="modal-title">הקלידו את הרחוב החסר</div>
-        <div class="modal-text">את הרחוב נוסיף למאגר בהקדם האפשרי</div>
-        <img
-          src="https://dev-assets.yad2.co.il/personal/svg/address_icon.svg"
-          alt="missing-address-form-img"
-          class="missing-address-popup_missing-address-image__yLiis"
-        />
-        <form action="">
-          <div
-            class="form-field modal-field"
-            *ngFor="let field of modalFields; trackBy: trackByModalField"
-          >
-            <label [for]="field.id">{{ field.label }}</label>
-            <input [id]="field.id" type="text" [placeholder]="field.placeholder" />
+    @for (field of formFields; track trackByFormField($index, field)) {
+      <div
+        [class]="field.cssClass + ' form-field'"
+        >
+        <label [for]="field.id">{{ field.label }}</label>
+        <input
+          [id]="field.id"
+          type="text"
+          [placeholder]="field.placeholder"
+          [formControlName]="field.controlName"
+          [class.error]="formService.hasFieldError(form, field.controlName)"
+          />
+        @if (field.note) {
+          <p [class]="field.id === 'street' ? 'field-street-note' : ''">
+            {{ field.note }}
+          </p>
+        }
+        @if (formService.hasFieldError(form, field.controlName)) {
+          <div class="error-message">
+            שדה חובה
           </div>
-        </form>
-        <button (click)="closeModal()" class="modal-button">שליחת כתובת</button>
+        }
       </div>
-    </div>
+    }
+    <div class="field-street-question" (click)="openModal()">לא מצאת את הרחוב?</div>
+    @if (isModalOpen) {
+      <div class="modal-backdrop">
+        <div class="modal-box">
+          <button class="close-button" (click)="closeModal()">×</button>
+          <div class="modal-title">הקלידו את הרחוב החסר</div>
+          <div class="modal-text">את הרחוב נוסיף למאגר בהקדם האפשרי</div>
+          <img
+            src="https://dev-assets.yad2.co.il/personal/svg/address_icon.svg"
+            alt="missing-address-form-img"
+            class="missing-address-popup_missing-address-image__yLiis"
+            />
+          <form action="">
+            @for (field of modalFields; track trackByModalField($index, field)) {
+              <div
+                class="form-field modal-field"
+                >
+                <label [for]="field.id">{{ field.label }}</label>
+                <input [id]="field.id" type="text" [placeholder]="field.placeholder" />
+              </div>
+            }
+          </form>
+          <button (click)="closeModal()" class="modal-button">שליחת כתובת</button>
+        </div>
+      </div>
+    }
     <div class="field-group-floor form-field">
       <div class="which-floor-input">
         <label for="floor">קומה*</label>
@@ -56,8 +64,10 @@
           placeholder="מספר קומה"
           formControlName="floor"
           [class.error]="formService.hasFieldError(form, 'floor')"
-        />
-        <div *ngIf="formService.hasFieldError(form, 'floor')" class="error-message">שדה חובה</div>
+          />
+        @if (formService.hasFieldError(form, 'floor')) {
+          <div class="error-message">שדה חובה</div>
+        }
       </div>
       <div class="out-of-input">
         <label for="total-floors">מתוך</label>
@@ -66,7 +76,7 @@
           type="text"
           placeholder="סך הקומות בבניין"
           formControlName="totalFloors"
-        />
+          />
       </div>
       <div class="pillars">
         <input type="checkbox" id="onPillars" formControlName="onPillars" />
@@ -86,7 +96,9 @@
         [options]="propertyTypeOptions"
         (optionSelected)="onPropertyTypeSelected($event)"
       ></app-dropdown>
-      <div *ngIf="formService.hasFieldError(form, 'type')" class="error-message">שדה חובה</div>
+      @if (formService.hasFieldError(form, 'type')) {
+        <div class="error-message">שדה חובה</div>
+      }
     </div>
     <div class="form-field-condition form-field">
       <label for="condition" class="label">מצב הנכס*</label>
@@ -95,43 +107,48 @@
         [options]="conditionOptions"
         (optionSelected)="onConditionSelected($event)"
       ></app-dropdown>
-      <div *ngIf="formService.hasFieldError(form, 'condition')" class="error-message">שדה חובה</div>
+      @if (formService.hasFieldError(form, 'condition')) {
+        <div class="error-message">שדה חובה</div>
+      }
     </div>
     <div class="form-field">
       <label for="directions" class="label">כיוון אוויר</label>
       <div class="directions">
-        <div
-          class="direction-option"
-          *ngFor="let direction of directions"
-          (click)="setActiveDirection(direction)"
-          [ngClass]="{ active: activeDirection === direction }"
-        >
-          <div>{{ direction }}</div>
-        </div>
+        @for (direction of directions; track direction) {
+          <div
+            class="direction-option"
+            (click)="setActiveDirection(direction)"
+            [ngClass]="{ active: activeDirection === direction }"
+            >
+            <div>{{ direction }}</div>
+          </div>
+        }
       </div>
     </div>
     <div class="form-field">
       <label for="views" class="label">נוף לים</label>
       <div class="views">
-        <div
-          class="view-option"
-          *ngFor="let view of views"
-          (click)="setActiveView(view)"
-          [ngClass]="{ active: activeView === view }"
+        @for (view of views; track view) {
+          <div
+            class="view-option"
+            (click)="setActiveView(view)"
+            [ngClass]="{ active: activeView === view }"
+            >
+            <div>{{ view }}</div>
+          </div>
+        }
+      </div>
+    </div>
+    @for (checkbox of checkboxFields; track trackByCheckboxField($index, checkbox)) {
+      <div
+        [class]="checkbox.cssClass + ' form-field-checkbox'"
         >
-          <div>{{ view }}</div>
+        <div class="property-checkbox">
+          <input type="checkbox" [id]="checkbox.id" [formControlName]="checkbox.controlName" />
+          <label [for]="checkbox.id">{{ checkbox.label }}</label>
         </div>
       </div>
-    </div>
-    <div
-      [class]="checkbox.cssClass + ' form-field-checkbox'"
-      *ngFor="let checkbox of checkboxFields; trackBy: trackByCheckboxField"
-    >
-      <div class="property-checkbox">
-        <input type="checkbox" [id]="checkbox.id" [formControlName]="checkbox.controlName" />
-        <label [for]="checkbox.id">{{ checkbox.label }}</label>
-      </div>
-    </div>
+    }
     <hr />
     <div class="form-buttons">
       <button type="button" (click)="stepsService.getPreviousStep()" class="back-button">

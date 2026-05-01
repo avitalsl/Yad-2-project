@@ -8,7 +8,7 @@
       (input)="onFreeSearchChange($event)"
       (keyup.enter)="approveSelection()"
       aria-label="חיפוש חופשי"
-    />
+      />
     <div class="search-bar-element seperator"></div>
     <div class="search-bar-element rent" (click)="openHiddenElement($event)">
       {{ selectedRentLabel }}
@@ -19,7 +19,7 @@
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         class="pseudo-drop-button_buttonIcon__ePgkI"
-      >
+        >
         <path
           d="M17.695 8.675a.75.75 0 011.13.98l-.073.085-6.18 6.136a.75.75 0 01-.976.07l-.084-.074L5.41 9.727a.75.75 0 01.98-1.13l.084.074 5.574 5.612 5.647-5.608z"
           fill="currentColor"
@@ -29,7 +29,7 @@
         class="rent-dropdown"
         [class.hidden]="hiddenDisplayedClass !== 'rent'"
         (click)="stopPropagation($event)"
-      >
+        >
         <div>מכירה</div>
         <div>
           השכרה
@@ -40,7 +40,7 @@
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
             class="desktop-only"
-          >
+            >
             <path
               d="M19.938 5.492a.75.75 0 011.172.929l-.069.087L9.804 18.724a1.752 1.752 0 01-2.565.012l-.104-.122-4.727-6.068a.75.75 0 011.11-1.004l.074.082 4.727 6.069a.25.25 0 00.35.043l.031-.028L19.938 5.492z"
               fill="currentColor"
@@ -58,7 +58,7 @@
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         class="pseudo-drop-button_buttonIcon__ePgkI"
-      >
+        >
         <path
           d="M17.695 8.675a.75.75 0 011.13.98l-.073.085-6.18 6.136a.75.75 0 01-.976.07l-.084-.074L5.41 9.727a.75.75 0 01.98-1.13l.084.074 5.574 5.612 5.647-5.608z"
           fill="currentColor"
@@ -68,7 +68,7 @@
         class="type-dropdown"
         [class.hidden]="hiddenDisplayedClass !== 'type'"
         (click)="stopPropagation($event)"
-      >
+        >
         <div class="type-text">ניתן לבחור מספר סוגים</div>
         <div class="type-apartments">
           <div class="type-title">
@@ -78,7 +78,7 @@
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-            >
+              >
               <path
                 fill-rule="evenodd"
                 clip-rule="evenodd"
@@ -89,15 +89,16 @@
             <div>דירות</div>
           </div>
           <div class="type-options">
-            <div
-              *ngFor="let option of apartmentTypeOptions; trackBy: trackByApartmentType"
-              [id]="option.id"
-              class="type-option {{ option.class }}"
-              (click)="onOptionClick($event)"
-              [ngClass]="{ 'selected-option': selectedOptionsSet.has(option.id) }"
-            >
-              {{ option.name }}
-            </div>
+            @for (option of apartmentTypeOptions; track trackByApartmentType($index, option)) {
+              <div
+                [id]="option.id"
+                class="type-option {{ option.class }}"
+                (click)="onOptionClick($event)"
+                [ngClass]="{ 'selected-option': selectedOptionsSet.has(option.id) }"
+                >
+                {{ option.name }}
+              </div>
+            }
           </div>
         </div>
         <div class="type-houses">
@@ -108,7 +109,7 @@
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-            >
+              >
               <path
                 fill-rule="evenodd"
                 clip-rule="evenodd"
@@ -119,15 +120,16 @@
             <div>בתים</div>
           </div>
           <div class="type-options">
-            <div
-              *ngFor="let option of houseTypeOptions; trackBy: trackByHouseType"
-              [id]="option.id"
-              class="type-option"
-              (click)="onOptionClick($event)"
-              [ngClass]="{ 'selected-option': selectedOptionsSet.has(option.id) }"
-            >
-              {{ option.label }}
-            </div>
+            @for (option of houseTypeOptions; track trackByHouseType($index, option)) {
+              <div
+                [id]="option.id"
+                class="type-option"
+                (click)="onOptionClick($event)"
+                [ngClass]="{ 'selected-option': selectedOptionsSet.has(option.id) }"
+                >
+                {{ option.label }}
+              </div>
+            }
           </div>
         </div>
         <div class="type-other">
@@ -138,7 +140,7 @@
               viewBox="0 0 24 24"
               fill="none"
               xmlns="http://www.w3.org/2000/svg"
-            >
+              >
               <path
                 fill-rule="evenodd"
                 clip-rule="evenodd"
@@ -149,15 +151,16 @@
             <div>אחר</div>
           </div>
           <div class="type-options">
-            <div
-              *ngFor="let option of otherTypeOptions; trackBy: trackByOtherType"
-              [id]="option.id"
-              class="type-option"
-              (click)="onOptionClick($event)"
-              [ngClass]="{ 'selected-option': selectedOptionsSet.has(option.id) }"
-            >
-              {{ option.label }}
-            </div>
+            @for (option of otherTypeOptions; track trackByOtherType($index, option)) {
+              <div
+                [id]="option.id"
+                class="type-option"
+                (click)="onOptionClick($event)"
+                [ngClass]="{ 'selected-option': selectedOptionsSet.has(option.id) }"
+                >
+                {{ option.label }}
+              </div>
+            }
           </div>
         </div>
         <hr />
@@ -175,7 +178,7 @@
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         class="pseudo-drop-button_buttonIcon__ePgkI"
-      >
+        >
         <path
           d="M17.695 8.675a.75.75 0 011.13.98l-.073.085-6.18 6.136a.75.75 0 01-.976.07l-.084-.074L5.41 9.727a.75.75 0 01.98-1.13l.084.074 5.574 5.612 5.647-5.608z"
           fill="currentColor"
@@ -185,7 +188,7 @@
         class="price-dropdown"
         [class.hidden]="hiddenDisplayedClass !== 'price'"
         (click)="stopPropagation($event)"
-      >
+        >
         <div class="price-inputs">
           <div class="price-input">
             <span class="currency">₪</span>
@@ -194,7 +197,7 @@
               [(ngModel)]="minPrice"
               (input)="onPriceInput('min')"
               placeholder="מחיר מינימלי"
-            />
+              />
           </div>
           <div class="separator">-</div>
           <div class="price-input">
@@ -204,7 +207,7 @@
               [(ngModel)]="maxPrice"
               (input)="onPriceInput('max')"
               placeholder="מחיר מקסימלי"
-            />
+              />
           </div>
         </div>
         <div class="price-slider">
@@ -222,7 +225,7 @@
               [max]="20000"
               [(ngModel)]="minPriceValue"
               (input)="onMinSliderChange()"
-            />
+              />
             <input
               type="range"
               class="max-slider"
@@ -230,7 +233,7 @@
               [max]="20000"
               [(ngModel)]="maxPriceValue"
               (input)="onMaxSliderChange()"
-            />
+              />
           </div>
           <div class="slider-markers">
             <span>₪0</span>
@@ -252,7 +255,7 @@
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         class="pseudo-drop-button_buttonIcon__ePgkI"
-      >
+        >
         <path
           d="M17.695 8.675a.75.75 0 011.13.98l-.073.085-6.18 6.136a.75.75 0 01-.976.07l-.084-.074L5.41 9.727a.75.75 0 01.98-1.13l.084.074 5.574 5.612 5.647-5.608z"
           fill="currentColor"
@@ -262,16 +265,17 @@
         class="rooms-dropdown"
         [class.hidden]="hiddenDisplayedClass !== 'rooms'"
         (click)="stopPropagation($event)"
-      >
+        >
         <div class="rooms-grid">
-          <div
-            *ngFor="let room of roomOptions; trackBy: trackByRoom"
-            class="room-option"
-            [ngClass]="{ selected: selectedRoomsSet.has(room) }"
-            (click)="toggleRoomSelection(room)"
-          >
-            {{ room }}
-          </div>
+          @for (room of roomOptions; track trackByRoom($index, room)) {
+            <div
+              class="room-option"
+              [ngClass]="{ selected: selectedRoomsSet.has(room) }"
+              (click)="toggleRoomSelection(room)"
+              >
+              {{ room }}
+            </div>
+          }
         </div>
       </div>
     </div>
@@ -282,7 +286,7 @@
         viewBox="0 0 24 24"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-      >
+        >
         <path
           fill-rule="evenodd"
           clip-rule="evenodd"
@@ -307,7 +311,7 @@
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         class="create-alert-button_alertInactiveIcon__V557R"
-      >
+        >
         <path
           fill-rule="evenodd"
           clip-rule="evenodd"
@@ -327,7 +331,7 @@
     title="סינונים נוספים"
     width="500px"
     position="top"
-  >
+    >
     <div section="1">
       <h3 class="section-title">מאפייני מודעה</h3>
       <div class="checkbox-grid">
@@ -369,14 +373,14 @@
           class="grid-item"
           [class.selected]="selectedFeaturesSet.has('חניה')"
           (click)="toggleFeature('חניה')"
-        >
+          >
           <svg
             width="1em"
             height="1em"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-          >
+            >
             <path
               fill-rule="evenodd"
               clip-rule="evenodd"
@@ -390,14 +394,14 @@
           class="grid-item"
           [class.selected]="selectedFeaturesSet.has('מעלית')"
           (click)="toggleFeature('מעלית')"
-        >
+          >
           <svg
             width="1em"
             height="1em"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-          >
+            >
             <path
               fill-rule="evenodd"
               clip-rule="evenodd"
@@ -429,14 +433,14 @@
           class="grid-item"
           [class.selected]="selectedFeaturesSet.has('ממ״ד')"
           (click)="toggleFeature('ממ״ד')"
-        >
+          >
           <svg
             width="1em"
             height="1em"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-          >
+            >
             <path
               d="M17.265 3.712l-5.012-1.671a.8.8 0 00-.506 0L6.735 3.712A3.994 3.994 0 004 7.507V11.6c0 6.05 7.36 9.392 7.675 9.531a.799.799 0 00.65 0c.315-.139 7.675-3.48 7.675-9.53V7.506a3.994 3.994 0 01-2.735-3.795zM18.4 11.6c0 4.364-5.055 7.227-6.4 7.912-1.346-.683-6.4-3.537-6.4-7.912V7.507A2.4 2.4 0 017.242 5.23L12 3.643l4.758 1.587A2.4 2.4 0 0118.4 7.507V11.6z"
               fill="currentColor"
@@ -452,14 +456,14 @@
           class="grid-item"
           [class.selected]="selectedFeaturesSet.has('מרפסת')"
           (click)="toggleFeature('מרפסת')"
-        >
+          >
           <svg
             width="1em"
             height="1em"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-          >
+            >
             <path
               fill-rule="evenodd"
               clip-rule="evenodd"
@@ -473,14 +477,14 @@
           class="grid-item"
           [class.selected]="selectedFeaturesSet.has('מיזוג')"
           (click)="toggleFeature('מיזוג')"
-        >
+          >
           <svg
             width="1em"
             height="1em"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-          >
+            >
             <path d="M7.5 9a.5.5 0 000 1h9a.5.5 0 000-1h-9z" fill="currentColor"></path>
             <path
               fill-rule="evenodd"
@@ -499,14 +503,14 @@
           class="grid-item"
           [class.selected]="selectedFeaturesSet.has('מחסן')"
           (click)="toggleFeature('מחסן')"
-        >
+          >
           <svg
             width="1em"
             height="1em"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-          >
+            >
             <path
               fill-rule="evenodd"
               clip-rule="evenodd"
@@ -526,14 +530,14 @@
           class="grid-item"
           [class.selected]="selectedFeaturesSet.has('משופצת')"
           (click)="toggleFeature('משופצת')"
-        >
+          >
           <svg
             width="1em"
             height="1em"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-          >
+            >
             <path
               fill-rule="evenodd"
               clip-rule="evenodd"
@@ -547,14 +551,14 @@
           class="grid-item"
           [class.selected]="selectedFeaturesSet.has('גישה לנכים')"
           (click)="toggleFeature('גישה לנכים')"
-        >
+          >
           <svg
             width="1em"
             height="1em"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-          >
+            >
             <path
               fill-rule="evenodd"
               clip-rule="evenodd"
@@ -580,14 +584,14 @@
           class="grid-item"
           [class.selected]="selectedFeaturesSet.has('סורגים')"
           (click)="toggleFeature('סורגים')"
-        >
+          >
           <svg
             width="1em"
             height="1em"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-          >
+            >
             <path
               fill-rule="evenodd"
               clip-rule="evenodd"
@@ -603,14 +607,14 @@
           class="grid-item"
           [class.selected]="selectedFeaturesSet.has('מרוהטת')"
           (click)="toggleFeature('מרוהטת')"
-        >
+          >
           <svg
             width="1em"
             height="1em"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-          >
+            >
             <path
               fill-rule="evenodd"
               clip-rule="evenodd"
@@ -630,14 +634,14 @@
           class="grid-item"
           [class.selected]="selectedFeaturesSet.has('בבלעדיות')"
           (click)="toggleFeature('בבלעדיות')"
-        >
+          >
           <svg
             width="1em"
             height="1em"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-          >
+            >
             <path
               fill-rule="evenodd"
               clip-rule="evenodd"
@@ -651,14 +655,14 @@
           class="grid-item"
           [class.selected]="selectedFeaturesSet.has('חיות מחמד')"
           (click)="toggleFeature('חיות מחמד')"
-        >
+          >
           <svg
             width="1em"
             height="1em"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-          >
+            >
             <path
               fill-rule="evenodd"
               clip-rule="evenodd"
@@ -672,14 +676,14 @@
           class="grid-item"
           [class.selected]="selectedFeaturesSet.has('לשותפים')"
           (click)="toggleFeature('לשותפים')"
-        >
+          >
           <svg
             width="1em"
             height="1em"
             viewBox="0 0 24 24"
             fill="none"
             xmlns="http://www.w3.org/2000/svg"
-          >
+            >
             <path
               fill-rule="evenodd"
               clip-rule="evenodd"
@@ -700,7 +704,7 @@
             id="condition1"
             [checked]="selectedConditionsSet.has('חדש מקבלן')"
             (change)="toggleCondition('חדש מקבלן')"
-          />
+            />
           <label for="condition1">חדש מקבלן (לא גרו בכלל)</label>
         </div>
         <div class="checkbox-wrapper">
@@ -709,7 +713,7 @@
             id="condition2"
             [checked]="selectedConditionsSet.has('חדש')"
             (change)="toggleCondition('חדש')"
-          />
+            />
           <label for="condition2">חדש (נכס בן עד 10 שנים)</label>
         </div>
         <div class="checkbox-wrapper">
@@ -718,7 +722,7 @@
             id="condition3"
             [checked]="selectedConditionsSet.has('משופץ')"
             (change)="toggleCondition('משופץ')"
-          />
+            />
           <label for="condition3">משופץ (שופץ ב-5 שנים האחרונות)</label>
         </div>
         <div class="checkbox-wrapper">
@@ -727,7 +731,7 @@
             id="condition4"
             [checked]="selectedConditionsSet.has('במצב שמור')"
             (change)="toggleCondition('במצב שמור')"
-          />
+            />
           <label for="condition4">במצב שמור (במצב טוב, לא שופץ)</label>
         </div>
         <div class="checkbox-wrapper">
@@ -736,7 +740,7 @@
             id="condition5"
             [checked]="selectedConditionsSet.has('דרוש שיפוץ')"
             (change)="toggleCondition('דרוש שיפוץ')"
-          />
+            />
           <label for="condition5">דרוש שיפוץ (זקוק לעבודת שיפוץ)</label>
         </div>
       </div>
@@ -751,14 +755,15 @@
             aria-label="Floor to"
             [(ngModel)]="floorRange.to"
             (change)="onFloorToChange(+$any($event.target).value)"
-          >
-            <option value="-1">מרתף</option>
-            <option
-              *ngFor="let i of [].constructor(20); let idx = index; trackBy: trackByIndex"
-              [value]="idx + 1"
             >
-              {{ idx + 1 }}
-            </option>
+            <option value="-1">מרתף</option>
+            @for (i of [].constructor(20); track trackByIndex(idx, i); let idx = $index) {
+              <option
+                [value]="idx + 1"
+                >
+                {{ idx + 1 }}
+              </option>
+            }
           </select>
           <span class="separator">-</span>
           <select
@@ -766,14 +771,15 @@
             aria-label="Floor from"
             [(ngModel)]="floorRange.from"
             (change)="onFloorFromChange(+$any($event.target).value)"
-          >
-            <option value="20">+20</option>
-            <option
-              *ngFor="let i of [].constructor(20); let idx = index; trackBy: trackByIndex"
-              [value]="idx + 1"
             >
-              {{ idx + 1 }}
-            </option>
+            <option value="20">+20</option>
+            @for (i of [].constructor(20); track trackByIndex(idx, i); let idx = $index) {
+              <option
+                [value]="idx + 1"
+                >
+                {{ idx + 1 }}
+              </option>
+            }
           </select>
         </div>
         <div class="range-slider">
@@ -785,7 +791,7 @@
             step="1"
             [(ngModel)]="floorRange.to"
             (input)="onFloorToChange(+$any($event.target).value)"
-          />
+            />
         </div>
       </div>
     </div>
@@ -802,7 +808,7 @@
             placeholder="0"
             min="0"
             max="500"
-          />
+            />
           <span class="separator">-</span>
           <input
             type="number"
@@ -812,7 +818,7 @@
             placeholder="+500"
             min="0"
             max="500"
-          />
+            />
         </div>
         <div class="range-slider">
           <input
@@ -823,7 +829,7 @@
             step="10"
             [(ngModel)]="sizeRange.to"
             (input)="onSizeToChange(+$any($event.target).value)"
-          />
+            />
         </div>
       </div>
     </div>
@@ -839,7 +845,7 @@
             placeholder="0"
             min="0"
             max="500"
-          />
+            />
           <span class="separator">-</span>
           <input
             type="number"
@@ -849,7 +855,7 @@
             placeholder="+500"
             min="0"
             max="500"
-          />
+            />
         </div>
         <div class="range-slider">
           <input
@@ -860,7 +866,7 @@
             step="10"
             [(ngModel)]="builtRange.to"
             (input)="onBuiltToChange(+$any($event.target).value)"
-          />
+            />
         </div>
       </div>
     </div>
@@ -874,7 +880,7 @@
             class="form-control"
             [(ngModel)]="entryDate"
             (change)="onEntryDateChange($event)"
-          />
+            />
         </div>
         <div class="immediate-checkbox">
           <input
@@ -882,7 +888,7 @@
             id="immediateEntry"
             [(ngModel)]="immediateEntry"
             (change)="onImmediateEntryChange($event)"
-          />
+            />
           <label for="immediateEntry">כניסה מיידית</label>
         </div>
       </div>
@@ -897,7 +903,7 @@
           [(ngModel)]="freeSearchText"
           (input)="onFreeSearchChange($event)"
           placeholder="חיפוש חופשי"
-        />
+          />
       </div>
     </div>
   </app-modal>

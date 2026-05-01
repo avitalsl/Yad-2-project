@@ -1,4 +1,4 @@
-<ng-container *ngIf="routerLink; else staticLogo">
+@if (routerLink) {
   <img
     [src]="src"
     [alt]="alt"
@@ -6,9 +6,8 @@
     [routerLink]="routerLink"
     style="cursor: pointer"
     tabindex="0"
-  />
-</ng-container>
-
-<ng-template #staticLogo>
+    />
+} @else {
   <img [src]="src" [alt]="alt" [class]="cssClass" />
-</ng-template>
+}
+

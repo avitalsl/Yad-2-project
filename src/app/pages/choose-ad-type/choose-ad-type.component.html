@@ -3,24 +3,31 @@
   <div class="title">אני רוצה לפרסם מודעה בלוח...</div>
   <div class="types-container">
     <div class="types-grid">
-      <div
-        *ngFor="let adType of adTypes; let i = index; trackBy: trackByAdType"
-        class="ad-type {{ adType.id }}"
-        (mouseover)="showButton(i)"
-        (mouseout)="hideButton()"
-        [routerLink]="adType.route"
-      >
-        <img [src]="adType.icon" [alt]="adType.name" />
-        <span>{{ adType.name }}</span>
-        <div class="button-container">
-          <span *ngIf="hoveredIndex !== i">{{ adType.description }}</span>
-          <button *ngIf="hoveredIndex === i">מתחילים</button>
+      @for (adType of adTypes; track trackByAdType(i, adType); let i = $index) {
+        <div
+          class="ad-type {{ adType.id }}"
+          (mouseover)="showButton(i)"
+          (mouseout)="hideButton()"
+          [routerLink]="adType.route"
+          >
+          <img [src]="adType.icon" [alt]="adType.name" />
+          <span>{{ adType.name }}</span>
+          <div class="button-container">
+            @if (hoveredIndex !== i) {
+              <span>{{ adType.description }}</span>
+            }
+            @if (hoveredIndex === i) {
+              <button>מתחילים</button>
+            }
+          </div>
         </div>
-      </div>
+      }
       <div class="last-five-ads" routerLink="/not-found">
-        <div *ngFor="let ad of lastFiveAds; trackBy: trackByLastAd" class="ad-type {{ ad.id }}">
-          {{ ad.name }}
-        </div>
+        @for (ad of lastFiveAds; track trackByLastAd($index, ad)) {
+          <div class="ad-type {{ ad.id }}">
+            {{ ad.name }}
+          </div>
+        }
       </div>
     </div>
   </div>

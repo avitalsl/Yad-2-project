@@ -8,7 +8,7 @@ describe('SmallAdComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [SmallAdComponent],
+      imports: [SmallAdComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(SmallAdComponent);

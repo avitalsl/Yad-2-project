@@ -14,46 +14,49 @@
           [(selectedOption)]="selectedRoomsOption"
           formControlName="numOfRooms"
           [hasError]="formService.hasFieldError(form, 'numOfRooms')"
-        >
+          >
         </app-dropdown>
       </div>
       <div class="bathromms">
         <label for="bathrooms">חדרי מקלחת</label>
         <div class="bathroom-options">
-          <button
-            type="button"
-            *ngFor="let bathroom of bathrooms"
-            (click)="selectBathroomOptions(bathroom)"
-            [class.active]="bathroom === selectedBathroomOption"
-          >
-            {{ bathroom }}
-          </button>
+          @for (bathroom of bathrooms; track bathroom) {
+            <button
+              type="button"
+              (click)="selectBathroomOptions(bathroom)"
+              [class.active]="bathroom === selectedBathroomOption"
+              >
+              {{ bathroom }}
+            </button>
+          }
         </div>
       </div>
       <div class="parking">
         <label for="parkings">חניה</label>
         <div class="parking-options">
-          <button
-            type="button"
-            *ngFor="let parking of parkings"
-            (click)="selectParkingOptions(parking)"
-            [class.active]="parking === selectedParkingOption"
-          >
-            {{ parking }}
-          </button>
+          @for (parking of parkings; track parking) {
+            <button
+              type="button"
+              (click)="selectParkingOptions(parking)"
+              [class.active]="parking === selectedParkingOption"
+              >
+              {{ parking }}
+            </button>
+          }
         </div>
       </div>
       <div class="balcony">
         <label for="balcony">מרפסת</label>
         <div class="balcony-options">
-          <button
-            type="button"
-            *ngFor="let balcony of balconyOptions"
-            (click)="selectBalconyOptions(balcony)"
-            [class.active]="balcony === selectedBalconyOption"
-          >
-            {{ balcony }}
-          </button>
+          @for (balcony of balconyOptions; track balcony) {
+            <button
+              type="button"
+              (click)="selectBalconyOptions(balcony)"
+              [class.active]="balcony === selectedBalconyOption"
+              >
+              {{ balcony }}
+            </button>
+          }
         </div>
       </div>
     </div>
@@ -61,15 +64,16 @@
     <div class="property-features">
       <h3>מאפייני הנכס</h3>
       <div class="features-container">
-        <button
-          type="button"
-          *ngFor="let detail of propertyDetails"
-          (click)="selectPropertyDetail(detail.name)"
-          [class.active]="isPropertyDetailSelected(detail.name)"
-        >
-          <div [innerHTML]="detail.icon" class="button-icon"></div>
-          {{ detail.name }}
-        </button>
+        @for (detail of propertyDetails; track detail) {
+          <button
+            type="button"
+            (click)="selectPropertyDetail(detail.name)"
+            [class.active]="isPropertyDetailSelected(detail.name)"
+            >
+            <div [innerHTML]="detail.icon" class="button-icon"></div>
+            {{ detail.name }}
+          </button>
+        }
       </div>
     </div>
     <div class="property-details">

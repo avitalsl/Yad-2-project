@@ -1,5 +1,7 @@
 <div class="results-list">
-  <div class="ad" *ngFor="let ad of adsToDisplay">
-    <app-ad [rentAd]="ad"></app-ad>
-  </div>
+  @for (ad of adsToDisplay; track ad) {
+    <div class="ad">
+      <app-ad [rentAd]="ad"></app-ad>
+    </div>
+  }
 </div>
