@@ -21,7 +21,11 @@ import { LogoComponent } from './components/logo/logo.component';
  * contain business logic specific to any feature.
  */
 @NgModule({
-  declarations: [
+  imports: [
+    CommonModule,
+    ReactiveFormsModule,
+    FormsModule,
+    RouterModule,
     ButtonComponent,
     DropdownComponent,
     DeviderComponent,
@@ -29,7 +33,6 @@ import { LogoComponent } from './components/logo/logo.component';
     SmallAdComponent,
     LogoComponent,
   ],
-  imports: [CommonModule, ReactiveFormsModule, FormsModule, RouterModule],
   exports: [
     // Modules
     CommonModule,

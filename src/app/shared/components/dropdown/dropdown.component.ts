@@ -1,14 +1,15 @@
 import {
   Component,
   DestroyRef,
-  Input,
-  HostListener,
-  Output,
   EventEmitter,
-  forwardRef,
+  HostListener,
+  Input,
+  Output,
   OnInit,
+  forwardRef,
   inject,
 } from '@angular/core';
+import { CommonModule } from '@angular/common';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { DropdownService } from '../../services/dropdown.service';
@@ -16,6 +17,8 @@ import { DropdownOption } from '../../../models/dropdown-option.model';
 
 @Component({
   selector: 'app-dropdown',
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './dropdown.component.html',
   styleUrl: './dropdown.component.scss',
   providers: [
@@ -24,6 +27,8 @@ import { DropdownOption } from '../../../models/dropdown-option.model';
 })
 export class DropdownComponent implements ControlValueAccessor, OnInit {
   private readonly destroyRef = inject(DestroyRef);
+  private readonly dropdownService = inject(DropdownService);
+
   @Input() options: DropdownOption[] = [];
   @Input() placeholder: string = 'Select an option';
   @Input() selectedOption: DropdownOption | null = null;
@@ -36,8 +41,6 @@ export class DropdownComponent implements ControlValueAccessor, OnInit {
 
   private onChange: (value: string | null) => void = () => {};
   private onTouched: () => void = () => {};
-
-  constructor(private dropdownService: DropdownService) {}
 
   ngOnInit(): void {
     this.dropdownService.dropdownStateChange
