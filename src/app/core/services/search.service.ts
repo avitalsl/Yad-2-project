@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
 import Fuse from 'fuse.js';
 import { Ad } from '../../models/ad.model';
@@ -18,6 +18,9 @@ const SEARCHABLE_FIELDS: ReadonlyArray<keyof Ad> = [
   providedIn: 'root',
 })
 export class SearchService {
+  private readonly dataService = inject(DataService);
+  private readonly filterState = inject(FilterStateService);
+
   private readonly filteredAdsSubject = new BehaviorSubject<Ad[]>([]);
   readonly filteredAds$ = this.filteredAdsSubject.asObservable();
 
@@ -26,10 +29,7 @@ export class SearchService {
 
   private fuse: Fuse<Ad>;
 
-  constructor(
-    private dataService: DataService,
-    private filterState: FilterStateService
-  ) {
+  constructor() {
     const ads = this.dataService.getAds();
     this.fuse = this.createFuse(ads);
     this.filteredAdsSubject.next(ads);

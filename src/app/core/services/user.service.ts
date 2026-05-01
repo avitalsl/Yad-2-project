@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import { DataService } from './data.service';
 import { User } from '../../models/user.model';
@@ -8,14 +8,12 @@ import { Router } from '@angular/router';
   providedIn: 'root',
 })
 export class UserService {
+  private readonly dataService = inject(DataService);
+  private readonly router = inject(Router);
+
   isLoggedInSubject: BehaviorSubject<boolean> = new BehaviorSubject<boolean>(true);
   isLoggedIn = this.isLoggedInSubject.asObservable();
   loggedInUser: User | null = null;
-
-  constructor(
-    private dataService: DataService,
-    private router: Router
-  ) {}
 
   setLoggedIn(value: boolean) {
     this.isLoggedInSubject.next(value);

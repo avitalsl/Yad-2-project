@@ -1,13 +1,9 @@
-import { Injectable, OnInit } from '@angular/core';
+import { Injectable, inject } from '@angular/core';
 import { Ad } from '../../models/ad.model';
 import { DataService } from './data.service';
 
-@Injectable({
-  providedIn: 'root',
-})
-export class AdsService implements OnInit {
-  private selectedAd: Ad | null = null;
-  private newAd: Ad = {
+function createEmptyAd(): Ad {
+  return {
     id: '',
     location: '',
     street: '',
@@ -44,10 +40,15 @@ export class AdsService implements OnInit {
     images: [],
     videos: [],
   };
+}
 
-  constructor(private dataService: DataService) {}
-
-  ngOnInit(): void {}
+@Injectable({
+  providedIn: 'root',
+})
+export class AdsService {
+  private readonly dataService = inject(DataService);
+  private selectedAd: Ad | null = null;
+  private newAd: Ad = createEmptyAd();
 
   setSelectedAd(ad: Ad) {
     this.selectedAd = ad;
@@ -93,43 +94,7 @@ export class AdsService implements OnInit {
   }
 
   resetNewAd(): void {
-    this.newAd = {
-      id: '',
-      location: '',
-      street: '',
-      houseNumber: '',
-      floor: '',
-      totalFloors: 1,
-      onPillars: false,
-      neighborhood: '',
-      area: '',
-      type: '',
-      condition: '',
-      directions: 1,
-      view: 1,
-      rearProperty: false,
-      updates: false,
-      numOfRooms: '',
-      bathrooms: '',
-      parking: '',
-      balcony: '',
-      propertyCharacteristics: [''],
-      propertyDescription: '',
-      numOfPayments: '',
-      houseCommitteeFee: '',
-      propertyTax: '',
-      builtSquareMeters: '',
-      gardenSquareMeters: '',
-      totalSquareMeters: '',
-      price: '',
-      pricePerSquareMeter: '',
-      entryDate: '',
-      immediateEntry: '',
-      isFlexible: '',
-      isLongTerm: '',
-      images: [],
-      videos: [],
-    };
+    this.newAd = createEmptyAd();
   }
 
   getAdImages(): string[] {
