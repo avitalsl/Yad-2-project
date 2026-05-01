@@ -1,5 +1,6 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject, Subject } from 'rxjs';
+import { Injectable, Signal, signal } from '@angular/core';
+import { takeUntilDestroyed, toObservable } from '@angular/core/rxjs-interop';
+import { Observable, Subject } from 'rxjs';
 import { debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
 export interface RangeValue {
@@ -15,126 +16,124 @@ const defaultBuiltRange = (): RangeValue => ({ from: 1950, to: new Date().getFul
   providedIn: 'root',
 })
 export class FilterStateService {
-  private readonly selectedPropertyFeatures = new BehaviorSubject<string[]>([]);
-  readonly selectedPropertyFeatures$ = this.selectedPropertyFeatures.asObservable();
+  private readonly _selectedPropertyFeatures = signal<string[]>([]);
+  readonly selectedPropertyFeatures: Signal<string[]> = this._selectedPropertyFeatures.asReadonly();
+  readonly selectedPropertyFeatures$ = toObservable(this._selectedPropertyFeatures);
 
-  private readonly selectedPropertyConditions = new BehaviorSubject<string[]>([]);
-  readonly selectedPropertyConditions$ = this.selectedPropertyConditions.asObservable();
+  private readonly _selectedPropertyConditions = signal<string[]>([]);
+  readonly selectedPropertyConditions: Signal<string[]> =
+    this._selectedPropertyConditions.asReadonly();
+  readonly selectedPropertyConditions$ = toObservable(this._selectedPropertyConditions);
 
-  private readonly selectedPropertyTypes = new BehaviorSubject<string[]>([]);
-  readonly selectedPropertyTypes$ = this.selectedPropertyTypes.asObservable();
+  private readonly _selectedPropertyTypes = signal<string[]>([]);
+  readonly selectedPropertyTypes: Signal<string[]> = this._selectedPropertyTypes.asReadonly();
+  readonly selectedPropertyTypes$ = toObservable(this._selectedPropertyTypes);
 
-  private readonly floorRange = new BehaviorSubject<RangeValue>(DEFAULT_FLOOR_RANGE);
-  readonly floorRange$ = this.floorRange.asObservable();
+  private readonly _floorRange = signal<RangeValue>(DEFAULT_FLOOR_RANGE);
+  readonly floorRange: Signal<RangeValue> = this._floorRange.asReadonly();
 
-  private readonly sizeRange = new BehaviorSubject<RangeValue>(DEFAULT_SIZE_RANGE);
-  readonly sizeRange$ = this.sizeRange.asObservable();
+  private readonly _sizeRange = signal<RangeValue>(DEFAULT_SIZE_RANGE);
+  readonly sizeRange: Signal<RangeValue> = this._sizeRange.asReadonly();
 
-  private readonly builtRange = new BehaviorSubject<RangeValue>(defaultBuiltRange());
-  readonly builtRange$ = this.builtRange.asObservable();
+  private readonly _builtRange = signal<RangeValue>(defaultBuiltRange());
+  readonly builtRange: Signal<RangeValue> = this._builtRange.asReadonly();
 
-  private readonly entryDate = new BehaviorSubject<string>('');
-  readonly entryDate$ = this.entryDate.asObservable();
+  private readonly _entryDate = signal<string>('');
+  readonly entryDate: Signal<string> = this._entryDate.asReadonly();
 
-  private readonly immediateEntry = new BehaviorSubject<boolean>(false);
-  readonly immediateEntry$ = this.immediateEntry.asObservable();
+  private readonly _immediateEntry = signal<boolean>(false);
+  readonly immediateEntry: Signal<boolean> = this._immediateEntry.asReadonly();
 
-  private readonly freeSearchText = new BehaviorSubject<string>('');
-  readonly freeSearchText$ = this.freeSearchText.asObservable();
+  private readonly _freeSearchText = signal<string>('');
+  readonly freeSearchText: Signal<string> = this._freeSearchText.asReadonly();
+  readonly freeSearchText$: Observable<string> = toObservable(this._freeSearchText);
 
   private readonly freeSearchInput = new Subject<string>();
 
   constructor() {
     this.freeSearchInput
-      .pipe(debounceTime(300), distinctUntilChanged())
-      .subscribe((text) => this.freeSearchText.next(text));
+      .pipe(debounceTime(300), distinctUntilChanged(), takeUntilDestroyed())
+      .subscribe((text) => this._freeSearchText.set(text));
   }
 
   togglePropertyFeature(feature: string): void {
-    this.toggleInList(this.selectedPropertyFeatures, feature);
+    this._selectedPropertyFeatures.update((current) => toggleInList(current, feature));
   }
 
   getSelectedPropertyFeatures(): string[] {
-    return this.selectedPropertyFeatures.value;
+    return this._selectedPropertyFeatures();
   }
 
   togglePropertyCondition(condition: string): void {
-    this.toggleInList(this.selectedPropertyConditions, condition);
+    this._selectedPropertyConditions.update((current) => toggleInList(current, condition));
   }
 
   getSelectedPropertyConditions(): string[] {
-    return this.selectedPropertyConditions.value;
+    return this._selectedPropertyConditions();
   }
 
   addPropertyType(id: string): void {
-    const current = this.selectedPropertyTypes.value;
-    if (!current.includes(id)) {
-      this.selectedPropertyTypes.next([...current, id]);
-    }
+    this._selectedPropertyTypes.update((current) =>
+      current.includes(id) ? current : [...current, id]
+    );
   }
 
   removePropertyType(id: string): void {
-    const current = this.selectedPropertyTypes.value;
-    const index = current.indexOf(id);
-    if (index !== -1) {
-      const next = [...current];
-      next.splice(index, 1);
-      this.selectedPropertyTypes.next(next);
-    }
+    this._selectedPropertyTypes.update((current) => current.filter((x) => x !== id));
   }
 
   updateSelectedPropertyTypes(ids: string[]): void {
-    this.selectedPropertyTypes.next([...ids]);
+    this._selectedPropertyTypes.set([...ids]);
   }
 
   getSelectedPropertyTypes(): string[] {
-    return this.selectedPropertyTypes.value;
+    return this._selectedPropertyTypes();
   }
 
   updateFloorRange(range: RangeValue): boolean {
     if (!isValidRange(range, 0, 100)) return false;
-    this.floorRange.next(range);
+    this._floorRange.set(range);
     return true;
   }
 
   updateSizeRange(range: RangeValue): boolean {
     if (!isValidRange(range, 0, 1000)) return false;
-    this.sizeRange.next(range);
+    this._sizeRange.set(range);
     return true;
   }
 
   updateBuiltRange(range: RangeValue): boolean {
     if (!isValidRange(range, 1800, new Date().getFullYear())) return false;
-    this.builtRange.next(range);
+    this._builtRange.set(range);
     return true;
   }
 
   getFloorRange(): RangeValue {
-    return this.floorRange.value;
+    return this._floorRange();
   }
 
   getSizeRange(): RangeValue {
-    return this.sizeRange.value;
+    return this._sizeRange();
   }
 
   getBuiltRange(): RangeValue {
-    return this.builtRange.value;
+    return this._builtRange();
   }
 
   updateEntryDate(date: string): void {
-    this.entryDate.next(date);
+    this._entryDate.set(date);
   }
 
   getEntryDate(): string {
-    return this.entryDate.value;
+    return this._entryDate();
   }
 
   updateImmediateEntry(immediate: boolean): void {
-    this.immediateEntry.next(immediate);
+    this._immediateEntry.set(immediate);
   }
 
   getImmediateEntry(): boolean {
-    return this.immediateEntry.value;
+    return this._immediateEntry();
   }
 
   setFreeSearchText(text: string): void {
@@ -142,32 +141,28 @@ export class FilterStateService {
   }
 
   getFreeSearchText(): string {
-    return this.freeSearchText.value;
+    return this._freeSearchText();
   }
 
   resetAll(): void {
-    this.selectedPropertyFeatures.next([]);
-    this.selectedPropertyConditions.next([]);
-    this.selectedPropertyTypes.next([]);
-    this.floorRange.next(DEFAULT_FLOOR_RANGE);
-    this.sizeRange.next(DEFAULT_SIZE_RANGE);
-    this.builtRange.next(defaultBuiltRange());
-    this.entryDate.next('');
-    this.immediateEntry.next(false);
-    this.freeSearchText.next('');
+    this._selectedPropertyFeatures.set([]);
+    this._selectedPropertyConditions.set([]);
+    this._selectedPropertyTypes.set([]);
+    this._floorRange.set(DEFAULT_FLOOR_RANGE);
+    this._sizeRange.set(DEFAULT_SIZE_RANGE);
+    this._builtRange.set(defaultBuiltRange());
+    this._entryDate.set('');
+    this._immediateEntry.set(false);
+    this._freeSearchText.set('');
   }
+}
 
-  private toggleInList(subject: BehaviorSubject<string[]>, value: string): void {
-    const current = subject.value;
-    const index = current.indexOf(value);
-    if (index === -1) {
-      subject.next([...current, value]);
-    } else {
-      const next = [...current];
-      next.splice(index, 1);
-      subject.next(next);
-    }
-  }
+function toggleInList(list: string[], value: string): string[] {
+  const index = list.indexOf(value);
+  if (index === -1) return [...list, value];
+  const next = [...list];
+  next.splice(index, 1);
+  return next;
 }
 
 function isValidRange(range: RangeValue, min: number, max: number): boolean {

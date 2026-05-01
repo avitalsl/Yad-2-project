@@ -1,38 +1,41 @@
-import { Injectable } from '@angular/core';
-import { BehaviorSubject } from 'rxjs';
+import { Injectable, Signal, signal } from '@angular/core';
+import { toObservable } from '@angular/core/rxjs-interop';
 import { DomSanitizer } from '@angular/platform-browser';
 
 @Injectable()
 export class CreateAddStepsService {
-  private currentOpenedStepSubject = new BehaviorSubject<number | null>(0);
-  currentOpenedStep$ = this.currentOpenedStepSubject.asObservable();
-  private choosenDetailStep3Subject = new BehaviorSubject<string[] | null>([]);
-  choosenDetailStep3$ = this.choosenDetailStep3Subject.asObservable();
+  private readonly _currentOpenedStep = signal<number | null>(0);
+  readonly currentOpenedStep: Signal<number | null> = this._currentOpenedStep.asReadonly();
+  readonly currentOpenedStep$ = toObservable(this._currentOpenedStep);
+
+  private readonly _choosenDetailStep3 = signal<string[] | null>([]);
+  readonly choosenDetailStep3: Signal<string[] | null> = this._choosenDetailStep3.asReadonly();
+  readonly choosenDetailStep3$ = toObservable(this._choosenDetailStep3);
 
   constructor(private sanitizer: DomSanitizer) {}
 
   getCurrentOpenedStep(): number {
-    return this.currentOpenedStepSubject.value ?? 0;
+    return this._currentOpenedStep() ?? 0;
   }
 
   setCurrentOpenedStep(step: number): void {
-    this.currentOpenedStepSubject.next(step);
+    this._currentOpenedStep.set(step);
   }
 
   getNextStep(): void {
-    this.currentOpenedStepSubject.next(this.currentOpenedStepSubject.value! + 1);
+    this._currentOpenedStep.update((current) => (current ?? 0) + 1);
   }
 
   getPreviousStep(): void {
-    this.currentOpenedStepSubject.next(this.currentOpenedStepSubject.value! - 1);
+    this._currentOpenedStep.update((current) => (current ?? 0) - 1);
   }
 
   getChosenDetailsStep3(): string[] {
-    return this.choosenDetailStep3Subject.value ?? [];
+    return this._choosenDetailStep3() ?? [];
   }
 
   setChosenDetailsStep3(details: string[]): void {
-    this.choosenDetailStep3Subject.next(details);
+    this._choosenDetailStep3.set(details);
   }
 
   getPropertyDetailsStep3() {
