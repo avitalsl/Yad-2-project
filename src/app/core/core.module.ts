@@ -1,9 +1,8 @@
 import { NgModule, Optional, SkipSelf } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { HttpClientModule } from '@angular/common/http';
+import { provideHttpClient, withInterceptorsFromDi } from '@angular/common/http';
 import { RouterModule } from '@angular/router';
 
-// Services
 import { SearchService } from './services/search.service';
 import { AdsService } from './services/ads.service';
 import { DataService } from './services/data.service';
@@ -11,9 +10,15 @@ import { UserService } from './services/user.service';
 
 @NgModule({
   declarations: [],
-  imports: [CommonModule, HttpClientModule, RouterModule],
-  providers: [SearchService, AdsService, DataService, UserService],
-  exports: [HttpClientModule, RouterModule],
+  imports: [CommonModule, RouterModule],
+  exports: [RouterModule],
+  providers: [
+    SearchService,
+    AdsService,
+    DataService,
+    UserService,
+    provideHttpClient(withInterceptorsFromDi()),
+  ],
 })
 export class CoreModule {
   constructor(@Optional() @SkipSelf() parentModule: CoreModule) {
