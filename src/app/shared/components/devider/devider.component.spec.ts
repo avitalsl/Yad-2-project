@@ -8,10 +8,9 @@ describe('DeviderComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [DeviderComponent]
-    })
-    .compileComponents();
-    
+      imports: [DeviderComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(DeviderComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

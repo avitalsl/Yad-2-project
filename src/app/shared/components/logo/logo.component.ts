@@ -1,9 +1,13 @@
-import { Component, Input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, Input } from '@angular/core';
+
+import { RouterModule } from '@angular/router';
 
 @Component({
-  selector: 'app-logo',
-  templateUrl: './logo.component.html',
-  styleUrl: './logo.component.scss'
+    selector: 'app-logo',
+    imports: [RouterModule],
+    templateUrl: './logo.component.html',
+    styleUrl: './logo.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class LogoComponent {
   @Input() routerLink?: string;

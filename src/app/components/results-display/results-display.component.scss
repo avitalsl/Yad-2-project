@@ -1,23 +1,23 @@
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
 .results-list {
-    display: flex;
-    flex-direction: column; 
-    gap: 0; 
+  display: flex;
+  flex-direction: column;
+  gap: 0;
 }
 
 .ad {
-    margin: 0;
-    padding: 0;
+  margin: 0;
+  padding: 0;
 }
 
 app-ad {
-    display: block;
-    margin: 0;
-    padding: 0;
-    border: 0;
+  display: block;
+  margin: 0;
+  padding: 0;
+  border: 0;
 }

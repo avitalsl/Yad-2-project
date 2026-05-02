@@ -1,5 +1,14 @@
-import { Component, ViewChildren, QueryList, OnDestroy, ViewChild, ElementRef, ChangeDetectorRef, NgZone } from '@angular/core';
-import { Subscription } from 'rxjs';
+import {
+  Component,
+  ViewChild,
+  ElementRef,
+  ChangeDetectorRef,
+  NgZone,
+  Inject,
+  PLATFORM_ID,
+} from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import { isPlatformBrowser } from '@angular/common';
 import { Step1Component } from '../../components/step1/step1.component';
 import { Step2Component } from '../../components/step2/step2.component';
 import { Step3Component } from '../../components/step3/step3.component';
@@ -10,11 +19,12 @@ import { Step7Component } from '../../components/step7/step7.component';
 import { CreateAddStepsService } from '../../services/create-add-steps.service';
 
 @Component({
-  selector: 'app-create-new-add',
-  templateUrl: './create-new-add.component.html',
-  styleUrls: ['./create-new-add.component.scss']
+    selector: 'app-create-new-add',
+    templateUrl: './create-new-add.component.html',
+    styleUrls: ['./create-new-add.component.scss'],
+    standalone: false
 })
-export class CreateNewAddComponent implements OnDestroy {
+export class CreateNewAddComponent {
   steps = [
     { step: '1', component: Step1Component, header: 'אני רוצה למכור נכס' },
     { step: '2', component: Step2Component, header: 'כתובת הנכס' },
@@ -22,43 +32,38 @@ export class CreateNewAddComponent implements OnDestroy {
     { step: '4', component: Step4Component, header: 'תשלומים, תאריכים ועוד' },
     { step: '5', component: Step5Component, header: 'תמונות וסרטונים' },
     { step: '6', component: Step6Component, header: 'פרטי התקשרות' },
-    { step: '7', component: Step7Component, header: 'בחירת המסלול שלך' }
-  ]
-  @ViewChild('stepElement', { static: false}) stepElement!: ElementRef
-  whoRents: string | null = null
-  openedStep: number | null = 0
-  private subscription: Subscription | null = null
+    { step: '7', component: Step7Component, header: 'בחירת המסלול שלך' },
+  ];
+  @ViewChild('stepElement', { static: false }) stepElement!: ElementRef;
+  whoRents: string | null = null;
+  openedStep: number | null = 0;
 
   constructor(
     private createAddStepsService: CreateAddStepsService,
     private cdr: ChangeDetectorRef,
-    private ngZone: NgZone
+    private ngZone: NgZone,
+    @Inject(PLATFORM_ID) private platformId: Object
   ) {
-    this.subscription = this.createAddStepsService.currentOpenedStep$.subscribe(step => {
-      console.log(`Step changed from ${this.openedStep} to ${step}`);
-      
-      // Use NgZone.run to ensure proper change detection cycle
-      this.ngZone.run(() => {
-        // Update current step
-        this.openedStep = step;
-        
-        // Schedule scroll action after view update
-        setTimeout(() => {
-          console.log('Scrolling to top');
-          this.scrollToTop();
-        }, 100);
-      });
-    });
-  }
+    this.createAddStepsService.currentOpenedStep$
+      .pipe(takeUntilDestroyed())
+      .subscribe((step) => {
+        console.log(`Step changed from ${this.openedStep} to ${step}`);
 
-  ngOnDestroy(): void {
-    this.subscription?.unsubscribe()
+        this.ngZone.run(() => {
+          this.openedStep = step;
+
+          setTimeout(() => {
+            console.log('Scrolling to top');
+            this.scrollToTop();
+          }, 100);
+        });
+      });
   }
 
   scrollToElement(index: number): void {
     // Force change detection before scrolling
     this.cdr.detectChanges();
-    
+
     // Run scroll outside of Angular zone for better performance
     this.ngZone.runOutsideAngular(() => {
       setTimeout(() => {
@@ -67,7 +72,9 @@ export class CreateNewAddComponent implements OnDestroy {
           this.stepElement.nativeElement.scrollIntoView({ behavior: 'smooth', block: 'start' });
         } else {
           console.log('Step element not found, scrolling to top');
-          window.scrollTo({ top: 0, behavior: 'smooth' });
+          if (isPlatformBrowser(this.platformId)) {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+          }
         }
       }, 200);
     });
@@ -81,6 +88,8 @@ export class CreateNewAddComponent implements OnDestroy {
   }
 
   scrollToTop(): void {
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    if (isPlatformBrowser(this.platformId)) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
   }
 }

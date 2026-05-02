@@ -5,30 +5,34 @@ import { User } from '../../models/user.model';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-subscribe-page',
-  templateUrl: './subscribe-page.component.html',
-  styleUrl: './subscribe-page.component.scss'
+    selector: 'app-subscribe-page',
+    templateUrl: './subscribe-page.component.html',
+    styleUrl: './subscribe-page.component.scss',
+    standalone: false
 })
 export class SubscribePageComponent implements OnInit {
-  subscribeForm: FormGroup | any
-  mail: AbstractControl | any
-  password: AbstractControl | any
-  confirmPassword: AbstractControl | any
-  invalidMessageDisplayed: boolean = false
-  errorMessage: string = ''
-  isLoading: boolean = false
+  subscribeForm!: FormGroup;
+  mail!: AbstractControl;
+  password!: AbstractControl;
+  confirmPassword!: AbstractControl;
+  invalidMessageDisplayed: boolean = false;
+  errorMessage: string = '';
+  isLoading: boolean = false;
 
-  constructor(private userService: UserService, private router: Router) { }
+  constructor(
+    private userService: UserService,
+    private router: Router
+  ) {}
 
   ngOnInit(): void {
     this.subscribeForm = new FormGroup({
       mail: new FormControl('', [Validators.required, Validators.email]),
       password: new FormControl('', [Validators.required, Validators.minLength(6)]),
-      confirmPassword: new FormControl('', Validators.required)
-    })
-    this.mail = this.subscribeForm.get('mail')
-    this.password = this.subscribeForm.get('password')
-    this.confirmPassword = this.subscribeForm.get('confirmPassword')
+      confirmPassword: new FormControl('', Validators.required),
+    });
+    this.mail = this.subscribeForm.get('mail')!;
+    this.password = this.subscribeForm.get('password')!;
+    this.confirmPassword = this.subscribeForm.get('confirmPassword')!;
   }
 
   displayInvalidMessage(): void {
@@ -39,7 +43,7 @@ export class SubscribePageComponent implements OnInit {
     // Reset error states
     this.invalidMessageDisplayed = false;
     this.errorMessage = '';
-    
+
     // Validate form
     if (!this.subscribeForm.valid) {
       this.invalidMessageDisplayed = true;
@@ -57,7 +61,7 @@ export class SubscribePageComponent implements OnInit {
     // Create user object
     const newUser: User = {
       mail: this.mail.value,
-      password: this.password.value
+      password: this.password.value,
     };
 
     // Check if user already exists
@@ -73,13 +77,12 @@ export class SubscribePageComponent implements OnInit {
     try {
       // Add user to the system
       this.userService.addSubscribedUser(newUser);
-      
+
       // Automatically log in the new user
       this.userService.logInUser(newUser);
-      
+
       // Success - user will be redirected by logInUser method
       console.log('User registered and logged in successfully');
-      
     } catch (error) {
       this.invalidMessageDisplayed = true;
       this.errorMessage = 'אירעה שגיאה בעת ההרשמה. אנא נסה שוב';

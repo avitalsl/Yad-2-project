@@ -8,10 +8,9 @@ describe('NoMessagesComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [NoMessagesComponent]
-    })
-    .compileComponents();
-    
+      declarations: [NoMessagesComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(NoMessagesComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

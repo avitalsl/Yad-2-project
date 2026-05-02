@@ -1,89 +1,159 @@
 <div class="main-container">
-    <div class="right-container">
-        <div class="right-inner-container">
-            <div class="logo">
-                <app-logo routerLink="/search-results" cssClass="logo"></app-logo>
+  <div class="right-container">
+    <div class="right-inner-container">
+      <div class="logo">
+        <app-logo routerLink="/search-results" cssClass="logo"></app-logo>
+      </div>
+      <a href="" class="login-brokers">כניסה למתווכים</a>
+      <div class="login-box">
+        <div class="title">היי, טוב לראות אותך</div>
+        <form action="" [formGroup]="loginForm" (ngSubmit)="onSubmitLoginForm()">
+          <div
+            class="input-container"
+            [ngClass]="{ 'has-error': invalidMessageDisplayed && mail.invalid }"
+            >
+            <label for="mail">מייל</label>
+            <input
+              type="text"
+              id="mail"
+              placeholder="yourmail@email.co.il"
+              formControlName="mail"
+              />
+            @if (invalidMessageDisplayed && mail.invalid) {
+              <div class="invalid-message">
+                לא לשכוח את המייל
+              </div>
+            }
+          </div>
+          <div
+            class="input-container"
+            [ngClass]="{ 'has-error': invalidMessageDisplayed && password.invalid }"
+            >
+            <label for="password">סיסמה</label>
+            <input type="text" id="password" placeholder="הקלד סיסמה" formControlName="password" />
+            @if (invalidMessageDisplayed && password.invalid) {
+              <div class="invalid-message">
+                לא לשכוח להזין סיסמה
+              </div>
+            }
+          </div>
+          <a href="" class="forgot-password">שכחתי סיסמה</a>
+          <button type="button" class="login-button" (click)="onSubmitLoginForm()">התחברות</button>
+          @if (invalidMessageDisplayed) {
+            <div class="invalid-message">
+              שם המשתמש או הסיסמה שהזנת אינם נכונים
             </div>
-             <a href="" class="login-brokers">כניסה למתווכים</a>
-             <div class="login-box">
-                <div class="title">היי, טוב לראות אותך</div>
-                <form action="" 
-                    [formGroup]="loginForm"
-                    (ngSubmit)="onSubmitLoginForm()"
+          }
+        </form>
+        <div class="seperator">
+          <div class="line"></div>
+          <div class="text">או התחברו דרך</div>
+          <div class="line"></div>
+        </div>
+        <div class="google-apple-links">
+          <div class="google-link">
+            <div class="img">
+              <svg
+                width="26px"
+                height="26px"
+                viewBox="0 0 26 26"
+                version="1.1"
+                xmlns="http://www.w3.org/2000/svg"
+                >
+                <title>google</title>
+                <g id="google" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+                  <g
+                    id="icons8-google"
+                    transform="translate(4.000000, 4.000000)"
+                    fill-rule="nonzero"
                     >
-                    <div class="input-container" [ngClass]="{'has-error': invalidMessageDisplayed && mail.invalid}">
-                        <label for="mail">מייל</label>
-                        <input
-                            type="text"
-                            id="mail"
-                            placeholder="yourmail@email.co.il"
-                            formControlName = "mail"
-                        >
-                        <div class="invalid-message" *ngIf="invalidMessageDisplayed && mail.invalid">לא לשכוח את המייל</div>
-                    </div>
-                    <div class="input-container" [ngClass]="{'has-error': invalidMessageDisplayed && password.invalid}">
-                        <label for="password">סיסמה</label>
-                        <input
-                            type="text"
-                            id="password"
-                            placeholder="הקלד סיסמה"
-                            formControlName = "password"
-                        >
-                        <div class="invalid-message" *ngIf="invalidMessageDisplayed && password.invalid">לא לשכוח להזין סיסמה</div>
-                    </div>
-                        <a href="" class="forgot-password">שכחתי סיסמה</a>
-                        <button type="button"  class="login-button" (click)="onSubmitLoginForm()">התחברות</button>
-                        <div class="invalid-message" *ngIf="invalidMessageDisplayed">שם המשתמש או הסיסמה שהזנת אינם נכונים</div>
-                </form>
-                <div class="seperator">
-                    <div class="line"></div>
-                    <div class="text">או התחברו דרך</div>
-                    <div class="line"></div>
-                </div>
-                <div class="google-apple-links">
-                    <div class="google-link">
-                        <div class="img">
-                            <svg width="26px" height="26px" viewBox="0 0 26 26" version="1.1" xmlns="http://www.w3.org/2000/svg"><title>google</title><g id="google" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd"><g id="icons8-google" transform="translate(4.000000, 4.000000)" fill-rule="nonzero"><path d="M17.82495,7.23735 L17.1,7.23735 L17.1,7.2 L9,7.2 L9,10.8 L14.08635,10.8 C13.3443,12.89565 11.35035,14.4 9,14.4 C6.01785,14.4 3.6,11.98215 3.6,9 C3.6,6.01785 6.01785,3.6 9,3.6 C10.37655,3.6 11.6289,4.1193 12.58245,4.96755 L15.1281,2.4219 C13.5207,0.92385 11.3706,0 9,0 C4.02975,0 0,4.02975 0,9 C0,13.97025 4.02975,18 9,18 C13.97025,18 18,13.97025 18,9 C18,8.39655 17.9379,7.8075 17.82495,7.23735 Z" id="Path" fill="#FFC107"></path><path d="M1.0377,4.81095 L3.99465,6.9795 C4.79475,4.9986 6.73245,3.6 9,3.6 C10.37655,3.6 11.6289,4.1193 12.58245,4.96755 L15.1281,2.4219 C13.5207,0.92385 11.3706,0 9,0 C5.5431,0 2.5452,1.95165 1.0377,4.81095 Z" id="Path" fill="#FF3D00"></path><path d="M9,18 C11.3247,18 13.437,17.11035 15.03405,15.6636 L12.24855,13.3065 C11.34495,13.99095 10.22175,14.4 9,14.4 C6.6591,14.4 4.67145,12.90735 3.92265,10.8243 L0.98775,13.08555 C2.47725,16.0002 5.50215,18 9,18 Z" id="Path" fill="#4CAF50"></path><path d="M17.82495,7.23735 L17.1,7.23735 L17.1,7.2 L9,7.2 L9,10.8 L14.08635,10.8 C13.72995,11.80665 13.0824,12.6747 12.2472,13.30695 C12.24765,13.3065 12.2481,13.3065 12.24855,13.30605 L15.03405,15.66315 C14.83695,15.84225 18,13.5 18,9 C18,8.39655 17.9379,7.8075 17.82495,7.23735 Z" id="Path" fill="#1976D2"></path></g></g></svg>
-                        </div>
-                        <div class="text">גוגל</div>
-                    </div>
-                    <div class="apple-link">
-                        <div class="img">
-                            <svg width="26px" height="26px" viewBox="0 0 842 1220" xmlns="http://www.w3.org/2000/svg"><path d="M702 960c-54.2 52.6-114 44.4-171 19.6-60.6-25.3-116-26.9-180 0-79.7 34.4-122 24.4-170-19.6-271-279-231-704 77-720 74.7 4 127 41.3 171 44.4 65.4-13.3 128-51.4 198-46.4 84.1 6.8 147 40 189 99.7-173 104-132 332 26.9 396-31.8 83.5-72.6 166-141 227zM423 237C414.9 113 515.4 11 631 1c15.9 143-130 250-208 236z"></path></svg>
-                        </div>
-                        <div class="text">אפל</div>
-                    </div>
-                </div>
-                <div class="to-subscribe">
-                    <div>איך לך חשבון?</div>
-                    <a routerLink="/subscribe-page">להרשמה</a>
-                </div>
-             </div>
-        </div>
-    </div>
-    <div class="left-container">
-        <div class="left-inner-container">
-            <div>לקנות מהר, למכור מהר.</div>
-            <div>ויש לנו אחלה כלים לזה.</div>
-            <div>
-                <div class="feature-image">
-                    <img class="login-features-image" src="https://assets.yad2.co.il/login/icon_alert.svg" alt="">
-                    <div class="text">התראות</div>
-                </div>
-                <div class="feature-image">
-                    <img class="login-features-image" src="https://assets.yad2.co.il/login/icon_chat.svg" alt="">
-                    <div class="text">צ׳אט</div>
-                </div>
-                <div class="feature-image">
-                    <img class="login-features-image" src="https://assets.yad2.co.il/login/icon_publish.svg" alt="">
-                    <div class="text">פרסום מודעה</div>
-                </div>
-                <div class="feature-image">
-                    <img class="login-features-image" src="https://assets.yad2.co.il/login/icon_profile.svg" alt="">
-                    <div class="text">אזור אישי</div>
-                </div>
+                    <path
+                      d="M17.82495,7.23735 L17.1,7.23735 L17.1,7.2 L9,7.2 L9,10.8 L14.08635,10.8 C13.3443,12.89565 11.35035,14.4 9,14.4 C6.01785,14.4 3.6,11.98215 3.6,9 C3.6,6.01785 6.01785,3.6 9,3.6 C10.37655,3.6 11.6289,4.1193 12.58245,4.96755 L15.1281,2.4219 C13.5207,0.92385 11.3706,0 9,0 C4.02975,0 0,4.02975 0,9 C0,13.97025 4.02975,18 9,18 C13.97025,18 18,13.97025 18,9 C18,8.39655 17.9379,7.8075 17.82495,7.23735 Z"
+                      id="Path"
+                      fill="#FFC107"
+                    ></path>
+                    <path
+                      d="M1.0377,4.81095 L3.99465,6.9795 C4.79475,4.9986 6.73245,3.6 9,3.6 C10.37655,3.6 11.6289,4.1193 12.58245,4.96755 L15.1281,2.4219 C13.5207,0.92385 11.3706,0 9,0 C5.5431,0 2.5452,1.95165 1.0377,4.81095 Z"
+                      id="Path"
+                      fill="#FF3D00"
+                    ></path>
+                    <path
+                      d="M9,18 C11.3247,18 13.437,17.11035 15.03405,15.6636 L12.24855,13.3065 C11.34495,13.99095 10.22175,14.4 9,14.4 C6.6591,14.4 4.67145,12.90735 3.92265,10.8243 L0.98775,13.08555 C2.47725,16.0002 5.50215,18 9,18 Z"
+                      id="Path"
+                      fill="#4CAF50"
+                    ></path>
+                    <path
+                      d="M17.82495,7.23735 L17.1,7.23735 L17.1,7.2 L9,7.2 L9,10.8 L14.08635,10.8 C13.72995,11.80665 13.0824,12.6747 12.2472,13.30695 C12.24765,13.3065 12.2481,13.3065 12.24855,13.30605 L15.03405,15.66315 C14.83695,15.84225 18,13.5 18,9 C18,8.39655 17.9379,7.8075 17.82495,7.23735 Z"
+                      id="Path"
+                      fill="#1976D2"
+                    ></path>
+                  </g>
+                </g>
+              </svg>
             </div>
+            <div class="text">גוגל</div>
+          </div>
+          <div class="apple-link">
+            <div class="img">
+              <svg
+                width="26px"
+                height="26px"
+                viewBox="0 0 842 1220"
+                xmlns="http://www.w3.org/2000/svg"
+                >
+                <path
+                  d="M702 960c-54.2 52.6-114 44.4-171 19.6-60.6-25.3-116-26.9-180 0-79.7 34.4-122 24.4-170-19.6-271-279-231-704 77-720 74.7 4 127 41.3 171 44.4 65.4-13.3 128-51.4 198-46.4 84.1 6.8 147 40 189 99.7-173 104-132 332 26.9 396-31.8 83.5-72.6 166-141 227zM423 237C414.9 113 515.4 11 631 1c15.9 143-130 250-208 236z"
+                ></path>
+              </svg>
+            </div>
+            <div class="text">אפל</div>
+          </div>
         </div>
+        <div class="to-subscribe">
+          <div>איך לך חשבון?</div>
+          <a routerLink="/subscribe-page">להרשמה</a>
+        </div>
+      </div>
     </div>
-    
+  </div>
+  <div class="left-container">
+    <div class="left-inner-container">
+      <div>לקנות מהר, למכור מהר.</div>
+      <div>ויש לנו אחלה כלים לזה.</div>
+      <div>
+        <div class="feature-image">
+          <img
+            class="login-features-image"
+            src="https://assets.yad2.co.il/login/icon_alert.svg"
+            alt=""
+            />
+          <div class="text">התראות</div>
+        </div>
+        <div class="feature-image">
+          <img
+            class="login-features-image"
+            src="https://assets.yad2.co.il/login/icon_chat.svg"
+            alt=""
+            />
+          <div class="text">צ׳אט</div>
+        </div>
+        <div class="feature-image">
+          <img
+            class="login-features-image"
+            src="https://assets.yad2.co.il/login/icon_publish.svg"
+            alt=""
+            />
+          <div class="text">פרסום מודעה</div>
+        </div>
+        <div class="feature-image">
+          <img
+            class="login-features-image"
+            src="https://assets.yad2.co.il/login/icon_profile.svg"
+            alt=""
+            />
+          <div class="text">אזור אישי</div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>

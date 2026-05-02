@@ -7,9 +7,10 @@ interface PanelOption {
 }
 
 @Component({
-  selector: 'app-personal-page',
-  templateUrl: './personal-page.component.html',
-  styleUrl: './personal-page.component.scss'
+    selector: 'app-personal-page',
+    templateUrl: './personal-page.component.html',
+    styleUrl: './personal-page.component.scss',
+    standalone: false
 })
 export class PersonalPageComponent {
   panelOptions: PanelOption[] = [
@@ -18,7 +19,7 @@ export class PersonalPageComponent {
     { id: 'option3', title: 'סטטיסטיקות', cssClass: 'panel-option option3' },
     { id: 'option4', title: 'מודעות שמורות', cssClass: 'panel-option option4' },
     { id: 'option5', title: 'חיפושים אחרונים', cssClass: 'panel-option option5' },
-    { id: 'option6', title: 'טיפים ומידע', cssClass: 'panel-option option6' }
+    { id: 'option6', title: 'טיפים ומידע', cssClass: 'panel-option option6' },
   ];
 
   trackByPanelOption(index: number, option: PanelOption): string {

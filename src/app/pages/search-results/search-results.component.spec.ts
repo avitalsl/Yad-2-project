@@ -8,10 +8,9 @@ describe('SearchResultsComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [SearchResultsComponent]
-    })
-    .compileComponents();
-    
+      declarations: [SearchResultsComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(SearchResultsComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

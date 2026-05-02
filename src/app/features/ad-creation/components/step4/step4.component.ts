@@ -1,58 +1,55 @@
-import { Component, OnInit, OnDestroy } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormGroup } from '@angular/forms';
 import { CreateAddStepsService } from '../../services/create-add-steps.service';
 import { DropdownService } from '../../../../shared/services/dropdown.service';
 import { FormsService } from '../../../../shared/services/forms.service';
 import { Ad } from '../../../../models/ad.model';
 import { AdsService } from '../../../../core/services/ads.service';
-import { Subject } from 'rxjs';
-import { takeUntil } from 'rxjs/operators';
+import { DropdownOption } from '../../../../models/dropdown-option.model';
 
 @Component({
-  selector: 'app-step4',
-  templateUrl: './step4.component.html',
-  styleUrls: ['./step4.component.scss']
+    selector: 'app-step4',
+    templateUrl: './step4.component.html',
+    styleUrls: ['./step4.component.scss'],
+    standalone: false
 })
-export class Step4Component implements OnInit, OnDestroy {
-  form!: FormGroup
-  numOfPayments: any[] = []
-  selectedPaymentOption: any | null = ''
-  private destroy$ = new Subject<void>();
+export class Step4Component implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+  form!: FormGroup;
+  numOfPayments: DropdownOption[] = [];
+  selectedPaymentOption: DropdownOption | null = null;
 
-  constructor(private formService: FormsService, 
-              public stepsService: CreateAddStepsService, 
-              private dropdownService: DropdownService, 
-              private adsService: AdsService) { }
+  constructor(
+    private formService: FormsService,
+    public stepsService: CreateAddStepsService,
+    private dropdownService: DropdownService,
+    private adsService: AdsService
+  ) {}
 
   ngOnInit(): void {
-    this.form = this.formService.getFormFields(4)
-    const savedAd = this.adsService.getNewAd()   
+    this.form = this.formService.getFormFields(4);
+    this.numOfPayments = this.dropdownService.getNumOfPaymentsOptions();
+
+    const savedAd = this.adsService.getNewAd();
     if (savedAd) {
-      Object.keys(this.form.controls).forEach(key => {
+      Object.keys(this.form.controls).forEach((key) => {
         if (savedAd[key as keyof Ad] !== undefined && savedAd[key as keyof Ad] !== null) {
-          this.form.get(key)?.setValue(savedAd[key as keyof Ad])
+          this.form.get(key)?.setValue(savedAd[key as keyof Ad]);
         }
-      })
-      
+      });
+
       if (savedAd.numOfPayments) {
-        this.selectedPaymentOption = savedAd.numOfPayments
+        this.selectedPaymentOption =
+          this.numOfPayments.find((option) => option.value === savedAd.numOfPayments) ?? null;
       }
     }
-    
-    this.numOfPayments = this.dropdownService.getNumOfPaymentsOptions()
-    
-    this.form?.valueChanges.pipe(
-      takeUntil(this.destroy$)
-    ).subscribe(() => {
-      this.calculatePricePerMeter()
-    })
-    
-    this.calculatePricePerMeter()
-  }
 
-  ngOnDestroy(): void {
-    this.destroy$.next();
-    this.destroy$.complete();
+    this.form?.valueChanges.pipe(takeUntilDestroyed(this.destroyRef)).subscribe(() => {
+      this.calculatePricePerMeter();
+    });
+
+    this.calculatePricePerMeter();
   }
 
   calculatePricePerMeter(): void {
@@ -72,19 +69,19 @@ export class Step4Component implements OnInit, OnDestroy {
     console.log('Form validity:', this.form.valid);
     console.log('Form values:', this.form.value);
     console.log('Form errors:', this.form.errors);
-    
+
     console.log('numOfPayments valid:', this.form.get('numOfPayments')?.valid);
     console.log('numOfPayments value:', this.form.get('numOfPayments')?.value);
     console.log('numOfPayments errors:', this.form.get('numOfPayments')?.errors);
-    
+
     console.log('totalSquareMeters valid:', this.form.get('totalSquareMeters')?.valid);
     console.log('totalSquareMeters value:', this.form.get('totalSquareMeters')?.value);
     console.log('totalSquareMeters errors:', this.form.get('totalSquareMeters')?.errors);
-    
+
     console.log('entryDate valid:', this.form.get('entryDate')?.valid);
     console.log('entryDate value:', this.form.get('entryDate')?.value);
     console.log('entryDate errors:', this.form.get('entryDate')?.errors);
-    
+
     if (this.form.invalid) {
       console.log('Step 4 form is invalid, marking all fields as touched');
       this.form.markAllAsTouched();
@@ -104,18 +101,18 @@ export class Step4Component implements OnInit, OnDestroy {
       entryDate: formValue.entryDate,
       immediateEntry: formValue.immediateEntry,
       isFlexible: formValue.isFlexible,
-      isLongTerm: formValue.isLongTerm 
-    }
+      isLongTerm: formValue.isLongTerm,
+    };
     this.adsService.updateNewAd(adData);
     console.log(this.adsService.getNewAd());
-    this.stepsService.getNextStep()
+    this.stepsService.getNextStep();
   }
 
-  openNextStep() {  
-    this.stepsService.getNextStep()
+  openNextStep() {
+    this.stepsService.getNextStep();
   }
 
-  openPreviousStep() { 
-    this.stepsService.getPreviousStep()
+  openPreviousStep() {
+    this.stepsService.getPreviousStep();
   }
 }

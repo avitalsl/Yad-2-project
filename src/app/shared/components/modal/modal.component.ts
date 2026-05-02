@@ -1,9 +1,19 @@
-import { Component, Input, Output, EventEmitter, HostListener } from '@angular/core';
+import {
+  ChangeDetectionStrategy,
+  Component,
+  EventEmitter,
+  HostListener,
+  Input,
+  Output,
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
 
 @Component({
-  selector: 'app-modal',
-  templateUrl: './modal.component.html',
-  styleUrl: './modal.component.scss'
+    selector: 'app-modal',
+    imports: [CommonModule],
+    templateUrl: './modal.component.html',
+    styleUrl: './modal.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class ModalComponent {
   @Input() isOpen = false;
@@ -12,7 +22,7 @@ export class ModalComponent {
   @Input() width = '500px';
   @Input() height = '650px';
   @Input() position: 'center' | 'top' = 'center';
-  
+
   @Output() close = new EventEmitter<void>();
   @Output() approve = new EventEmitter<void>();
   @Output() reset = new EventEmitter<void>();

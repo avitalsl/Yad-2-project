@@ -1,17 +1,16 @@
 import { Injectable } from '@angular/core';
 import { Subject } from 'rxjs';
+import { DropdownOption } from '../../models/dropdown-option.model';
 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root',
 })
 export class DropdownService {
-  private currentOpenedDroptown: string = ''
-  dropdownStateChange = new Subject<string>()
-  numOfPayments: any[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+  private currentOpenedDroptown: string = '';
+  dropdownStateChange = new Subject<string>();
+  numOfPayments: number[] = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
 
-  constructor() { }
-
-  getPropertyTypeOptions() {
+  getPropertyTypeOptions(): DropdownOption[] {
     return [
       { value: 'apartment', label: 'דירה' },
       { value: 'garden-apartment', label: 'דירת גן' },
@@ -35,21 +34,21 @@ export class DropdownService {
       { value: 'buying-group', label: 'קב׳ רכישה/זכות לנכס' },
       { value: 'parking', label: 'חניה' },
       { value: 'general', label: 'כללי' },
-   ]
+    ];
   }
 
-  getConditionOptions() {
+  getConditionOptions(): DropdownOption[] {
     return [
       { value: 'new', label: 'חדש מקבלן (לא גרו בו בכלל)' },
       { value: 'like-new', label: 'חדש (נכס בן עד 10 שנים)' },
       { value: 'renovated', label: 'משופץ (שופץ ב5 השנים האחרונות)' },
       { value: 'preserved', label: 'במצב שמור (במצב טוב, לא שופץ)' },
       { value: 'needs-renovation', label: 'דרוש שיפוץ (דרוש לעבודות שיפוץ)' },
-    ]
+    ];
   }
 
-  getNumberOfRoomsOptions() {
-    return[
+  getNumberOfRoomsOptions(): DropdownOption[] {
+    return [
       { value: '0', label: '0' },
       { value: '1', label: '1' },
       { value: '1.5', label: '1.5' },
@@ -74,11 +73,11 @@ export class DropdownService {
       { value: '11', label: '11' },
       { value: '11.5', label: '11.5' },
       { value: '12', label: '12' },
-      { value: '12.5', label: '12.5' }
-    ]
+      { value: '12.5', label: '12.5' },
+    ];
   }
 
-  getNumOfPaymentsOptions() {
+  getNumOfPaymentsOptions(): DropdownOption[] {
     return [
       { value: '1', label: 'חודשי' },
       { value: '2', label: 'חודשיים' },
@@ -92,23 +91,23 @@ export class DropdownService {
       { value: '10', label: '10 חודשים' },
       { value: '11', label: '11 חודשים' },
       { value: '12', label: 'שנתי' },
-      { value: 'גמיש', label: 'גמיש' }
-    ]
-   }
+      { value: 'גמיש', label: 'גמיש' },
+    ];
+  }
 
   setOpenedDropdown(id: string): void {
     if (this.currentOpenedDroptown !== id) {
-      this.currentOpenedDroptown = id
-      this.dropdownStateChange.next(id)
+      this.currentOpenedDroptown = id;
+      this.dropdownStateChange.next(id);
     }
   }
 
   closeOpenedDropdown(): void {
-    this.currentOpenedDroptown = ''
-    this.dropdownStateChange.next('')
+    this.currentOpenedDroptown = '';
+    this.dropdownStateChange.next('');
   }
 
   get currentOpenedDropdown(): string {
-    return this.currentOpenedDroptown
+    return this.currentOpenedDroptown;
   }
 }

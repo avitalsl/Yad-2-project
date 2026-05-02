@@ -8,10 +8,9 @@ describe('AdPageComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [AdPageComponent]
-    })
-    .compileComponents();
-    
+      declarations: [AdPageComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(AdPageComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

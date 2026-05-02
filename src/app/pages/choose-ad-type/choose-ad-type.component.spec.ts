@@ -8,10 +8,9 @@ describe('ChooseAdTypeComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      declarations: [ChooseAdTypeComponent]
-    })
-    .compileComponents();
-    
+      declarations: [ChooseAdTypeComponent],
+    }).compileComponents();
+
     fixture = TestBed.createComponent(ChooseAdTypeComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

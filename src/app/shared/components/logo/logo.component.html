@@ -1,16 +1,13 @@
-<ng-container *ngIf="routerLink; else staticLogo">
-  <img 
-    [src]="src" 
-    [alt]="alt" 
+@if (routerLink) {
+  <img
+    [src]="src"
+    [alt]="alt"
     [class]="cssClass"
     [routerLink]="routerLink"
     style="cursor: pointer"
-    tabindex="0">
-</ng-container>
+    tabindex="0"
+    />
+} @else {
+  <img [src]="src" [alt]="alt" [class]="cssClass" />
+}
 
-<ng-template #staticLogo>
-  <img 
-    [src]="src" 
-    [alt]="alt" 
-    [class]="cssClass">
-</ng-template>

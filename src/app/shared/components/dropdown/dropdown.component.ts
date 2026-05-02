@@ -1,45 +1,54 @@
-import { Component, Input, HostListener, Output, EventEmitter, forwardRef, OnInit, OnDestroy, SimpleChanges } from '@angular/core';
+import {
+  Component,
+  DestroyRef,
+  EventEmitter,
+  HostListener,
+  Input,
+  Output,
+  OnInit,
+  forwardRef,
+  inject,
+} from '@angular/core';
+import { CommonModule } from '@angular/common';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ControlValueAccessor, NG_VALUE_ACCESSOR } from '@angular/forms';
 import { DropdownService } from '../../services/dropdown.service';
-import { Subscription } from 'rxjs';
+import { DropdownOption } from '../../../models/dropdown-option.model';
 
 @Component({
-  selector: 'app-dropdown',
-  templateUrl: './dropdown.component.html',
-  styleUrl: './dropdown.component.scss',
-  providers: [
-    {provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => DropdownComponent), multi: true}
-  ]
+    selector: 'app-dropdown',
+    imports: [CommonModule],
+    templateUrl: './dropdown.component.html',
+    styleUrl: './dropdown.component.scss',
+    providers: [
+        { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => DropdownComponent), multi: true },
+    ]
 })
-export class DropdownComponent implements ControlValueAccessor, OnInit, OnDestroy {
-  @Input() options: { value: string; label: string }[] = []
-  @Input() placeholder: string = 'Select an option'
-  @Input() selectedOption: { value: string; label: string } | null = null
-  @Input() id: string = ''
+export class DropdownComponent implements ControlValueAccessor, OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+  private readonly dropdownService = inject(DropdownService);
+
+  @Input() options: DropdownOption[] = [];
+  @Input() placeholder: string = 'Select an option';
+  @Input() selectedOption: DropdownOption | null = null;
+  @Input() id: string = '';
   @Input() hasError?: boolean = false;
-  @Output() optionSelected = new EventEmitter<{ value: string; label: string }>()
-  @Output() selectedOptionChange = new EventEmitter<{ value: string; label: string }>();
+  @Output() optionSelected = new EventEmitter<DropdownOption>();
+  @Output() selectedOptionChange = new EventEmitter<DropdownOption>();
 
-  isOpen = false
+  isOpen = false;
 
-  private onChange = (value: any) => {};
-  private onTouched = (value: any) => {};
-  private subscription!: Subscription;
-
-  constructor(private dropdownService: DropdownService) {}
+  private onChange: (value: string | null) => void = () => {};
+  private onTouched: () => void = () => {};
 
   ngOnInit(): void {
-    this.subscription = this.dropdownService.dropdownStateChange.subscribe(id => {
-      if (id !== this.id) {
-        this.isOpen = false;
-      }
-    })
-  }
-
-  ngOnDestroy(): void {
-    if (this.subscription) {
-      this.subscription.unsubscribe();
-    }
+    this.dropdownService.dropdownStateChange
+      .pipe(takeUntilDestroyed(this.destroyRef))
+      .subscribe((id) => {
+        if (id !== this.id) {
+          this.isOpen = false;
+        }
+      });
   }
 
   toggleDropdown(): void {
@@ -58,15 +67,15 @@ export class DropdownComponent implements ControlValueAccessor, OnInit, OnDestro
     if (!this.isOpen || this.isDropdownElement(target)) {
       return;
     }
-    this.isOpen = false
-    this.onTouched(this.selectedOption?.value);
+    this.isOpen = false;
+    this.onTouched();
   }
 
   private isDropdownElement(target: HTMLElement): boolean {
     return target.closest('.dropdown-container') !== null;
   }
 
-  selectOption(option: { value: string; label: string }): void {
+  selectOption(option: DropdownOption): void {
     this.selectedOption = option;
     this.isOpen = false;
     this.onChange(option.value);
@@ -74,17 +83,16 @@ export class DropdownComponent implements ControlValueAccessor, OnInit, OnDestro
     this.dropdownService.closeOpenedDropdown();
   }
 
-  writeValue(value: any): void {
-    const matchingOption = this.options.find(option => option.value === value);
+  writeValue(value: string | null): void {
+    const matchingOption = this.options.find((option) => option.value === value);
     this.selectedOption = matchingOption || null;
   }
 
-  registerOnChange(fn: any): void {
+  registerOnChange(fn: (value: string | null) => void): void {
     this.onChange = fn;
   }
 
-  registerOnTouched(fn: any): void {
+  registerOnTouched(fn: () => void): void {
     this.onTouched = fn;
   }
-
 }

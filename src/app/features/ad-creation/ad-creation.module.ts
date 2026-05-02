@@ -13,7 +13,6 @@ import { Step5Component } from './components/step5/step5.component';
 import { Step6Component } from './components/step6/step6.component';
 import { Step7Component } from './components/step7/step7.component';
 import { CreateNewAddComponent } from './pages/create-new-add/create-new-add.component';
-import { PersonalHeaderComponent } from '../../components/personal-header/personal-header.component';
 
 // Services
 import { CreateAddStepsService } from './services/create-add-steps.service';
@@ -28,20 +27,10 @@ import { CreateAddStepsService } from './services/create-add-steps.service';
     Step5Component,
     Step6Component,
     Step7Component,
-    CreateNewAddComponent
+    CreateNewAddComponent,
   ],
-  imports: [
-    CommonModule,
-    RouterModule,
-    FormsModule,
-    ReactiveFormsModule,
-    SharedModule
-  ],
-  providers: [
-    CreateAddStepsService
-  ],
-  exports: [
-    CreateNewAddComponent
-  ]
+  imports: [CommonModule, RouterModule, FormsModule, ReactiveFormsModule, SharedModule],
+  providers: [CreateAddStepsService],
+  exports: [CreateNewAddComponent],
 })
-export class AdCreationModule { }
+export class AdCreationModule {}

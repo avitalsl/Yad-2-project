@@ -1,187 +1,187 @@
 .packages {
-    display: flex;
-    flex-direction: column;
-    justify-content: space-around;
-    gap: 30px;
-    margin-top: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-around;
+  gap: 30px;
+  margin-top: 20px;
 }
 
 .step-title {
-    display: flex;
-    align-items: center;
-    font-size: 1.2rem;
-    margin-right: -20px;
+  display: flex;
+  align-items: center;
+  font-size: 1.2rem;
+  margin-right: -20px;
 }
 
 .circle {
-    margin-left: 1rem;
-    margin-top: 1rem;
-    margin: 1rem 0 1rem 1rem;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border: 0.15rem solid #d0cfcf;
-    border-radius: 50%;
-    width: 35px;
-    height: 35px;
-    border-radius: 50%;
-    font-size: 18px;
-    font-weight: bold;
+  margin-left: 1rem;
+  margin-top: 1rem;
+  margin: 1rem 0 1rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0.15rem solid #d0cfcf;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  border-radius: 50%;
+  font-size: 18px;
+  font-weight: bold;
 
-    &.green {
-      border-color: #07bc0c;
-      color: #07bc0c;
-    }
+  &.green {
+    border-color: #07bc0c;
+    color: #07bc0c;
+  }
 }
 
 .package {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: space-around;
-    gap: 20px;
-    border: 2px solid rgb(220, 220, 220);
-    border-radius: 10px;
-    background-color: rgb(252, 252, 252);
-    padding: 15px;
-    padding-left: 30px;
-    overflow: hidden;
-    border-radius: 10px;
-    
-    &.premium {
-        border: 2px solid #f5c609;
-        background-color: #f8fbf9;
-    }
-    
-    app-devider {
-        background-color: #ebe3b0;
-    }
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  gap: 20px;
+  border: 2px solid rgb(220, 220, 220);
+  border-radius: 10px;
+  background-color: rgb(252, 252, 252);
+  padding: 15px;
+  padding-left: 30px;
+  overflow: hidden;
+  border-radius: 10px;
+
+  &.premium {
+    border: 2px solid #f5c609;
+    background-color: #f8fbf9;
+  }
+
+  app-devider {
+    background-color: #ebe3b0;
+  }
 }
 
 .package-icon {
-    flex: 3;
+  flex: 3;
 }
 
 app-devider {
-    height: 130px;
-    width: 0.1px;
+  height: 130px;
+  width: 0.1px;
 }
 
 .premium {
-    h3 {
-        font-size: 1rem;
-        font-weight: bold;
-        color: rgb(14, 156, 100);
-        margin-bottom: -10px;
-    }
-    li::before {
-        color: #10ad6f;
-    }
-    button {
-        background-color: #10ad6f;
-        color: whitesmoke;
-    }
+  h3 {
+    font-size: 1rem;
+    font-weight: bold;
+    color: rgb(14, 156, 100);
+    margin-bottom: -10px;
+  }
+  li::before {
+    color: #10ad6f;
+  }
+  button {
+    background-color: #10ad6f;
+    color: whitesmoke;
+  }
 }
 
 .package-text {
-    flex: 10;
-    font-size: 0.9rem;
-    color: rgb(102, 100, 100);
-    
-    h1 {
-        font-size: 1.5rem;
-        font-weight: bold;
-        color: rgb(54, 54, 54);
-        line-height: 10px;
-    } 
-    
-    ul {
-        list-style: none;
-        padding-right: 0;
-    }
-    
-    li::before {
-        content: "•";
-        margin-left: 8px;
-        font-size: 1.2rem; 
-    }
+  flex: 10;
+  font-size: 0.9rem;
+  color: rgb(102, 100, 100);
+
+  h1 {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: rgb(54, 54, 54);
+    line-height: 10px;
+  }
+
+  ul {
+    list-style: none;
+    padding-right: 0;
+  }
+
+  li::before {
+    content: '•';
+    margin-left: 8px;
+    font-size: 1.2rem;
+  }
 }
 
 .package-left-container {
-    flex: 4;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: center;
-    
-    .package-price {
-        font-size: 1.6rem;
-        font-weight: bold;
-        color: rgb(54, 54, 54);
-        
-        span {
-            font-size: 0.8rem;
-            color: rgb(124, 120, 120);
-        }
+  flex: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  .package-price {
+    font-size: 1.6rem;
+    font-weight: bold;
+    color: rgb(54, 54, 54);
+
+    span {
+      font-size: 0.8rem;
+      color: rgb(124, 120, 120);
     }
-    
-    button {
-        border: none;
-        border-radius: 50px;
-        padding: 10px 20px;
-        font-size: 1rem;
-        cursor: pointer;
-        margin-top: 10px;
-    }
+  }
+
+  button {
+    border: none;
+    border-radius: 50px;
+    padding: 10px 20px;
+    font-size: 1rem;
+    cursor: pointer;
+    margin-top: 10px;
+  }
 }
 
 .discount-ribbon {
-    position: absolute;
-    top: 20px;
-    left: -30px;
-    background-color: rgba(255, 113, 0, 0.1);
-    color: rgb(255, 113, 0);
-    font-weight: bold;
-    padding: 5px 20px;
-    transform: rotate(-45deg);
-    font-size: 1rem;
-    width: 150px;
-    text-align: center;
-    padding-left: 1px;
+  position: absolute;
+  top: 20px;
+  left: -30px;
+  background-color: rgba(255, 113, 0, 0.1);
+  color: rgb(255, 113, 0);
+  font-weight: bold;
+  padding: 5px 20px;
+  transform: rotate(-45deg);
+  font-size: 1rem;
+  width: 150px;
+  text-align: center;
+  padding-left: 1px;
 }
 
 .payment-method {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 40px 0 30px 0;
+
+  p {
+    margin: 0;
+    text-align: center;
+    font-size: 0.8rem;
+  }
+
+  span {
+    &:nth-of-type(2) {
+      margin-left: 250px;
+    }
     display: flex;
+    justify-content: center;
     align-items: center;
-    gap: 10px;
-    padding: 40px 0 30px 0;
-    
-    p {
-        margin: 0;
-        text-align: center;
-        font-size: 0.8rem;
+    border: 1px solid #d0cfcf;
+    border-radius: 5px;
+  }
+
+  button {
+    width: 5.5rem;
+    height: 2.5rem;
+    border: 1px solid;
+    border-radius: 20px;
+    margin-left: 250px;
+
+    &:hover {
+      border-color: #999898;
     }
-    
-    span {
-        &:nth-of-type(2) {
-            margin-left: 250px;
-        }
-        display: flex;
-        justify-content: center;
-        align-items: center;
-        border: 1px solid #d0cfcf;
-        border-radius: 5px;
-    }
-    
-    button {
-        width: 5.5rem;
-        height: 2.5rem;
-        border: 1px solid;
-        border-radius: 20px;
-        margin-left: 250px;
-        
-        &:hover {
-            border-color: #999898;
-        }
-    }
+  }
 }

@@ -1,28 +1,24 @@
-import { Component, Input, OnInit, OnDestroy } from '@angular/core';
+import { Component, DestroyRef, OnInit, inject } from '@angular/core';
+import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { Ad } from '../../models/ad.model';
 import { SearchService } from '../../core/services/search.service';
-import { Subscription } from 'rxjs';
 
 @Component({
-  selector: 'app-results-display',
-  templateUrl: './results-display.component.html',
-  styleUrls: ['./results-display.component.scss']
+    selector: 'app-results-display',
+    templateUrl: './results-display.component.html',
+    styleUrls: ['./results-display.component.scss'],
+    standalone: false
 })
-export class ResultsDisplayComponent implements OnInit, OnDestroy {
-  adsToDisplay: Ad[] = []
-  private subscription: Subscription = new Subscription()
+export class ResultsDisplayComponent implements OnInit {
+  private readonly destroyRef = inject(DestroyRef);
+  adsToDisplay: Ad[] = [];
 
-  constructor(private searchService: SearchService) { }
+  constructor(private searchService: SearchService) {}
 
   ngOnInit(): void {
-    this.subscription = this.searchService.filteredAds$.subscribe(ads => {
+    this.searchService.filteredAds$.pipe(takeUntilDestroyed(this.destroyRef)).subscribe((ads) => {
       console.log('ResultsDisplayComponent received', ads.length, 'ads from filteredAds$');
-      this.adsToDisplay = ads
-    })
+      this.adsToDisplay = ads;
+    });
   }
-
-  ngOnDestroy(): void {
-    this.subscription.unsubscribe();
-  }
-
 }
