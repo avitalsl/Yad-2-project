@@ -9,9 +9,10 @@ import { AdsService } from '../../../../core/services/ads.service';
 import { DropdownOption } from '../../../../models/dropdown-option.model';
 
 @Component({
-  selector: 'app-step4',
-  templateUrl: './step4.component.html',
-  styleUrls: ['./step4.component.scss'],
+    selector: 'app-step4',
+    templateUrl: './step4.component.html',
+    styleUrls: ['./step4.component.scss'],
+    standalone: false
 })
 export class Step4Component implements OnInit {
   private readonly destroyRef = inject(DestroyRef);

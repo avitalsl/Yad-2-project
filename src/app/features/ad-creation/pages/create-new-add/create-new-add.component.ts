@@ -19,9 +19,10 @@ import { Step7Component } from '../../components/step7/step7.component';
 import { CreateAddStepsService } from '../../services/create-add-steps.service';
 
 @Component({
-  selector: 'app-create-new-add',
-  templateUrl: './create-new-add.component.html',
-  styleUrls: ['./create-new-add.component.scss'],
+    selector: 'app-create-new-add',
+    templateUrl: './create-new-add.component.html',
+    styleUrls: ['./create-new-add.component.scss'],
+    standalone: false
 })
 export class CreateNewAddComponent {
   steps = [

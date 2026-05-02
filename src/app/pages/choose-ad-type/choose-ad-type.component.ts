@@ -9,9 +9,10 @@ interface AdType {
 }
 
 @Component({
-  selector: 'app-choose-ad-type',
-  templateUrl: './choose-ad-type.component.html',
-  styleUrl: './choose-ad-type.component.scss',
+    selector: 'app-choose-ad-type',
+    templateUrl: './choose-ad-type.component.html',
+    styleUrl: './choose-ad-type.component.scss',
+    standalone: false
 })
 export class ChooseAdTypeComponent {
   hoveredIndex: number | null = null;

@@ -4,9 +4,10 @@ import { Ad } from '../../models/ad.model';
 import { SearchService } from '../../core/services/search.service';
 
 @Component({
-  selector: 'app-results-display',
-  templateUrl: './results-display.component.html',
-  styleUrls: ['./results-display.component.scss'],
+    selector: 'app-results-display',
+    templateUrl: './results-display.component.html',
+    styleUrls: ['./results-display.component.scss'],
+    standalone: false
 })
 export class ResultsDisplayComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);

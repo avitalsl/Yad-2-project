@@ -5,9 +5,10 @@ import { User } from '../../models/user.model';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-subscribe-page',
-  templateUrl: './subscribe-page.component.html',
-  styleUrl: './subscribe-page.component.scss',
+    selector: 'app-subscribe-page',
+    templateUrl: './subscribe-page.component.html',
+    styleUrl: './subscribe-page.component.scss',
+    standalone: false
 })
 export class SubscribePageComponent implements OnInit {
   subscribeForm!: FormGroup;

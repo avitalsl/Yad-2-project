@@ -2,9 +2,10 @@ import { Component, EventEmitter, Output } from '@angular/core';
 import { CreateAddStepsService } from '../../services/create-add-steps.service';
 
 @Component({
-  selector: 'app-step1',
-  templateUrl: './step1.component.html',
-  styleUrls: ['./step1.component.scss'],
+    selector: 'app-step1',
+    templateUrl: './step1.component.html',
+    styleUrls: ['./step1.component.scss'],
+    standalone: false
 })
 export class Step1Component {
   @Output() childEvent = new EventEmitter<string>();

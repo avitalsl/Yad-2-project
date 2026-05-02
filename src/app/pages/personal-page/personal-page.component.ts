@@ -7,9 +7,10 @@ interface PanelOption {
 }
 
 @Component({
-  selector: 'app-personal-page',
-  templateUrl: './personal-page.component.html',
-  styleUrl: './personal-page.component.scss',
+    selector: 'app-personal-page',
+    templateUrl: './personal-page.component.html',
+    styleUrl: './personal-page.component.scss',
+    standalone: false
 })
 export class PersonalPageComponent {
   panelOptions: PanelOption[] = [

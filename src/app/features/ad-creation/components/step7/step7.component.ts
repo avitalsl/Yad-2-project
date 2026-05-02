@@ -6,9 +6,10 @@ import { SearchService } from '../../../../core/services/search.service';
 import { Ad } from '../../../../models/ad.model';
 
 @Component({
-  selector: 'app-step7',
-  templateUrl: './step7.component.html',
-  styleUrls: ['./step7.component.scss'],
+    selector: 'app-step7',
+    templateUrl: './step7.component.html',
+    styleUrls: ['./step7.component.scss'],
+    standalone: false
 })
 export class Step7Component {
   constructor(

@@ -23,9 +23,10 @@ const defaultSizeRange = () => ({ from: 0, to: SIZE_MAX });
 const defaultBuiltRange = () => ({ from: BUILT_MIN, to: new Date().getFullYear() });
 
 @Component({
-  selector: 'app-search-bar',
-  templateUrl: './search-bar.component.html',
-  styleUrls: ['./search-bar.component.scss'],
+    selector: 'app-search-bar',
+    templateUrl: './search-bar.component.html',
+    styleUrls: ['./search-bar.component.scss'],
+    standalone: false
 })
 export class SearchBarComponent implements OnInit {
   private readonly destroyRef = inject(DestroyRef);

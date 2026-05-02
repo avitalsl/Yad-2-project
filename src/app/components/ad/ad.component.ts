@@ -4,9 +4,10 @@ import { AdsService } from '../../core/services/ads.service';
 import { Ad } from '../../models/ad.model';
 
 @Component({
-  selector: 'app-ad',
-  templateUrl: './ad.component.html',
-  styleUrls: ['./ad.component.scss'],
+    selector: 'app-ad',
+    templateUrl: './ad.component.html',
+    styleUrls: ['./ad.component.scss'],
+    standalone: false
 })
 export class AdComponent implements OnInit {
   @Input() rentAd!: Ad;

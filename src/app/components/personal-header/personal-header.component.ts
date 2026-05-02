@@ -3,9 +3,10 @@ import { Component, OnInit } from '@angular/core';
 import { Router } from '@angular/router';
 
 @Component({
-  selector: 'app-personal-header',
-  templateUrl: './personal-header.component.html',
-  styleUrl: './personal-header.component.scss',
+    selector: 'app-personal-header',
+    templateUrl: './personal-header.component.html',
+    styleUrl: './personal-header.component.scss',
+    standalone: false
 })
 export class PersonalHeaderComponent implements OnInit {
   userName = 'avital sloma';

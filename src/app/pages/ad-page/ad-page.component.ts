@@ -5,9 +5,10 @@ import { AdsService } from '../../core/services/ads.service';
 import { DropdownService } from '../../shared/services/dropdown.service';
 
 @Component({
-  selector: 'app-ad-page',
-  templateUrl: './ad-page.component.html',
-  styleUrls: ['./ad-page.component.scss'],
+    selector: 'app-ad-page',
+    templateUrl: './ad-page.component.html',
+    styleUrls: ['./ad-page.component.scss'],
+    standalone: false
 })
 export class AdPageComponent implements OnInit {
   ad: Ad | null = null;

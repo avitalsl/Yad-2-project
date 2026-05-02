@@ -16,14 +16,13 @@ import { DropdownService } from '../../services/dropdown.service';
 import { DropdownOption } from '../../../models/dropdown-option.model';
 
 @Component({
-  selector: 'app-dropdown',
-  standalone: true,
-  imports: [CommonModule],
-  templateUrl: './dropdown.component.html',
-  styleUrl: './dropdown.component.scss',
-  providers: [
-    { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => DropdownComponent), multi: true },
-  ],
+    selector: 'app-dropdown',
+    imports: [CommonModule],
+    templateUrl: './dropdown.component.html',
+    styleUrl: './dropdown.component.scss',
+    providers: [
+        { provide: NG_VALUE_ACCESSOR, useExisting: forwardRef(() => DropdownComponent), multi: true },
+    ]
 })
 export class DropdownComponent implements ControlValueAccessor, OnInit {
   private readonly destroyRef = inject(DestroyRef);

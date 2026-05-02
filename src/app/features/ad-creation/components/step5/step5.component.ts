@@ -5,9 +5,10 @@ import { Ad } from '../../../../models/ad.model';
 import { AdsService } from '../../../../core/services/ads.service';
 
 @Component({
-  selector: 'app-step5',
-  templateUrl: './step5.component.html',
-  styleUrls: ['./step5.component.scss'],
+    selector: 'app-step5',
+    templateUrl: './step5.component.html',
+    styleUrls: ['./step5.component.scss'],
+    standalone: false
 })
 export class Step5Component implements OnInit {
   videosList: { name: string; dataUrl?: string }[] = [];

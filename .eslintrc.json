@@ -45,7 +45,8 @@
         "@angular-eslint/no-empty-lifecycle-method": "warn",
         "@angular-eslint/no-output-native": "warn",
         "@angular-eslint/use-lifecycle-interface": "warn",
-        "@angular-eslint/contextual-lifecycle": "warn"
+        "@angular-eslint/contextual-lifecycle": "warn",
+        "@angular-eslint/prefer-standalone": "warn"
       }
     },
     {

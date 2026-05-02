@@ -11,9 +11,10 @@ import { DropdownOption } from '../../../../models/dropdown-option.model';
 type CountOption = number | string;
 
 @Component({
-  selector: 'app-step3',
-  templateUrl: './step3.component.html',
-  styleUrls: ['./step3.component.scss'],
+    selector: 'app-step3',
+    templateUrl: './step3.component.html',
+    styleUrls: ['./step3.component.scss'],
+    standalone: false
 })
 export class Step3Component implements OnInit {
   form!: FormGroup;
