@@ -14,6 +14,7 @@ import { SmallAdComponent } from './components/small-ad/small-ad.component';
 import { DropdownService } from './services/dropdown.service';
 import { FormsService } from './services/forms.service';
 import { LogoComponent } from './components/logo/logo.component';
+import { IconComponent } from './components/icon/icon.component';
 
 /**
  * SharedModule contains common components, directives, and pipes that are used
@@ -32,6 +33,7 @@ import { LogoComponent } from './components/logo/logo.component';
     ModalComponent,
     SmallAdComponent,
     LogoComponent,
+    IconComponent,
   ],
   exports: [
     // Modules
@@ -47,6 +49,7 @@ import { LogoComponent } from './components/logo/logo.component';
     ModalComponent,
     SmallAdComponent,
     LogoComponent,
+    IconComponent,
   ],
   providers: [DropdownService, FormsService],
 })

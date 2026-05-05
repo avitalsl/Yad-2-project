@@ -23,6 +23,33 @@ export class AdPageComponent implements OnInit {
   ];
   similarAds: Ad[] = [];
 
+  // Static price-history chart, expanded into loop-friendly data so the
+  // template can render with @for instead of ~360 hand-written SVG elements.
+  readonly chartGridLineYs = [280, 210.66666666666669, 141.33333333333331, 20];
+  readonly chartXTicks: { x: number; label: string }[] = [
+    { x: 60, label: '2023-1' },
+    { x: 114.08, label: '2023-3' },
+    { x: 168.16, label: '2023-5' },
+    { x: 222.24, label: '2023-7' },
+    { x: 276.32, label: '2023-9' },
+    { x: 330.4, label: '2023-11' },
+    { x: 384.48, label: '2024-1' },
+    { x: 438.56, label: '2024-3' },
+    { x: 492.64, label: '2024-5' },
+    { x: 546.72, label: '2024-7' },
+    { x: 600.8, label: '2024-9' },
+    { x: 654.88, label: '2024-11' },
+    { x: 708.96, label: '2025-1' },
+  ];
+  readonly chartYTicks: { y: number; label: string }[] = [
+    { y: 280, label: '1.7K' },
+    { y: 210.66666666666669, label: '2.1K' },
+    { y: 141.33333333333331, label: '2.5K' },
+    { y: 20, label: '3.2K' },
+  ];
+  readonly chartLinePath =
+    'M60,150L87.04,158.667L114.08,150L141.12,150L168.16,150L195.2,150L222.24,141.333L249.28,141.333L276.32,141.333L303.36,150L330.4,158.667L357.44,167.333L384.48,176L411.52,184.667L438.56,176L465.6,176L492.64,176L519.68,176L546.72,176L573.76,176L600.8,167.333L627.84,167.333L654.88,167.333L681.92,176L708.96,167.333L736,176';
+
   @ViewChild('gallery_1') gallery_1!: ElementRef;
   @ViewChild('gallery_2') gallery_2!: ElementRef;
 
