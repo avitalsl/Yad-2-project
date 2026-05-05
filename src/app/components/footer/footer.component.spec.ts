@@ -1,6 +1,7 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
 import { FooterComponent } from './footer.component';
+import { IconComponent } from '../../shared/components/icon/icon.component';
 
 describe('FooterComponent', () => {
   let component: FooterComponent;
@@ -9,6 +10,7 @@ describe('FooterComponent', () => {
   beforeEach(async () => {
     await TestBed.configureTestingModule({
       declarations: [FooterComponent],
+      imports: [IconComponent],
     }).compileComponents();
 
     fixture = TestBed.createComponent(FooterComponent);
