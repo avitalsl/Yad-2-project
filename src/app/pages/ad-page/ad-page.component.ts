@@ -23,8 +23,6 @@ export class AdPageComponent implements OnInit {
   ];
   similarAds: Ad[] = [];
 
-  // Static price-history chart, expanded into loop-friendly data so the
-  // template can render with @for instead of ~360 hand-written SVG elements.
   readonly chartGridLineYs = [280, 210.66666666666669, 141.33333333333331, 20];
   readonly chartXTicks: { x: number; label: string }[] = [
     { x: 60, label: '2023-1' },
